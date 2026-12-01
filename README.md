@@ -238,5 +238,7 @@ Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The
 
 **VIP** (Phase 5): with a Super Ultra Rare or Rainbow pet, the VIP Desk makes a **free VIP card** with the name you type, valid for 30 days. The card opens the **VIP Room** (spa corner, closet and teleport circle) and the VIP wardrobe things (marked VIP): royal and rainbow gowns, glass slippers and gold boots, a jewel purse, a parasol, bouquet or balloon, royal curls, a pearl band, diamond necklace and earrings, gold braces, rainbow makeup and extra skin and eye colors. The **massage and spa** (bubbles, shoulder massage, cucumber face mask) is free for everyone, card or not. When the month ends, VIP things come off the doll, saved looks leave them off until you have a card again, and the desk gives a new free card. There is one kind of VIP only. The VIP items are placeholders for Mira to change.
 
-Competitions come in the next phase.
+**Contests** (Phase 7, single player): at the Contest Stage choose **Mermaid Christmas** or **First Day at School**, pick a pet partner (the team of two) and change your outfit if you like. On stage, your doll and three computer contestants line up; judges look only at the outfit, then everyone moves to the podium. 1st, 2nd and 3rd win gold, silver and bronze medals (ties go to you). The result shows what the judges looked for, so you can try again. A pet partner adds 5 points, or 10 if it is Rare or Rainbow. Medals and best scores are remembered. The scoring points and contestant names are trial values for Mira to change.
+
+Random names, other languages and Mira's playtest are still to come.
 
