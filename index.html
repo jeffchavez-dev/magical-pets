@@ -7300,7 +7300,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
 
   /* ----- Astronaut mode: build a space suit, fill an oxygen tank, then fly to any world you have opened ----- */
   /* family mode: open the game with ?easy=1 on the end of the address to skip the space requirements (level, suit, rocket part, oxygen) */
-  var GLITCH_TEST = true; /* testing: the Glitch Gang turns up after only a few seconds. Set to false for the real waits. */
+  var GLITCH_TEST = false; /* testing: the Glitch Gang turns up after only a few seconds. Set to false for the real waits. */
   var EASY = /[?&]easy(=1|&|$)/.test(location.search), ASTRO_LV = EASY ? 1 : 6, ASTRO_WAIT = 150000, BUBBLE_O2 = 10, O2_COIN = 3, O2_UNIT = 70;
   var SPACE_SCALE = 4;   /* how many times farther apart the worlds are when you fly (the map shows them close together) */
   var SPEEDS_BASE = [{ n: 'Slow', v: 200, m: 0.7 }, { n: 'Cruise', v: 400, m: 1 }, { n: 'Fast', v: 840, m: 1.5 }, { n: 'Turbo', v: 1600, m: 2 }];
@@ -8965,7 +8965,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       shipRaf = requestAnimationFrame(function (n) { lastT = n; frame(n); });
     }
     /* ---- Maze chase: the Glitchbots hunt you through a maze; reach the portal without being caught. It gets harder every time you play. ---- */
-    var MZ_FORCE = /[?&]maze(=1|&|$)/.test(location.search), RC_FORCE = /[?&]race(=1|&|$)/.test(location.search), PICK_ALL = true /* testing: set to false to go back to random surprise games only */, FL_FORCE = /[?&]flap(=1|&|$)/.test(location.search), ambush = PICK_ALL ? '' : MZ_FORCE ? 'maze' : RC_FORCE ? 'race' : FL_FORCE ? 'flap' : Math.random() < 0.45 ? ['maze', 'race', 'flap'][Math.floor(Math.random() * 3)] : '';
+    var MZ_FORCE = /[?&]maze(=1|&|$)/.test(location.search), RC_FORCE = /[?&]race(=1|&|$)/.test(location.search), PICK_ALL = false /* testing: set to false to go back to random surprise games only */, FL_FORCE = /[?&]flap(=1|&|$)/.test(location.search), ambush = PICK_ALL ? '' : MZ_FORCE ? 'maze' : RC_FORCE ? 'race' : FL_FORCE ? 'flap' : Math.random() < 0.45 ? ['maze', 'race', 'flap'][Math.floor(Math.random() * 3)] : '';
     function startMaze() {
       var L = Math.min(40, S.mzN | 0); S.mzN = (S.mzN | 0) + 1; try { save(); } catch (e) { /* saving is optional */ }
       phase = 'maze'; busy = true; finished = false;
