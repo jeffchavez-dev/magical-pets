@@ -234,5 +234,7 @@ Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The
 
 **Music, colors and animation** (part of Phase 8): Ribbon Town has its own gentle song, played by the game's sound system and turned on or off with the sound button. **Town color** repaints the plaza, paths, fountain and arch (pink, lavender, sky blue, mint, sunshine or peach) and is remembered. The doll breathes and sways when still and twirls when it changes clothes, sparkles pop for happy moments, and cards pop in. With reduced motion these stay still. Random names and other languages still wait for Mira.
 
-Pets, VIP and competitions come in later phases.
+**Pets** (Phase 3). The trade values and coins are **trial numbers** until Mira gives hers. Flowers and mushroom "poisons" grow around town: walk over one to pick it (it grows back after 45 seconds). At the Pet Garden tap **Open pet shop**: trade 1 flower or 1 poison for a Common pet, 3 for Rare, 5 for Super Ultra Rare, or 5 flowers and 5 poisons for a Rainbow pet. Name it yourself. Keep at most 2; selling (tap, then Sure?) gives 10, 25, 60 or 150 coins. Your pets walk behind you. A Common or Rainbow pet is needed to type magic words at the secret door; Rare (contests) and Super Ultra Rare (VIP desk) powers will be used when those open.
+
+VIP and competitions come in later phases.
 
