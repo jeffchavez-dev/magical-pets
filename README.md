@@ -236,5 +236,7 @@ Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The
 
 **Pets** (Phase 3). The trade values and coins are **trial numbers** until Mira gives hers. Flowers and mushroom "poisons" grow around town: walk over one to pick it (it grows back after 45 seconds). At the Pet Garden tap **Open pet shop**: trade 1 flower or 1 poison for a Common pet, 3 for Rare, 5 for Super Ultra Rare, or 5 flowers and 5 poisons for a Rainbow pet. Name it yourself. Keep at most 2; selling (tap, then Sure?) gives 10, 25, 60 or 150 coins. Your pets walk behind you. A Common or Rainbow pet is needed to type magic words at the secret door; Rare (contests) and Super Ultra Rare (VIP desk) powers will be used when those open.
 
-VIP and competitions come in later phases.
+**VIP** (Phase 5): with a Super Ultra Rare or Rainbow pet, the VIP Desk makes a **free VIP card** with the name you type, valid for 30 days. The card opens the **VIP Room** (spa corner, closet and teleport circle) and the VIP wardrobe things (marked VIP): royal and rainbow gowns, glass slippers and gold boots, a jewel purse, a parasol, bouquet or balloon, royal curls, a pearl band, diamond necklace and earrings, gold braces, rainbow makeup and extra skin and eye colors. The **massage and spa** (bubbles, shoulder massage, cucumber face mask) is free for everyone, card or not. When the month ends, VIP things come off the doll, saved looks leave them off until you have a card again, and the desk gives a new free card. There is one kind of VIP only. The VIP items are placeholders for Mira to change.
+
+Competitions come in the next phase.
 
