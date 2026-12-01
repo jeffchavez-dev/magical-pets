@@ -219,3 +219,10 @@ Every world has its own generated background music and ambient sounds (made live
 On Android, tapping Explore the world goes full screen and turns the phone sideways. On iPhone Safari the browser does not allow that, so use Share > Add to Home Screen: the installed app opens full screen in landscape.
 
 Progress is saved in the player's own browser (localStorage), so each device keeps its own save.
+
+## Ribbon's Dress Up (a second game by Mira, in progress)
+
+The title screen has a **Ribbon's Dress Up** button. It opens a separate single-player mode with its own save (`ribbons-dress-up-v1`); it never reads or changes the Magical Pets save, and it uses no network.
+
+So far (Phase 1) it has **Ribbon Town**, a 3D town you walk around: tap the ground or use the arrow pad, arrows or WASD, drag to look around, or use the place buttons to jump to the Wardrobe Shop, VIP Desk, The Big Painting, Pet Garden or Contest Stage. Each place says what is coming. Your spot in town is remembered. The dress-up, pets, secret codes, VIP, seasons and competitions come in later phases.
+
