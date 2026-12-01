@@ -232,5 +232,7 @@ Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The
 
 **Secret codes and areas** (Phase 4): visit The Big Painting and tap **Look behind it**. The painting slides aside and shows a secret door with a code box. Capital letters, extra spaces and the apostrophe do not matter. `mermaid` opens a secret passage beside the painting (to the Secret Passage Room), `flower charmed` swings the secret door open (to the Secret Room), and `ribbons dress up` raises a ribbon gate (to the Ribbon Room) and adds new wardrobe items: crowns, wings and wands. Each room has a teleport circle to every other room you have opened, and **Back to town**. A wrong word just says nothing happens. The room names and the new items are placeholders for Mira to change.
 
+**Music, colors and animation** (part of Phase 8): Ribbon Town has its own gentle song, played by the game's sound system and turned on or off with the sound button. **Town color** repaints the plaza, paths, fountain and arch (pink, lavender, sky blue, mint, sunshine or peach) and is remembered. The doll breathes and sways when still and twirls when it changes clothes, sparkles pop for happy moments, and cards pop in. With reduced motion these stay still. Random names and other languages still wait for Mira.
+
 Pets, VIP and competitions come in later phases.
 
