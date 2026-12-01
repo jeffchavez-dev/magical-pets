@@ -228,5 +228,7 @@ So far (Phase 1) it has **Ribbon Town**, a 3D town you walk around: tap the grou
 
 Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The camera turns to face your 3D doll (drag to turn them round, and it moves in close for hair, jewels and face). Choose girl or boy, skin tone, eye color, legs or a mermaid tail, hair, dresses and colors, shoes, a bag, a headband or flower crown, necklace, earrings, makeup and braces. Everything is free for now. **Save this dress** keeps the whole look (up to 24), and the **Saved** tab lets you wear it again or delete it (tap Delete, then Sure?).
 
-Pets, secret codes, VIP, seasons and competitions come in later phases.
+**Seasons** (Phase 6): tap **Season** to choose Auto, Winter, Christmas, Spring, Summer or Autumn. Auto follows the device's month (December is Christmas; northern-hemisphere seasons). Each repaints the town: snow and snowmen; a lit Christmas tree, presents, fairy lights and candy canes; flowers, petals and butterflies; umbrellas, beach balls and a sun; pumpkins and falling leaves. With reduced motion the decorations stay still. The choice is remembered.
+
+Pets, secret codes, VIP and competitions come in later phases.
 

@@ -273,6 +273,8 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 @media (max-width: 560px) { .rib-card { bottom: 142px; } .rib-hint { display: none; } }
 .rib.dressing .rib-go, .rib.dressing .rib-pad, .rib.dressing .rib-hint { display: none; }
 .rib-card .rib-later { background: #efe6ff; color: #3a1450; }
+.rib-go .rib-seasonbtn { background: rgba(138,77,224,.95); }
+.rib-seasons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 10px; }
 .rib-ward { position: absolute; right: 10px; top: 70px; bottom: 10px; width: min(360px, 46vw); display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 22px; background: rgba(255,255,255,.96); color: #3a1450; box-shadow: 0 10px 30px rgba(58,20,80,.35); z-index: 4; }
 .rib-ward[hidden] { display: none; }
 .rib-tabs { display: flex; flex-wrap: wrap; gap: 5px; } .rib-tabs button { border: 0; border-radius: 999px; padding: 7px 11px; background: #f3e6ff; color: #3a1450; font: 600 13px var(--font-display); cursor: pointer; } .rib-tabs button.on { background: #8a4de0; color: #fff; }
@@ -12172,6 +12174,103 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB_FIELDS.forEach(function (f) { var v = h[f.k], n = (f.cols || f.names).length; if (f.vals) { if (f.vals.indexOf(v) >= 0) d[f.k] = v; } else if (typeof v === 'number' && v % 1 === 0 && v >= 0 && v < n) d[f.k] = v; });
     return d;
   }
+  /* ----- seasons: 'auto' follows the device's month (northern-hemisphere seasons; December is Christmas) ----- */
+  var RIB_SEASONS = [['auto', 'Auto'], ['winter', 'Winter'], ['christmas', 'Christmas'], ['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn']];
+  var RIB_LOOKS = {
+    winter: { sky: ['#8fbfe8', '#e8f4ff'], fog: '#e8f2fc', lawn: '#eef6ff', trees: ['#f4fbff', '#b8dcc8', '#dcefff', '#9cc8b4'], fall: '#ffffff', n: 170, speed: 20, size: 1.5 },
+    christmas: { sky: ['#3d4f9a', '#c9b8ee'], fog: '#cdc2ee', lawn: '#eef2ff', trees: ['#3f9a6a', '#f4fbff', '#2f8a5a', '#dcefff'], fall: '#ffffff', n: 170, speed: 20, size: 1.5 },
+    spring: { sky: ['#9fd8ff', '#ffe0f1'], fog: '#ffd9ec', lawn: '#a8e0a0', trees: ['#ffb3d9', '#ff9ed8', '#ffd0e8', '#9be37f'], fall: '#ffb3d9', n: 70, speed: 13, size: 1.7 },
+    summer: { sky: ['#55b8ff', '#fff0b8'], fog: '#e8f4d8', lawn: '#8fd873', trees: ['#4fbf5a', '#7ccf6a', '#2f9a55', '#9be37f'], fall: null, n: 0, speed: 0, size: 0 },
+    autumn: { sky: ['#9fc0e8', '#ffdcae'], fog: '#f6d9b8', lawn: '#cfd47e', trees: ['#ff9b3d', '#e8603c', '#ffc23d', '#b8642c'], fall: '#e8803c', n: 80, speed: 17, size: 2.3 }
+  };
+  function ribSeason(setting, now) {
+    if (setting !== 'auto' && RIB_LOOKS[setting]) return setting;
+    var m = (now || new Date()).getMonth();
+    return m === 11 ? 'christmas' : m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
+  }
+  /* repaint the town for the season and swap its decorations */
+  RIB.applySeason = function () {
+    var id = ribSeason(RIB.data.season), L = RIB_LOOKS[id], el = $('.rib'), i;
+    RIB.season = id;
+    if (el) el.style.background = 'linear-gradient(' + L.sky[0] + ' 0, ' + L.sky[1] + ' 55%, ' + L.fog + ' 100%)';
+    var b = $('#ribSeasonName'); if (b) b.textContent = RIB_SEASONS.filter(function (q) { return q[0] === id; })[0][1];
+    if (!RIB.scene) return;
+    var TH = THREE, mat = RIB.mat;
+    RIB.scene.fog.color.set(L.fog); RIB.lawn.material = mat(L.lawn);
+    RIB.canopy.forEach(function (m, k) { m.material = mat(L.trees[(k >> 1) % 4]); });
+    if (RIB.deco) { RIB.scene.remove(RIB.deco); RIB.deco.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); }
+    var D = new TH.Group(); RIB.deco = D; RIB.scene.add(D); RIB.fall = []; RIB.lights = []; RIB.flaps = [];
+    function mesh(geo, c, x, y, z, parent) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); (parent || D).add(m); return m; }
+    function ball(r, c, x, y, z, parent) { return mesh(new TH.IcosahedronGeometry(r, 1), c, x, y, z, parent); }
+    function cyl(rt, rb, h, c, x, y, z, seg, parent) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 12), c, x, y, z, parent); }
+    function box(w, h, d, c, x, y, z, parent) { return mesh(new TH.BoxGeometry(w, h, d), c, x, y, z, parent); }
+    var snowy = id === 'winter' || id === 'christmas';
+    if (snowy) {
+      [[-98, 62], [86, -112], [96, 96]].forEach(function (q) {
+        var x = q[0], z = q[1]; ball(11, '#ffffff', x, 10, z); ball(8, '#ffffff', x, 25, z); ball(6, '#ffffff', x, 37, z);
+        var nose = mesh(new TH.ConeGeometry(1.6, 7, 8), '#ff9b3d', x, 37, z + 8); nose.rotation.x = Math.PI / 2; [-2.2, 2.2].forEach(function (e) { ball(0.9, '#2a2447', x + e, 39.5, z + 5.4); });
+        cyl(4.4, 4.4, 7, '#2a2447', x, 45, z); cyl(7, 7, 1, '#2a2447', x, 41.6, z); cyl(8.3, 8.3, 2.6, '#e0457b', x, 31, z);
+      });
+      /* snow settled on the plaza edge and a frozen fountain */
+      for (i = 0; i < 26; i++) { var a = i / 26 * 6.283 + 0.12; ball(5 + (i % 3) * 2, '#ffffff', Math.cos(a) * 155, 0, Math.sin(a) * 155).scale.y = 0.45; }
+      cyl(36.5, 36.5, 1.2, '#dff4ff', 0, 13.4, 0, 24);
+    }
+    if (id === 'christmas') {
+      var tx = -88, tz = -150;
+      cyl(6, 8, 18, '#8a5a3a', tx, 9, tz);
+      [[40, 44, 34], [31, 40, 58], [22, 36, 80]].forEach(function (q) { mesh(new TH.ConeGeometry(q[0], q[1], 12), '#2f8a5a', tx, q[2], tz); });
+      var cols = ['#ff4d6d', '#ffd34e', '#4fb3ec', '#ff9ed8'];
+      for (i = 0; i < 34; i++) { var ta = i * 2.4, th = 20 + i * 2.15, tr = th < 46 ? 40 - (th - 14) * 0.8 : th < 68 ? 31 - (th - 40) * 0.7 : 22 - (th - 62) * 0.55; RIB.lights.push(ball(2.5, cols[i % 4], tx + Math.cos(ta) * Math.max(4, tr), th, tz + Math.sin(ta) * Math.max(4, tr))); }
+      var star = mesh(new TH.OctahedronGeometry(8), '#ffd34e', tx, 103, tz); star.scale.z = 0.4;
+      [[24, 26, '#e0457b'], [-26, 30, '#4a6cf0'], [4, 40, '#ffd34e'], [34, 2, '#2fbf71']].forEach(function (q) { box(13, 11, 13, q[2], tx + q[0], 5.5, tz + q[1]); box(13.4, 11.4, 3, '#ffffff', tx + q[0], 5.5, tz + q[1]); ball(2.4, '#ffffff', tx + q[0], 12.5, tz + q[1]); });
+      /* fairy lights on the welcome arch and round the lamp posts, and candy canes by the paths */
+      for (i = 0; i < 17; i++) RIB.lights.push(ball(2.4, cols[i % 4], -56 + i * 7, 91 - Math.sin(i / 16 * Math.PI) * 7, 306));
+      [[-95, -135], [95, -135], [-142, 42], [142, 42]].forEach(function (q) { for (var k = 0; k < 8; k++) RIB.lights.push(ball(2, cols[k % 4], q[0] + Math.cos(k * 1.6) * 4, 12 + k * 6, q[1] + Math.sin(k * 1.6) * 4)); });
+      [[-62, 66], [62, 66], [-34, -96], [34, -96]].forEach(function (q) { for (var k = 0; k < 7; k++) cyl(1.8, 1.8, 3.6, k % 2 ? '#ffffff' : '#e0245e', q[0], 2 + k * 3.6, q[1], 8); var hook = mesh(new TH.TorusGeometry(4, 1.8, 8, 14, Math.PI), '#e0245e', q[0] + 4, 26, q[1]); hook.rotation.z = 0; });
+    }
+    if (id === 'spring' || id === 'summer') {
+      for (i = 0; i < 40; i++) { var fa = i / 40 * 6.283, fx = Math.cos(fa) * 158, fz = Math.sin(fa) * 158; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, 5); ball(4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 9, fz); }
+    }
+    if (id === 'spring') for (i = 0; i < 7; i++) {
+      var g = new TH.Group(); D.add(g); var wc = ['#ff7eb6', '#ffd34e', '#4fb3ec'][i % 3];
+      var w = [-1, 1].map(function (q) { var piv = new TH.Group(); g.add(piv); var m = mesh(new TH.CircleGeometry(3.6, 10), wc, q * 3.2, 0, 0, piv); m.rotation.x = -Math.PI / 2; m.material = new TH.MeshBasicMaterial({ color: wc, side: TH.DoubleSide }); return piv; });
+      box(0.8, 0.8, 6, '#2a2447', 0, 0, 0, g); RIB.flaps.push({ g: g, w: w, r: 70 + i * 17, h: 30 + (i % 4) * 9, p: i * 1.3 });
+    }
+    if (id === 'summer') {
+      [[-100, 66, '#e0457b'], [100, -112, '#4a6cf0']].forEach(function (q) { cyl(1.4, 1.4, 52, '#fff8e6', q[0], 26, q[1], 8); mesh(new TH.ConeGeometry(30, 15, 8), q[2], q[0], 55, q[1]); box(26, 2, 40, '#ffd34e', q[0] + 20, 1.2, q[1] + 8); });
+      [[96, 96, '#ff5c7a'], [-70, -104, '#4fd1c5']].forEach(function (q) { ball(9, q[2], q[0], 9, q[1]); cyl(9.2, 9.2, 3, '#ffffff', q[0], 9, q[1], 16); });
+      ball(34, '#ffe45e', 260, 330, -520).material = new TH.MeshBasicMaterial({ color: '#ffe45e', fog: false });
+    }
+    if (id === 'autumn') {
+      [[-98, 62], [-84, 78], [96, 96], [84, -112], [100, -96], [-64, -108]].forEach(function (q, k) { var pk = ball(9 + (k % 3) * 2, '#ff8a1f', q[0], 7.5, q[1]); pk.scale.y = 0.75; cyl(1.4, 2, 5, '#3f7a3a', q[0], 15.5 + (k % 3), q[1], 6); });
+      for (i = 0; i < 70; i++) { var la = i * 2.399, lr = 55 + (i * 41 % 200), leaf = mesh(new TH.CircleGeometry(3, 5), ['#ff9b3d', '#e8603c', '#ffc23d'][i % 3], Math.cos(la) * lr, 0.9, Math.sin(la) * lr); leaf.rotation.x = -Math.PI / 2; leaf.rotation.z = la; }
+    }
+    /* falling snow, petals or leaves, kept around the doll */
+    if (L.fall) {
+      var geo = id === 'winter' || id === 'christmas' ? new TH.IcosahedronGeometry(L.size, 0) : new TH.CircleGeometry(L.size, id === 'autumn' ? 5 : 8), fm = new TH.MeshBasicMaterial({ color: L.fall, side: TH.DoubleSide });
+      for (i = 0; i < L.n; i++) { var f = new TH.Mesh(geo, fm); f.position.set((Math.random() - 0.5) * 360, Math.random() * 170, (Math.random() - 0.5) * 360); f.userData = { x: f.position.x, y: f.position.y, z: f.position.z, p: Math.random() * 6.283, v: L.speed * (0.7 + Math.random() * 0.6) }; D.add(f); RIB.fall.push(f); }
+    }
+    RIB.moveSeason(0);
+  };
+  /* the moving parts of the season (held still when reduced motion is on) */
+  RIB.moveSeason = function (dt) {
+    var t = RIB.t, at = RIB.data.town;
+    (RIB.fall || []).forEach(function (f) {
+      var u = f.userData; if (!REDUCE) { u.y -= u.v * dt; if (u.y < 1) u.y += 170; }
+      f.position.set(at.x + ((u.x - at.x + 180) % 360 + 360) % 360 - 180 + (REDUCE ? 0 : Math.sin(t * 1.3 + u.p) * 6), u.y, at.z + ((u.z - at.z + 180) % 360 + 360) % 360 - 180);
+      if (!REDUCE) { f.rotation.x = t + u.p; f.rotation.y = t * 0.7 + u.p; }
+    });
+    (RIB.flaps || []).forEach(function (b) {
+      var a = REDUCE ? b.p : t * 0.35 + b.p, beat = REDUCE ? 0.5 : Math.sin(t * 9 + b.p) * 0.9;
+      b.g.position.set(Math.cos(a) * b.r, b.h + Math.sin(a * 3) * 6, Math.sin(a) * b.r); b.g.rotation.y = -a; b.w[0].rotation.z = -beat; b.w[1].rotation.z = beat;
+    });
+    if (!REDUCE) (RIB.lights || []).forEach(function (l, i) { l.scale.setScalar(0.8 + 0.35 * Math.max(0, Math.sin(t * 2.4 + i * 1.7))); });
+  };
+  RIB.seasonCard = function () {
+    var c = $('#ribCard'); if (!c) return;
+    RIB.shown = 'season'; c.hidden = false;
+    c.innerHTML = '<b>Season</b><div class="rib-seasons">' + RIB_SEASONS.map(function (q) { var on = RIB.data.season === q[0]; return '<button class="rib-chip' + (on ? ' on' : '') + '" data-act="ribseason" data-v="' + q[0] + '" aria-pressed="' + on + '">' + q[1] + '</button>'; }).join('') + '</div><button class="btn small primary" data-act="ribclose">Okay</button>';
+  };
   function ribDefault() {
     return { version: 1, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { passageOpen: false, doorOpen: false, roomOpen: false, teleportRooms: [] },
@@ -12189,6 +12288,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       else if (typeof v === typeof d[k]) d[k] = v;
     });
     d.hero = ribCleanHero(raw.hero);
+    if (!RIB_SEASONS.some(function (q) { return q[0] === d.season; })) d.season = 'auto';
     d.wardrobe = d.wardrobe.filter(function (w) { return w && typeof w === 'object' && w.outfit; }).slice(0, RIB_MAXDRESS).map(function (w, i) { var o = ribCleanHero(w.outfit); return { id: String(w.id || 'd' + i).slice(0, 24), name: String(w.name || 'My dress ' + (i + 1)).slice(0, 24), slot: 'dress', color: RIB_COLS[o.dressColor], saved: true, outfit: o }; });
     if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > 390) { d.town.x = 0; d.town.z = 150; }
     if (!isFinite(d.town.face)) d.town.face = Math.PI; if (!isFinite(d.town.cam)) d.town.cam = 0;
@@ -12198,7 +12298,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   screens.ribbons = function () {
     return '<section class="screen rib"><div class="rib-view" id="ribView"></div>' +
       '<header class="rib-top"><button class="btn small ghost" data-act="ribback">Back to Magical Pets</button><div class="rib-title"><p class="kicker">A game by Mira</p><h2>Ribbon&rsquo;s Dress Up</h2></div><button class="fsbtn sndbtn" data-act="sound" aria-label="Mute sound">' + SND_ICON + '</button></header>' +
-      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '</nav>' +
+      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button></nav>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
@@ -12360,7 +12460,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     cancelAnimationFrame(RIB.raf); ribSave();
     document.removeEventListener('keydown', RIB.kd); document.removeEventListener('keyup', RIB.kd); document.removeEventListener('pointerup', RIB.pu); document.removeEventListener('pointercancel', RIB.pu); window.removeEventListener('blur', RIB.pu);
     if (RIB.r) { try { RIB.r.dispose(); if (RIB.r.forceContextLoss) RIB.r.forceContextLoss(); } catch (e) { /* optional */ } RIB.r = null; }
-    RIB.scene = null;
+    RIB.scene = null; RIB.deco = null; RIB.fall = []; RIB.flaps = []; RIB.lights = [];
   };
   RIB.card = function (p) {
     var c = $('#ribCard'); if (!c) return;
@@ -12382,9 +12482,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     $('.rib-pad').addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-rk]'); if (b) { RIB.keys[b.dataset.rk] = true; RIB.target = null; ev.preventDefault(); } });
     var r = null;
     try { if (window.THREE) r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { r = null; }
-    if (!r) { view.innerHTML = '<p class="rib-no">This device cannot show the 3D town. Use the buttons to visit each place.</p>'; return; }
+    if (!r) { view.innerHTML = '<p class="rib-no">This device cannot show the 3D town. Use the buttons to visit each place.</p>'; RIB.applySeason(); return; }
     RIB.r = r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setClearColor(0x000000, 0); view.appendChild(r.domElement);
-    RIB.build();
+    RIB.build(); RIB.applySeason();
     var down = null;
     view.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, spin: RIB.ward ? RIB.ward.spin : 0, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
     view.addEventListener('pointermove', function (e) { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (RIB.ward) RIB.ward.spin = down.spin + (e.clientX - down.x) * 0.012; else RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; } });
@@ -12417,7 +12517,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     sc.fog = new TH.Fog('#ffd9ec', 520, 1100);
     sc.add(new TH.HemisphereLight(0xffffff, 0xb890cc, 0.74)); var sun = new TH.DirectionalLight(0xfff0dd, 0.42); sun.position.set(-200, 500, 250); sc.add(sun);
     /* ground: lawn, the round plaza and a path to every place */
-    disc(900, '#a8e0a0', 0, -0.4, 0); disc(150, '#ffe3ef', 0, 0, 0); disc(118, '#ffd0e6', 0, 0.15, 0); disc(70, '#fff2f8', 0, 0.3, 0);
+    RIB.lawn = disc(900, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
+    disc(150, '#ffe3ef', 0, 0, 0); disc(118, '#ffd0e6', 0, 0.15, 0); disc(70, '#fff2f8', 0, 0.3, 0);
     RIB_PLACES.forEach(function (p) { var len = Math.hypot(p.fx, p.fz), path = box(36, 0.5, len, '#ffeccb', p.fx / 2, 0.2, p.fz / 2); path.rotation.y = Math.atan2(p.fx, p.fz); disc(40, '#ffeccb', p.fx, 0.5, p.fz); });
     /* the fountain in the middle of the plaza */
     cyl(42, 46, 12, '#d9cdf5', 0, 6, 0); cyl(36, 36, 2, '#7fd8ff', 0, 12.5, 0); cyl(7, 9, 34, '#d9cdf5', 0, 24, 0); cyl(20, 12, 6, '#d9cdf5', 0, 40, 0); bow(0, 56, 0, 0.9); block(0, 0, 50);
@@ -12459,7 +12560,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     /* trees, lamps and flowers round the town */
     for (i = 0; i < 46; i++) {
       var an = i / 46 * 6.283 + (i % 3) * 0.03, rad = 395 + (i * 37 % 60), tx = Math.cos(an) * rad, tz = Math.sin(an) * rad;
-      cyl(5, 7, 30, '#9a6a44', tx, 15, tz, null, 7); ball(28, ['#7ccf6a', '#ff9ed8', '#5fbf8a', '#ffc2dd'][i % 4], tx, 48, tz); ball(18, ['#9be37f', '#ffc9ec', '#7fd8a8', '#ffe0ef'][i % 4], tx + 10, 66, tz + 4);
+      cyl(5, 7, 30, '#9a6a44', tx, 15, tz, null, 7); RIB.canopy.push(ball(28, ['#7ccf6a', '#ff9ed8', '#5fbf8a', '#ffc2dd'][i % 4], tx, 48, tz), ball(18, ['#9be37f', '#ffc9ec', '#7fd8a8', '#ffe0ef'][i % 4], tx + 10, 66, tz + 4));
     }
     [[-95, -135], [95, -135], [-142, 42], [142, 42]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
@@ -12516,6 +12617,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       cam.lookAt(lx, ly, lz);
       if (!REDUCE) { RIB.drops.forEach(function (q) { var p = (q.userData.p + RIB.t * 0.55) % 1, rr = 8 + p * 24; q.position.set(Math.cos(q.userData.a) * rr, 44 + Math.sin(p * Math.PI) * 14 - p * 30, Math.sin(q.userData.a) * rr); }); if (RIB.star) RIB.star.rotation.y = RIB.t * 1.2; }
       else RIB.drops.forEach(function (q) { q.visible = false; });
+      RIB.moveSeason(dt);
       RIB.r.render(RIB.scene, cam);
     }
     RIB.raf = requestAnimationFrame(RIB.frame);
@@ -12525,6 +12627,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribgo = function (b) { RIB.jump(b.dataset.p); };
   handlers.ribclose = function () { RIB.card(null); };
   handlers.ribdress = function () { RIB.openWard(); };
+  handlers.ribseasons = function () { if (RIB.on) RIB.seasonCard(); };
+  handlers.ribseason = function (b) { if (!RIB.on) return; RIB.data.season = b.dataset.v; RIB.applySeason(); RIB.seasonCard(); ribSave(); };
   handlers.ribdone = function () { RIB.closeWard(); };
   handlers.ribtab = function (b) { if (!RIB.ward) return; RIB.ward.tab = b.dataset.t; RIB.ward.msg = ''; RIB.ward.sure = null; RIB.renderWard(); };
   handlers.ribpick = function (b) { RIB.pick(b.dataset.k, +b.dataset.v); };
