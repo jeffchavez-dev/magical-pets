@@ -224,5 +224,9 @@ Progress is saved in the player's own browser (localStorage), so each device kee
 
 The title screen has a **Ribbon's Dress Up** button. It opens a separate single-player mode with its own save (`ribbons-dress-up-v1`); it never reads or changes the Magical Pets save, and it uses no network.
 
-So far (Phase 1) it has **Ribbon Town**, a 3D town you walk around: tap the ground or use the arrow pad, arrows or WASD, drag to look around, or use the place buttons to jump to the Wardrobe Shop, VIP Desk, The Big Painting, Pet Garden or Contest Stage. Each place says what is coming. Your spot in town is remembered. The dress-up, pets, secret codes, VIP, seasons and competitions come in later phases.
+So far (Phase 1) it has **Ribbon Town**, a 3D town you walk around: tap the ground or use the arrow pad, arrows or WASD, drag to look around, or use the place buttons to jump to the Wardrobe Shop, VIP Desk, The Big Painting, Pet Garden or Contest Stage. Your spot in town is remembered.
+
+Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The camera turns to face your 3D doll (drag to turn them round, and it moves in close for hair, jewels and face). Choose girl or boy, skin tone, eye color, legs or a mermaid tail, hair, dresses and colors, shoes, a bag, a headband or flower crown, necklace, earrings, makeup and braces. Everything is free for now. **Save this dress** keeps the whole look (up to 24), and the **Saved** tab lets you wear it again or delete it (tap Delete, then Sure?).
+
+Pets, secret codes, VIP, seasons and competitions come in later phases.
 

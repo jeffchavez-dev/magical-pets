@@ -271,6 +271,21 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-card:not([hidden]) ~ .rib-hint { display: none; }
 .rib-hint { position: absolute; left: 10px; bottom: 8px; margin: 0; color: #3a1450; font-size: 12px; font-weight: 700; pointer-events: none; }
 @media (max-width: 560px) { .rib-card { bottom: 142px; } .rib-hint { display: none; } }
+.rib.dressing .rib-go, .rib.dressing .rib-pad, .rib.dressing .rib-hint { display: none; }
+.rib-card .rib-later { background: #efe6ff; color: #3a1450; }
+.rib-ward { position: absolute; right: 10px; top: 70px; bottom: 10px; width: min(360px, 46vw); display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 22px; background: rgba(255,255,255,.96); color: #3a1450; box-shadow: 0 10px 30px rgba(58,20,80,.35); z-index: 4; }
+.rib-ward[hidden] { display: none; }
+.rib-tabs { display: flex; flex-wrap: wrap; gap: 5px; } .rib-tabs button { border: 0; border-radius: 999px; padding: 7px 11px; background: #f3e6ff; color: #3a1450; font: 600 13px var(--font-display); cursor: pointer; } .rib-tabs button.on { background: #8a4de0; color: #fff; }
+.rib-wbody { flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
+.rib-row { margin: 6px 0 10px; } .rib-row > span { display: block; font: 700 13px var(--font-display); margin-bottom: 5px; } .rib-row > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.rib-chip { min-height: 36px; padding: 0 12px; border: 2px solid #e6d4ff; border-radius: 999px; background: #fff; color: #3a1450; font: 600 13px var(--font-display); cursor: pointer; } .rib-chip.on { border-color: #ff4f9a; background: #ffe0ef; }
+.rib-sw { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #c9b8e8; cursor: pointer; } .rib-sw.on { box-shadow: 0 0 0 3px #ff4f9a; }
+.rib-dress { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #efe6ff; } .rib-dress i { width: 26px; height: 26px; border-radius: 8px; flex: none; box-shadow: 0 0 0 1px #c9b8e8; } .rib-dress b { flex: 1; font-size: 14px; text-align: left; }
+.rib-dress button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: #8a4de0; color: #fff; font: 600 13px var(--font-display); cursor: pointer; } .rib-dress button.del { background: #ffe0e6; color: #b01840; }
+.rib-empty { font-size: 14px; }
+.rib-wmsg { margin: 0; min-height: 18px; font-size: 13px; font-weight: 700; color: #8a4de0; }
+.rib-wfoot { display: flex; gap: 8px; } .rib-wfoot .btn { flex: 1; min-height: 42px; font-size: 15px; padding: 0 8px; } .rib-wfoot .btn:not(.primary) { background: #efe6ff; color: #3a1450; }
+@media (max-width: 699px) { .rib-ward { left: 8px; right: 8px; top: auto; width: auto; height: 46%; bottom: 8px; } }
 .hv3 { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
 .hv.walk3d .hv-world { visibility: hidden; }
 .dive .dv3 { position: absolute; left: 0; top: 0; display: block; touch-action: none; }
@@ -12125,14 +12140,40 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB = { on: false, data: null };
   /* every place in town: where its building stands (x, z), where you stand to visit it (fx, fz) and what is there for now */
   var RIB_PLACES = [
-    { id: 'wardrobe', n: 'Wardrobe Shop', x: -230, z: -80, fx: -175, fz: -45, col: '#ff7eb6', text: 'Dresses, hairstyles, shoes, bags and the mermaid tail will be here. Opening in the next update.' },
+    { id: 'wardrobe', n: 'Wardrobe Shop', x: -230, z: -80, fx: -175, fz: -45, col: '#ff7eb6', text: 'Change your dress, hair, shoes, bag, jewels and face, try the mermaid tail, and save your favourite looks.' },
     { id: 'vip', n: 'VIP Desk', x: 230, z: -80, fx: 175, fz: -45, col: '#b388ff', text: 'This is where VIP cards will be given out. The desk is not open yet.' },
     { id: 'secret', n: 'The Big Painting', x: 0, z: -285, fx: 0, fz: -220, col: '#4fb3ec', text: 'A very big painting. Is there something behind it? Not yet...' },
     { id: 'pets', n: 'Pet Garden', x: -230, z: 170, fx: -170, fz: 130, col: '#7ccf6a', text: 'A cosy garden for pets. The pet shop is coming soon.' },
     { id: 'contest', n: 'Contest Stage', x: 230, z: 170, fx: 170, fz: 130, col: '#ffd34e', text: 'Mermaid Christmas and First Day at School will be held here. Coming soon.' }
   ];
+  /* ----- wardrobe choices (the labels are plain descriptions; Mira can rename any of them) ----- */
+  var RIB_COLS = ['#ff5fa2', '#ff9ec4', '#e0457b', '#ff9b3d', '#ffd34e', '#7ccf6a', '#4fb3ec', '#4a6cf0', '#9b6bf0', '#ffffff', '#2a2447'];
+  var RIB_EYES = ['#2a1a55', '#6b4020', '#2f7fd0', '#2f9a55', '#8a4de0', '#7a8699'];
+  var RIB_TABS = [['body', 'Me'], ['hair', 'Hair'], ['clothes', 'Clothes'], ['shoes', 'Shoes & bag'], ['jewels', 'Jewels'], ['face', 'Face'], ['saved', 'Saved']];
+  var RIB_FIELDS = [
+    { k: 'gender', tab: 'body', t: 'I am', names: ['Girl', 'Boy'] }, { k: 'skin', tab: 'body', t: 'Skin tone', cols: LOOK.skin }, { k: 'eyes', tab: 'body', t: 'Eye color', cols: RIB_EYES },
+    { k: 'body', tab: 'body', t: 'Legs or tail', names: ['Legs', 'Mermaid tail'], vals: ['normal', 'mermaid'] }, { k: 'tailColor', tab: 'body', t: 'Tail color', cols: RIB_COLS, mermaid: true },
+    { k: 'hairStyle', tab: 'hair', t: 'Hair style', names: ['Buns', 'Long', 'Ponytail', 'Bob', 'Pigtails', 'Short'] }, { k: 'hairColor', tab: 'hair', t: 'Hair color', cols: LOOK.hairColor },
+    { k: 'dress', tab: 'clothes', t: 'Dress', names: ['Top and bottom', 'Short dress', 'Long dress', 'Ball gown', 'Layer dress'] }, { k: 'dressColor', tab: 'clothes', t: 'Dress color', cols: RIB_COLS },
+    { k: 'top', tab: 'clothes', t: 'Top color', cols: LOOK.top }, { k: 'bottom', tab: 'clothes', t: 'Bottom color', cols: LOOK.bottom },
+    { k: 'shoes', tab: 'shoes', t: 'Shoes', names: ['Sneakers', 'Flats', 'Boots', 'Heels'] }, { k: 'shoesColor', tab: 'shoes', t: 'Shoe color', cols: RIB_COLS },
+    { k: 'bag', tab: 'shoes', t: 'Bag', names: ['None', 'Handbag', 'Backpack', 'Basket'] }, { k: 'bagColor', tab: 'shoes', t: 'Bag color', cols: RIB_COLS },
+    { k: 'headband', tab: 'jewels', t: 'On my head', names: ['Ribbon bow', 'Headband', 'Flower crown', 'Nothing'] }, { k: 'headbandColor', tab: 'jewels', t: 'Head color', cols: RIB_COLS },
+    { k: 'necklace', tab: 'jewels', t: 'Necklace', names: ['None', 'Beads', 'Heart', 'Pearls'] }, { k: 'earrings', tab: 'jewels', t: 'Earrings', names: ['None', 'Studs', 'Hoops', 'Stars'] },
+    { k: 'makeup', tab: 'face', t: 'Makeup', names: ['None', 'Rosy cheeks', 'Lipstick', 'Sparkly'] }, { k: 'braces', tab: 'face', t: 'Braces', names: ['None', 'Silver', 'Rainbow'] }
+  ];
+  var RIB_MAXDRESS = 24;
+  function ribHero() { return { name: '', gender: 0, skin: 1, eyes: 0, body: 'normal', tailColor: 6, hairStyle: 0, hairColor: 1, dress: 0, dressColor: 0, top: 0, bottom: 0, shoes: 0, shoesColor: 9, bag: 0, bagColor: 4, headband: 0, headbandColor: 0, necklace: 0, earrings: 0, makeup: 1, braces: 0 }; }
+  /* keep only choices that exist; anything odd goes back to the usual one */
+  function ribCleanHero(h) {
+    var d = ribHero();
+    if (!h || typeof h !== 'object') return d;
+    if (typeof h.name === 'string') d.name = h.name.slice(0, 20);
+    RIB_FIELDS.forEach(function (f) { var v = h[f.k], n = (f.cols || f.names).length; if (f.vals) { if (f.vals.indexOf(v) >= 0) d[f.k] = v; } else if (typeof v === 'number' && v % 1 === 0 && v >= 0 && v < n) d[f.k] = v; });
+    return d;
+  }
   function ribDefault() {
-    return { version: 1, hero: { name: '', gender: 0, skin: 1, hairStyle: 1, hairColor: 1, face: 0, outfit: 0, top: 0, bottom: 0, acc: 0, body: 'normal' },
+    return { version: 1, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { passageOpen: false, doorOpen: false, roomOpen: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0 } };
   }
@@ -12147,8 +12188,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       else if (d[k] && typeof d[k] === 'object') { if (v && typeof v === 'object') Object.keys(d[k]).forEach(function (j) { if (v[j] !== undefined && (d[k][j] === null || typeof v[j] === typeof d[k][j])) d[k][j] = v[j]; }); }
       else if (typeof v === typeof d[k]) d[k] = v;
     });
-    var def = ribDefault().hero;
-    ['skin', 'hairColor', 'top', 'bottom'].forEach(function (k) { var list = LOOK[k]; if (!(d.hero[k] >= 0 && d.hero[k] < list.length && d.hero[k] % 1 === 0)) d.hero[k] = def[k]; });
+    d.hero = ribCleanHero(raw.hero);
+    d.wardrobe = d.wardrobe.filter(function (w) { return w && typeof w === 'object' && w.outfit; }).slice(0, RIB_MAXDRESS).map(function (w, i) { var o = ribCleanHero(w.outfit); return { id: String(w.id || 'd' + i).slice(0, 24), name: String(w.name || 'My dress ' + (i + 1)).slice(0, 24), slot: 'dress', color: RIB_COLS[o.dressColor], saved: true, outfit: o }; });
     if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > 390) { d.town.x = 0; d.town.z = 150; }
     if (!isFinite(d.town.face)) d.town.face = Math.PI; if (!isFinite(d.town.cam)) d.town.cam = 0;
     return d;
@@ -12159,30 +12200,163 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<header class="rib-top"><button class="btn small ghost" data-act="ribback">Back to Magical Pets</button><div class="rib-title"><p class="kicker">A game by Mira</p><h2>Ribbon&rsquo;s Dress Up</h2></div><button class="fsbtn sndbtn" data-act="sound" aria-label="Mute sound">' + SND_ICON + '</button></header>' +
       '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '</nav>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
+      '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
   };
-  /* the doll: a small low-poly 3D girl or boy, coloured from the look */
-  function ribDoll(L, mat) {
-    var TH = THREE, g = new TH.Group(), skin = LOOK.skin[L.skin], hair = LOOK.hairColor[L.hairColor], top = LOOK.top[L.top], bot = LOOK.bottom[L.bottom];
+  /* the doll: a small low-poly 3D girl or boy, dressed from the hero's choices. It faces +z; feet at height 0. */
+  function ribDoll(h, mat) {
+    var TH = THREE, g = new TH.Group(), skin = LOOK.skin[h.skin], hair = LOOK.hairColor[h.hairColor], top = LOOK.top[h.top], bot = LOOK.bottom[h.bottom], dc = RIB_COLS[h.dressColor], mermaid = h.body === 'mermaid', dressed = h.dress > 0, i;
     function add(parent, geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); parent.add(m); return m; }
-    var legs = [-3.4, 3.4].map(function (x) { var leg = new TH.Group(); leg.position.set(x, 15, 0); add(leg, new TH.CylinderGeometry(2.2, 2, 13, 8), skin, 0, -6.5, 0); add(leg, new TH.BoxGeometry(4.8, 3, 7), '#ffffff', 0, -13.4, 1.2); g.add(leg); return leg; });
-    if (L.gender === 0) add(g, new TH.CylinderGeometry(5.4, 11, 11, 10), bot, 0, 18.5, 0); else add(g, new TH.CylinderGeometry(5.6, 6.2, 9, 10), bot, 0, 17.5, 0);
-    add(g, new TH.CylinderGeometry(5, 5.6, 12, 10), top, 0, 29, 0);
-    var arms = [-1, 1].map(function (s) { var arm = new TH.Group(); arm.position.set(s * 6.4, 33.5, 0); add(arm, new TH.CylinderGeometry(1.7, 1.5, 12, 7), skin, s * 1.4, -5.5, 0).rotation.z = s * 0.24; add(arm, new TH.SphereGeometry(2.6, 8, 6), top, 0, 0, 0); g.add(arm); return arm; });
-    add(g, new TH.SphereGeometry(9.2, 18, 14), skin, 0, 44, 0);
-    [-3.1, 3.1].forEach(function (x) { add(g, new TH.SphereGeometry(1.25, 8, 8), '#2a1a55', x, 44.6, 8.6); add(g, new TH.SphereGeometry(1.4, 8, 8), '#ff9ab5', x * 1.8, 41.6, 7.4); });
-    add(g, new TH.BoxGeometry(3.4, 0.9, 0.8), '#b5415a', 0, 40.6, 8.8);
-    var cap = add(g, new TH.SphereGeometry(10, 18, 14, 0, 6.2832, 0, 1.75), hair, 0, 44.8, -0.9); cap.rotation.x = -0.42;
-    if (L.gender === 0) { add(g, new TH.CylinderGeometry(7.2, 5, 17, 10), hair, 0, 36.5, -5.4); [-8.6, 8.6].forEach(function (x) { add(g, new TH.SphereGeometry(4, 10, 8), hair, x, 49, -2); }); }
-    /* the ribbon bow */
-    [-1, 1].forEach(function (s) { var c = add(g, new TH.ConeGeometry(3.4, 6.4, 8), '#ff4f9a', s * 3.4, 55.2, -0.5); c.rotation.z = s * Math.PI / 2; });
-    add(g, new TH.SphereGeometry(1.8, 8, 8), '#ffd34e', 0, 55.2, -0.5);
-    g.userData = { legs: legs, arms: arms };
+    function cyl(parent, rt, rb, ht, c, x, y, z, seg) { return add(parent, new TH.CylinderGeometry(rt, rb, ht, seg || 12), c, x, y, z); }
+    function ball(parent, r, c, x, y, z) { return add(parent, new TH.SphereGeometry(r, 10, 8), c, x, y, z); }
+    function box(parent, w, ht, d, c, x, y, z) { return add(parent, new TH.BoxGeometry(w, ht, d), c, x, y, z); }
+    function ring(parent, r, t, c, x, y, z, arc) { return add(parent, new TH.TorusGeometry(r, t, 8, 24, arc || Math.PI * 2), c, x, y, z); }
+    var legs = [], tail = null, sc = RIB_COLS[h.shoesColor];
+    if (!mermaid) {
+      legs = [-3.4, 3.4].map(function (x) {
+        var leg = new TH.Group(); leg.position.set(x, 15, 0); g.add(leg); cyl(leg, 2.2, 2, 13, skin, 0, -6.5, 0, 8);
+        if (h.shoes === 0) { box(leg, 4.8, 3, 7, sc, 0, -13.4, 1.2); box(leg, 5, 0.8, 7.2, '#ffffff', 0, -14.7, 1.2); }
+        else if (h.shoes === 1) box(leg, 4.4, 1.8, 6.4, sc, 0, -14, 1);
+        else if (h.shoes === 2) { cyl(leg, 2.8, 2.7, 8, sc, 0, -9.6, 0, 10); box(leg, 5, 2.8, 7, sc, 0, -13.5, 1.2); }
+        else { box(leg, 4, 1.6, 5.6, sc, 0, -13, 1.8).rotation.x = 0.3; cyl(leg, 0.6, 0.4, 3.4, sc, 0, -13.4, -1.4, 6); }
+        return leg;
+      });
+      if (dressed) {
+        if (h.dress === 1) cyl(g, 5.4, 11, 11, dc, 0, 18.5, 0);
+        else if (h.dress === 2) cyl(g, 5.4, 13, 20, dc, 0, 14, 0);
+        else if (h.dress === 3) { cyl(g, 5.4, 19, 21, dc, 0, 13.5, 0, 20); ring(g, 18.4, 0.7, '#ffffff', 0, 3.8, 0).rotation.x = Math.PI / 2; for (i = 0; i < 10; i++) ball(g, 0.8, '#fff3a8', Math.cos(i / 10 * 6.283) * 13.6, 10, Math.sin(i / 10 * 6.283) * 13.6); }
+        else { cyl(g, 5.4, 9, 7, dc, 0, 20.5, 0); cyl(g, 8, 12, 6, '#ffffff', 0, 15.5, 0); cyl(g, 10.6, 15, 6, dc, 0, 11, 0); }
+        ring(g, 5.5, 0.8, '#ffffff', 0, 24, 0).rotation.x = Math.PI / 2;
+      } else if (h.gender === 0) cyl(g, 5.4, 11, 11, bot, 0, 18.5, 0); else cyl(g, 5.6, 6.2, 9, bot, 0, 17.5, 0);
+    } else {
+      var tc = RIB_COLS[h.tailColor];
+      tail = new TH.Group(); tail.position.set(0, 23, 0); g.add(tail);
+      cyl(tail, 5.8, 5, 8, tc, 0, -3.5, 0); cyl(tail, 5, 3.4, 8, tc, 0, -11, -0.9).rotation.x = 0.22; cyl(tail, 3.4, 1.8, 7, tc, 0, -17.4, -3.4).rotation.x = 0.6;
+      [-1, 1].forEach(function (q) { var fin = add(tail, new TH.ConeGeometry(6.4, 13, 8), tc, q * 4.8, -21, -8); fin.rotation.set(0.75, 0, q * 2.25); fin.scale.z = 0.28; });
+      for (i = 0; i < 9; i++) ball(tail, 1.2, '#ffffff', ((i % 3) - 1) * 2.8, -2 - Math.floor(i / 3) * 3.6, 5.3 - Math.floor(i / 3) * 0.75).scale.set(1, 0.8, 0.35);
+      ring(g, 5.7, 1, '#ffffff', 0, 23, 0).rotation.x = Math.PI / 2;
+    }
+    cyl(g, 5, 5.6, 12, dressed ? dc : top, 0, 29, 0);
+    var arms = [-1, 1].map(function (q) {
+      var arm = new TH.Group(); arm.position.set(q * 6.4, 33.5, 0); g.add(arm); cyl(arm, 1.7, 1.5, 12, skin, q * 1.4, -5.5, 0, 7).rotation.z = q * 0.24; ball(arm, 2.6, dressed ? dc : top, 0, 0, 0); ball(arm, 1.9, skin, q * 2.9, -11.6, 0);
+      return arm;
+    });
+    /* the bag */
+    var bc = RIB_COLS[h.bagColor];
+    if (h.bag === 1) { box(arms[1], 6, 5, 3.2, bc, 3.2, -16, 0); ring(arms[1], 2.4, 0.5, bc, 3.2, -13.4, 0, Math.PI); ball(arms[1], 0.8, '#ffd34e', 3.2, -15, 1.9); }
+    else if (h.bag === 2) { box(g, 10, 11, 5, bc, 0, 28.5, -7.4); box(g, 7, 4.5, 1.4, '#ffffff', 0, 26, -10.2); [-3.6, 3.6].forEach(function (x) { box(g, 1.2, 12, 1, bc, x, 29.5, 5.4); }); }
+    else if (h.bag === 3) { cyl(arms[1], 4.4, 3.2, 4.4, bc, 3.2, -16.4, 0); ring(arms[1], 3.8, 0.55, '#c98b4b', 3.2, -14.4, 0, Math.PI); ball(arms[1], 1.4, '#ff5fa2', 2, -13.8, 0); ball(arms[1], 1.4, '#ffd34e', 4.6, -13.8, 0); }
+    /* head and face */
+    ball(g, 1, skin, 0, 35.5, 0).scale.set(2.6, 2, 2.6);
+    add(g, new TH.SphereGeometry(9.2, 22, 18), skin, 0, 44, 0);
+    var eye = RIB_EYES[h.eyes];
+    [-3.1, 3.1].forEach(function (x) { ball(g, 1.5, eye, x, 44.8, 8.5).scale.set(1, 1.15, 0.6); ball(g, 0.5, '#ffffff', x + 0.5, 45.5, 9.5); });
+    var rosy = h.makeup === 1 || h.makeup === 3;
+    [-5.6, 5.6].forEach(function (x) { ball(g, rosy ? 1.9 : 1.1, rosy ? '#ff6f9c' : '#ffb0c0', x, 41.6, 7.2).scale.set(1, 0.7, 0.45); });
+    var lips = h.makeup === 2 ? '#e0245e' : h.makeup === 3 ? '#ff5fa2' : '#b5415a';
+    if (h.braces) {
+      box(g, 4.8, 2.2, 0.8, lips, 0, 40.2, 8.75); box(g, 4, 1.2, 0.6, '#ffffff', 0, 40.5, 9.1);
+      for (i = 0; i < 5; i++) box(g, 0.55, 0.55, 0.4, h.braces === 1 ? '#aab4c4' : ['#ff5c7a', '#ff9b3d', '#ffd34e', '#2fbf71', '#4a6cf0'][i], -1.5 + i * 0.75, 40.5, 9.45);
+    } else box(g, h.makeup === 2 ? 3.6 : 3.2, h.makeup === 2 ? 1.5 : 0.9, 0.8, lips, 0, 40.4, 8.85);
+    if (h.makeup === 3) [-3.1, 3.1].forEach(function (x) { ball(g, 1.9, '#9b6bf0', x, 46.5, 8.1).scale.set(1.1, 0.45, 0.45); [[x * 2, 43.4], [x * 1.7, 40.8]].forEach(function (q) { add(g, new TH.OctahedronGeometry(0.7), '#fff3a8', q[0], q[1], 7.4); }); });
+    /* hair */
+    var cap = add(g, new TH.SphereGeometry(10, 22, 16, 0, 6.2832, 0, 1.75), hair, 0, 44.8, -0.9); cap.rotation.x = -0.42;
+    var hs = h.hairStyle;
+    if (hs === 0) { cyl(g, 7.2, 5, 17, hair, 0, 36.5, -5.4); [-8.6, 8.6].forEach(function (x) { ball(g, 4, hair, x, 49, -2); }); }
+    else if (hs === 1) { cyl(g, 8.4, 6.4, 25, hair, 0, 33, -5.2); [-8.4, 8.4].forEach(function (x) { cyl(g, 2.2, 1.4, 16, hair, x, 38, 0.5, 8); }); }
+    else if (hs === 2) { ball(g, 3.4, hair, 0, 50, -9); cyl(g, 3.6, 1.2, 20, hair, 0, 40, -12.4).rotation.x = 0.35; ring(g, 2.8, 0.8, '#ff5fa2', 0, 49, -10).rotation.x = 1.2; }
+    else if (hs === 3) { cyl(g, 9.9, 8.8, 10, hair, 0, 41, -3.2, 18); }
+    else if (hs === 4) { [-1, 1].forEach(function (q) { ball(g, 3, hair, q * 9, 45, -2); cyl(g, 2.8, 0.8, 17, hair, q * 11.4, 36.5, -2, 8).rotation.z = q * 0.28; ball(g, 1.4, '#ff5fa2', q * 9.8, 43.2, -0.6); }); }
+    /* head things */
+    var hc = RIB_COLS[h.headbandColor];
+    if (h.headband === 0) { [-1, 1].forEach(function (q) { add(g, new TH.ConeGeometry(3.4, 6.4, 8), hc, q * 3.4, 55.4, -0.5).rotation.z = q * Math.PI / 2; }); ball(g, 1.8, '#ffd34e', 0, 55.4, -0.5); }
+    else if (h.headband === 1) { ring(g, 10, 0.9, hc, 0, 45.4, 0.4, Math.PI).rotation.x = -0.12; }
+    else if (h.headband === 2) { for (i = 0; i < 9; i++) { var a = (i - 4) * 0.33; ball(g, 1.9, i % 2 ? '#ffffff' : hc, Math.sin(a) * 9.6, 45 + Math.cos(a) * 9.8, 1.6); ball(g, 0.8, '#ffd34e', Math.sin(a) * 9.9, 45 + Math.cos(a) * 10.1, 3); } }
+    /* necklace and earrings */
+    if (h.necklace) {
+      if (h.necklace === 2) { ring(g, 4.6, 0.3, '#ffd34e', 0, 34.4, 0.8).rotation.x = 1.15; add(g, new TH.OctahedronGeometry(1.7), '#ff3d78', 0, 31.4, 5.7).scale.z = 0.5; }
+      else for (i = 0; i < 13; i++) { var na = i / 12 * Math.PI; ball(g, h.necklace === 1 ? 0.85 : 1.05, h.necklace === 1 ? ['#ff5c7a', '#4fb3ec', '#ffd34e'][i % 3] : '#fffaf0', Math.cos(na) * 5.2, 34.6 - Math.sin(na) * 2.4, Math.sin(na) * 5.2); }
+    }
+    if (h.earrings) [-9.6, 9.6].forEach(function (x) {
+      if (h.earrings === 1) ball(g, 1.1, '#ffd34e', x, 42.6, 1.5);
+      else if (h.earrings === 2) ring(g, 2, 0.4, '#ffd34e', x, 40.6, 1.5).rotation.y = Math.PI / 2;
+      else add(g, new TH.OctahedronGeometry(1.8), '#fff3a8', x, 40.8, 1.8);
+    });
+    g.userData = { legs: legs, arms: arms, tail: tail };
     return g;
   }
+  /* put a freshly dressed doll in the town in place of the old one */
+  RIB.dressDoll = function () {
+    if (!RIB.scene) return;
+    var old = RIB.doll;
+    if (old) { RIB.scene.remove(old); old.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); }
+    RIB.doll = ribDoll(RIB.data.hero, RIB.mat); RIB.scene.add(RIB.doll);
+  };
+  /* ----- the wardrobe ----- */
+  RIB.openWard = function () {
+    var p = RIB_PLACES[0], t = RIB.data.town;
+    RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.quiet = p.id;
+    t.x = p.fx; t.z = p.fz; t.face = Math.atan2(-p.fx, -p.fz); t.cam = Math.atan2(p.x - p.fx, -(p.z - p.fz));
+    RIB.ward = { tab: 'body', spin: 0, sure: null, msg: '', scroll: 0 }; RIB.snap = REDUCE; RIB.w = 0;
+    var el = $('.rib'); if (el) el.classList.add('dressing');
+    RIB.renderWard(); ribSave();
+  };
+  RIB.closeWard = function () {
+    if (!RIB.ward) return;
+    RIB.ward = null; RIB.w = 0; RIB.snap = true;
+    var el = $('.rib'); if (el) el.classList.remove('dressing');
+    var w = $('#ribWard'); if (w) { w.hidden = true; w.innerHTML = ''; }
+    ribSave();
+  };
+  RIB.renderWard = function () {
+    var host = $('#ribWard'), W = RIB.ward; if (!host || !W) return;
+    var h = RIB.data.hero, body = host.querySelector('.rib-wbody'), top = body && W.shownTab === W.tab ? body.scrollTop : 0, html = '';
+    if (W.tab === 'saved') {
+      html = RIB.data.wardrobe.length ? RIB.data.wardrobe.map(function (d) {
+        return '<div class="rib-dress"><i style="background:' + (d.outfit.dress ? RIB_COLS[d.outfit.dressColor] : LOOK.top[d.outfit.top]) + '"></i><b>' + esc(d.name) + '</b><button data-act="ribwear" data-id="' + esc(d.id) + '">Wear</button><button class="del" data-act="ribdel" data-id="' + esc(d.id) + '" aria-label="Delete ' + esc(d.name) + '">' + (W.sure === d.id ? 'Sure?' : 'Delete') + '</button></div>';
+      }).join('') : '<p class="rib-empty">No saved dresses yet. Tap <b>Save this dress</b> to keep what you are wearing.</p>';
+    } else {
+      html = RIB_FIELDS.filter(function (f) { return f.tab === W.tab && (!f.mermaid || h.body === 'mermaid'); }).map(function (f) {
+        return '<div class="rib-row"><span>' + f.t + '</span><div>' + (f.cols || f.names).map(function (o, i) {
+          var v = f.vals ? f.vals[i] : i, on = h[f.k] === v;
+          return f.cols ? '<button class="rib-sw' + (on ? ' on' : '') + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" style="background:' + o + '" aria-pressed="' + on + '" aria-label="' + f.t + ' ' + (i + 1) + '"></button>' : '<button class="rib-chip' + (on ? ' on' : '') + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" aria-pressed="' + on + '">' + o + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+    }
+    host.hidden = false;
+    host.innerHTML = '<div class="rib-tabs" role="tablist">' + RIB_TABS.map(function (t) { return '<button role="tab" aria-selected="' + (W.tab === t[0]) + '" class="' + (W.tab === t[0] ? 'on' : '') + '" data-act="ribtab" data-t="' + t[0] + '">' + t[1] + (t[0] === 'saved' && RIB.data.wardrobe.length ? ' (' + RIB.data.wardrobe.length + ')' : '') + '</button>'; }).join('') + '</div>' +
+      '<div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribdone">Done</button></div>';
+    W.shownTab = W.tab; host.querySelector('.rib-wbody').scrollTop = top;
+  };
+  RIB.pick = function (k, i) {
+    var f = RIB_FIELDS.filter(function (q) { return q.k === k; })[0]; if (!f || !RIB.ward) return;
+    RIB.data.hero[k] = f.vals ? f.vals[i] : i; RIB.ward.msg = ''; RIB.ward.sure = null;
+    RIB.dressDoll(); RIB.renderWard(); ribSave();
+  };
+  RIB.keep = function () {
+    var list = RIB.data.wardrobe, h = ribCleanHero(RIB.data.hero), now = JSON.stringify(h); if (!RIB.ward) return;
+    if (list.some(function (d) { return JSON.stringify(d.outfit) === now; })) RIB.ward.msg = 'You already saved this one.';
+    else if (list.length >= RIB_MAXDRESS) RIB.ward.msg = 'Your wardrobe is full. Delete one to make room.';
+    else {
+      var n = 1; while (list.some(function (d) { return d.name === 'My dress ' + n; })) n++;
+      list.push({ id: 'd' + Date.now().toString(36) + n, name: 'My dress ' + n, slot: 'dress', color: RIB_COLS[h.dressColor], saved: true, outfit: h });
+      RIB.ward.msg = 'Saved as My dress ' + n + '.'; try { auChime(); } catch (e) { /* sound is optional */ }
+    }
+    RIB.renderWard(); ribSave();
+  };
+  RIB.wear = function (id) {
+    var d = RIB.data.wardrobe.filter(function (q) { return q.id === id; })[0]; if (!d || !RIB.ward) return;
+    var name = RIB.data.hero.name; RIB.data.hero = ribCleanHero(d.outfit); RIB.data.hero.name = name;
+    RIB.ward.msg = 'Wearing ' + d.name + '.'; RIB.ward.sure = null; RIB.dressDoll(); RIB.renderWard(); ribSave();
+  };
+  RIB.drop = function (id) {
+    if (!RIB.ward) return;
+    if (RIB.ward.sure !== id) { RIB.ward.sure = id; RIB.ward.msg = 'Tap Sure? to delete it.'; RIB.renderWard(); return; }
+    RIB.data.wardrobe = RIB.data.wardrobe.filter(function (q) { return q.id !== id; }); RIB.ward.sure = null; RIB.ward.msg = 'Deleted.'; RIB.renderWard(); ribSave();
+  };
   RIB.stop = function () {
-    if (!RIB.on) return; RIB.on = false;
+    if (!RIB.on) return; RIB.on = false; RIB.ward = null;
     cancelAnimationFrame(RIB.raf); ribSave();
     document.removeEventListener('keydown', RIB.kd); document.removeEventListener('keyup', RIB.kd); document.removeEventListener('pointerup', RIB.pu); document.removeEventListener('pointercancel', RIB.pu); window.removeEventListener('blur', RIB.pu);
     if (RIB.r) { try { RIB.r.dispose(); if (RIB.r.forceContextLoss) RIB.r.forceContextLoss(); } catch (e) { /* optional */ } RIB.r = null; }
@@ -12192,17 +12366,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var c = $('#ribCard'); if (!c) return;
     RIB.shown = p ? p.id : null;
     if (!p) { c.hidden = true; return; }
-    c.hidden = false; c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>' + esc(p.text) + '</p><button class="btn small primary" data-act="ribclose">Okay</button>';
+    c.hidden = false; c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>' + esc(p.text) + '</p>' + (p.id === 'wardrobe' && RIB.r ? '<button class="btn small primary" data-act="ribdress">Dress up</button> <button class="btn small rib-later" data-act="ribclose">Not now</button>' : '<button class="btn small primary" data-act="ribclose">Okay</button>');
   };
   RIB.jump = function (id) {
-    var p = RIB_PLACES.filter(function (q) { return q.id === id; })[0]; if (!p) return;
+    var p = RIB_PLACES.filter(function (q) { return q.id === id; })[0]; if (!p || RIB.ward) return;
     var t = RIB.data.town; t.x = p.fx; t.z = p.fz; t.face = Math.atan2(p.x - p.fx, p.z - p.fz); t.cam = Math.atan2(p.x - p.fx, -(p.z - p.fz));
     RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p); ribSave();
   };
   RIB.start = function () {
     RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
     var view = $('#ribView'); if (!view) return;
-    RIB.kd = function (ev) { var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (!m || !RIB.on || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
+    RIB.kd = function (ev) { var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (!m || !RIB.on || RIB.ward || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
     RIB.pu = function () { RIB.keys = {}; };
     document.addEventListener('keydown', RIB.kd); document.addEventListener('keyup', RIB.kd); document.addEventListener('pointerup', RIB.pu); document.addEventListener('pointercancel', RIB.pu); window.addEventListener('blur', RIB.pu);
     $('.rib-pad').addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-rk]'); if (b) { RIB.keys[b.dataset.rk] = true; RIB.target = null; ev.preventDefault(); } });
@@ -12212,10 +12386,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.r = r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setClearColor(0x000000, 0); view.appendChild(r.domElement);
     RIB.build();
     var down = null;
-    view.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
-    view.addEventListener('pointermove', function (e) { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; });
+    view.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, spin: RIB.ward ? RIB.ward.spin : 0, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
+    view.addEventListener('pointermove', function (e) { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (RIB.ward) RIB.ward.spin = down.spin + (e.clientX - down.x) * 0.012; else RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; } });
     view.addEventListener('pointerup', function (e) {
-      if (!down) return; var tap = !down.moved; down = null; if (!tap || !RIB.cam3) return;
+      if (!down) return; var tap = !down.moved; down = null; if (!tap || !RIB.cam3 || RIB.ward) return;
       var box = view.getBoundingClientRect(), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
       ray.setFromCamera(new THREE.Vector2((e.clientX - box.left) / box.width * 2 - 1, -((e.clientY - box.top) / box.height * 2 - 1)), RIB.cam3);
       if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit)) { RIB.target = { x: hit.x, z: hit.z, stuck: 0 }; RIB.mark.position.set(hit.x, 0.8, hit.z); }
@@ -12226,6 +12400,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.build = function () {
     var TH = THREE, sc = new TH.Scene(), mats = {}, solid = [];
     function mat(c) { return mats[c] || (mats[c] = new TH.MeshLambertMaterial({ color: c })); }
+    RIB.mat = mat;
     function mesh(geo, c, x, y, z, parent) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); (parent || sc).add(m); return m; }
     function box(w, h, d, c, x, y, z, parent) { return mesh(new TH.BoxGeometry(w, h, d), c, x, y, z, parent); }
     function cyl(rt, rb, h, c, x, y, z, parent, seg) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 16), c, x, y, z, parent); }
@@ -12317,17 +12492,28 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.moving = moved;
     /* arriving at a place opens its card; walking away closes it */
     var near = null; RIB_PLACES.forEach(function (p) { if (Math.hypot(t.x - p.fx, t.z - p.fz) < 38) near = p; });
-    if (near && RIB.shown !== near.id && RIB.quiet !== near.id) { RIB.quiet = near.id; RIB.card(near); }
+    if (RIB.ward) { /* no place cards while dressing */ }
+    else if (near && RIB.shown !== near.id && RIB.quiet !== near.id) { RIB.quiet = near.id; RIB.card(near); }
     else if (!near && moved) { RIB.quiet = null; if (RIB.shown) RIB.card(null); }
     if (RIB.r) {
       var w = view.clientWidth, h = view.clientHeight, cam = RIB.cam3;
       if (w && h && (w !== RIB.w || h !== RIB.h)) { RIB.w = w; RIB.h = h; RIB.r.setSize(w, h, false); RIB.r.domElement.style.width = w + 'px'; RIB.r.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.fov = w < h ? 66 : 50; cam.updateProjectionMatrix(); }
       var bob = moved && !REDUCE ? Math.abs(Math.sin(RIB.t * 11)) * 1.6 : 0, swing = moved ? Math.sin(RIB.t * 11) * 0.6 : 0, u = RIB.doll.userData;
-      RIB.doll.position.set(t.x, bob, t.z); RIB.doll.rotation.y = t.face; u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8;
+      RIB.doll.position.set(t.x, bob + (u.tail ? 3 : 0), t.z); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
       RIB.shadow.position.set(t.x, 0.9, t.z); RIB.mark.visible = !!RIB.target;
       var cx = t.x - Math.sin(t.cam) * 150, cz = t.z + Math.cos(t.cam) * 150, cy = 82, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
-      cam.position.copy(RIB.camPos); cam.lookAt(t.x + Math.sin(t.cam) * 40, 36, t.z - Math.cos(t.cam) * 40);
+      var lx = t.x + Math.sin(t.cam) * 40, ly = 36, lz = t.z - Math.cos(t.cam) * 40;
+      if (RIB.ward) {
+        /* the camera comes round to face the doll; closer for hair, jewels and face. The doll sits clear of the wardrobe panel. */
+        var close = RIB.ward.tab === 'face' || RIB.ward.tab === 'jewels' || RIB.ward.tab === 'hair', narrow = w < 700, dist = close ? 62 : narrow ? 128 : 105;
+        var dx2 = t.x + Math.sin(t.face) * dist, dz2 = t.z + Math.cos(t.face) * dist, dy2 = close ? 48 : 40;
+        RIB.camPos.set(cx, cy, cz); if (!RIB.wcam || RIB.snap || REDUCE) RIB.wcam = new THREE.Vector4(dx2, dy2, dz2, close ? 43 : 29);
+        var k3 = REDUCE ? 1 : Math.min(1, dt * 6); RIB.wcam.x += (dx2 - RIB.wcam.x) * k3; RIB.wcam.y += (dy2 - RIB.wcam.y) * k3; RIB.wcam.z += (dz2 - RIB.wcam.z) * k3; RIB.wcam.w += ((close ? 43 : 29) - RIB.wcam.w) * k3;
+        cam.position.set(RIB.wcam.x, RIB.wcam.y, RIB.wcam.z); lx = t.x; ly = RIB.wcam.w; lz = t.z;
+        var pan = $('#ribWard'); if (pan) cam.setViewOffset(w, h, narrow ? 0 : pan.offsetWidth / 2, narrow ? pan.offsetHeight / 2 - 22 : 0, w, h);
+      } else { RIB.wcam = null; cam.clearViewOffset(); cam.position.copy(RIB.camPos); }
+      cam.lookAt(lx, ly, lz);
       if (!REDUCE) { RIB.drops.forEach(function (q) { var p = (q.userData.p + RIB.t * 0.55) % 1, rr = 8 + p * 24; q.position.set(Math.cos(q.userData.a) * rr, 44 + Math.sin(p * Math.PI) * 14 - p * 30, Math.sin(q.userData.a) * rr); }); if (RIB.star) RIB.star.rotation.y = RIB.t * 1.2; }
       else RIB.drops.forEach(function (q) { q.visible = false; });
       RIB.r.render(RIB.scene, cam);
@@ -12338,6 +12524,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribback = function () { RIB.stop(); newGame(); render(); };
   handlers.ribgo = function (b) { RIB.jump(b.dataset.p); };
   handlers.ribclose = function () { RIB.card(null); };
+  handlers.ribdress = function () { RIB.openWard(); };
+  handlers.ribdone = function () { RIB.closeWard(); };
+  handlers.ribtab = function (b) { if (!RIB.ward) return; RIB.ward.tab = b.dataset.t; RIB.ward.msg = ''; RIB.ward.sure = null; RIB.renderWard(); };
+  handlers.ribpick = function (b) { RIB.pick(b.dataset.k, +b.dataset.v); };
+  handlers.ribkeep = function () { RIB.keep(); };
+  handlers.ribwear = function (b) { RIB.wear(b.dataset.id); };
+  handlers.ribdel = function (b) { RIB.drop(b.dataset.id); };
   window.addEventListener('pagehide', ribSave);
   document.addEventListener('visibilitychange', function () { if (document.hidden) ribSave(); });
 
