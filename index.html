@@ -288,6 +288,17 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-sw.vip { border-color: #ffc933; } .rib-sw.locked { opacity: .45; }
 .rib-spa { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(330px, calc(100% - 20px)); padding: 10px 16px; border-radius: 20px; background: #fff; color: #3a1450; text-align: center; box-shadow: 0 10px 30px rgba(58,20,80,.35); z-index: 4; }
 .rib-spa p { margin: 0 0 8px; font: 700 17px var(--font-display); } .rib-spa .btn { min-height: 36px; font-size: 14px; background: #efe6ff; color: #3a1450; }
+.rib-spaui { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rib-spots { position: absolute; inset: 0; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rib-spot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 3px solid #fff; border-radius: 50%; cursor: pointer; background: conic-gradient(rgba(255,79,154,.9) var(--p, 0%), rgba(255,255,255,.34) 0); box-shadow: 0 0 0 2px rgba(122,47,150,.55), 0 3px 10px rgba(58,20,80,.35); }
+.rib-spot.done { background: #ff4f9a; opacity: .55; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: #fff; font: 700 15px var(--font-display); }
+.rib-spot.done::after { content: "\2713"; }
+.rib-spa { pointer-events: auto; }
+.rib-spasteps { display: flex; justify-content: center; gap: 5px; margin: 0 0 6px; padding: 0; list-style: none; font: 700 12px var(--font-display); }
+.rib-spasteps li { padding: 3px 10px; border-radius: 999px; background: #f1ebf9; color: #6a5a80; } .rib-spasteps li.now { background: #8a4de0; color: #fff; } .rib-spasteps li.done { background: #ffe0ef; color: #a01760; }
+@media (prefers-reduced-motion: no-preference) { .rib-spot:not(.done):not([style*="--p"]) { animation: ribSpot 1.2s ease-in-out infinite alternate; } }
+@keyframes ribSpot { to { scale: 1.14; } }
+@media (max-width: 560px) { .rib-spot { width: 36px; height: 36px; margin: -18px 0 0 -18px; } }
 .rib-bag { position: absolute; right: 10px; top: 62px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
 .rib-bag span { display: flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(42,26,85,.82); color: #fff; font: 600 12px var(--font-display); } .rib-bag i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; }
 .rib.dressing .rib-bag, .rib.shopping .rib-bag, .rib.shopping .rib-pad, .rib.shopping .rib-hint, .rib.shopping .rib-go { display: none; }
@@ -11324,7 +11335,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* root = midi note; step = seconds per beat; mel = melody voice, dens = chance per beat; oct = octaves it may use;
      pad = soft chords; drone = low hum; tex = constant background; ev = random sounds (chance per beat); perc = steady beat */
   var THEMES = {
-    ribbon:   { root: 65, sc: 'maj', step: 0.62, wet: 0.5, mel: 'celesta', dens: 0.42, oct: [0, 1], pad: { type: 'triangle', cut: 1100, vol: 0.05, every: 8 }, tex: [['wind', 0.008, 600]], ev: [['bird', 0.05]] },
+    petsong:  { songs: ['pets'], wet: 0.3, tex: [], ev: [['bird', 0.03]] },
+    ribBoth:  { songs: ['chill', 'dream'], wet: 0.45, tex: [], ev: [] },
+    ribChill: { songs: ['chill'], wet: 0.35, tex: [], ev: [] },
+    ribDream: { songs: ['dream'], wet: 0.7, tex: [], ev: [] },
     cozy:     { root: 57, sc: 'pent', step: 0.7, wet: 0.45, mel: 'celesta', dens: 0.32, oct: [0, 1], pad: { type: 'triangle', cut: 900, vol: 0.04, every: 8 }, tex: [['wind', 0.012, 500]], ev: [['bird', 0.08]] },
     home:     { root: 60, sc: 'pent', step: 0.55, wet: 0.35, mel: 'pluck', dens: 0.45, oct: [0, 1], pad: { type: 'triangle', cut: 1200, vol: 0.05, every: 8 }, tex: [['wind', 0.025, 700]], ev: [['bird', 0.22]] },
     crystal:  { root: 64, sc: 'lyd', step: 0.7, wet: 0.7, mel: 'bell', dens: 0.5, oct: [1, 2], pad: { type: 'sine', cut: 2000, vol: 0.06, every: 8 }, tex: [], ev: [['spark', 0.45]] },
@@ -11475,7 +11489,45 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var m = root + 12 * (o0 + Math.floor(deg / len)) + sc[deg % len];
     return m;
   }
+  /* three songs written for this game. Each bar is a chord letter, then one note (or a dot for a rest) per step. */
+  var AUSONGS = {
+    chill: { n: 'Dress to Chill', step: 0.37, voice: 'pluck', vol: 0.15,
+      chords: { F: [53, 57, 60, 64], E: [52, 55, 59, 62], D: [50, 53, 57, 60], C: [48, 52, 55, 59], A: [45, 52, 55, 60], G: [43, 53, 59, 62] },
+      bars: 'F 76 . 81 . 79 . 76 . | E 74 . 79 . . 76 74 . | D 72 . 77 . 76 . 74 72 | C 76 . . . . . 67 72 | F 76 . 81 . 79 76 . 79 | E 83 . 79 . . 76 79 . | D 81 . 77 . 74 . 76 77 | C 76 . 72 . . . . . | A 69 72 76 . 76 . 74 72 | D 74 . . 69 74 77 . . | G 71 74 79 . 77 . 74 . | C 76 . 79 . . . . . | A 81 . 79 76 . 72 76 . | D 77 . 76 74 . 69 74 . | G 79 . 77 74 . 71 74 77 | C 72 . . . . . . .' },
+    dream: { n: 'Dream', step: 0.4, voice: 'celesta', vol: 0.1,
+      chords: { D: [50, 57, 61, 66], B: [47, 54, 57, 62], G: [43, 50, 54, 59], A: [45, 52, 57, 61], F: [42, 49, 54, 57], E: [40, 47, 50, 55] },
+      bars: 'D 78 . 81 . 86 . | B 85 . 83 . 78 . | G 79 . 83 . 81 79 | A 81 . . . 76 . | D 78 . 81 . 86 . | B 90 . 86 . 83 . | G 83 81 79 . 78 76 | D 74 . . . . . | F 81 . 85 . 81 . | B 83 . 78 . 74 . | E 79 . 83 . 86 . | A 85 . 81 . . . | G 83 . 86 . 90 . | F 88 . 85 . 81 . | E 83 . 79 . 76 78 | A 76 . . . . .' },
+    pets: { n: 'Magical Pets Song', step: 0.27, voice: 'marimba', vol: 0.12,
+      chords: { G: [43, 55, 59, 62], C: [48, 55, 60, 64], D: [50, 57, 62, 66], E: [52, 55, 59, 64] },
+      bars: 'G 67 71 74 . 79 . 74 . | C 76 . 72 76 79 . 76 . | D 74 . 78 . 81 78 74 . | G 79 . 74 . 71 . . . | G 67 71 74 . 79 . 83 . | C 84 . 83 81 79 . 76 . | D 74 76 78 79 81 . 78 . | G 79 . . . 79 . . . | E 76 . 79 . 83 . 79 . | C 76 . 72 . 76 79 . . | G 74 . 71 . 74 79 . . | D 78 . 74 . 69 . . . | E 76 79 83 . 79 . 76 . | C 72 76 79 . 84 . 79 . | D 81 . 78 . 74 76 78 . | G 79 . 74 . 79 . . .' }
+  };
+  Object.keys(AUSONGS).forEach(function (k) { var s = AUSONGS[k]; s.bars = s.bars.split(' | ').map(function (b) { var w = b.split(' '); return { c: s.chords[w[0]], m: w.slice(1).map(function (x) { return x === '.' ? 0 : +x; }) }; }); });
+  function auKick(th, t) { var c = AU.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.14); aEnv(g, t, 0.004, 0.16, 0.22); o.connect(g); g.connect(th.bus); o.start(t); o.stop(t + 0.4); }
+  /* one step of a song: the tune, plus an accompaniment that suits it. Plays each song twice before moving to the next. */
+  function auSongStep(th, t) {
+    var list = th.def.songs, id = list[th.si], s = AUSONGS[id], per = s.bars[0].m.length, total = s.bars.length * per;
+    var bar = s.bars[Math.floor(th.n / per) % s.bars.length], i = th.n % per, ch = bar.c, note = bar.m[i];
+    if (note) aVoice(th, s.voice, midiF(note), t, s.vol);
+    if (id === 'chill') {   /* slow beat, soft bass, held chords */
+      if (i === 0) aPad(th, t, ch.slice(1).map(midiF), per * s.step * 0.9, { type: 'triangle', cut: 900, vol: 0.018 });
+      if (i === 0 || i === 5) { auKick(th, t); aTone(th, 'sine', midiF(ch[0] - 12), t, 0.01, 0.7, 0.14); }
+      if (i === 2 || i === 6) aNoise(th, t, 0.07, 'bandpass', 1800, 0.8, 0.05);
+      if (i % 2 === 1) aNoise(th, t + s.step * 0.1, 0.025, 'highpass', 7000, 0.7, 0.025);
+    } else if (id === 'dream') {   /* a slow waltz of harp notes */
+      if (i === 0) { aPad(th, t, ch.slice(1).map(midiF), per * s.step, { type: 'sine', cut: 1600, vol: 0.03 }); aTone(th, 'sine', midiF(ch[0] - 12), t, 0.05, 1.6, 0.1); }
+      aVoice(th, 'harp', midiF(ch[[0, 1, 2, 3, 2, 1][i]] + 12), t, 0.04);
+    } else {   /* bouncy: low note, then chord, low note, then chord */
+      if (i === 0 || i === 4) aTone(th, 'triangle', midiF(ch[0] - (i ? 5 : 0)), t, 0.008, 0.3, 0.13, 900);
+      if (i === 2 || i === 6) ch.slice(1).forEach(function (m) { aTone(th, 'triangle', midiF(m), t, 0.006, 0.18, 0.04, 2200); });
+      if (i % 2 === 0) aNoise(th, t, 0.02, 'highpass', 6500, 0.7, 0.02);
+    }
+    (th.def.ev || []).forEach(function (e) { if (Math.random() < e[1]) aEvent(th, e[0], t + Math.random() * s.step, null, 0); });
+    th.n++;
+    if (th.n >= total * 2) { th.n = 0; if (list.length > 1) { th.si = (th.si + 1) % list.length; th.step = AUSONGS[list[th.si]].step; auNowPlaying(AUSONGS[list[th.si]].n); } }
+  }
+  function auNowPlaying(name) { if (S && S.screen === 'ribbons' && RIB.on && !RIB.spa && !RIB.show) RIB.toast('Now playing: ' + name); }
   function auStep(th, t) {
+    if (th.def.songs) return auSongStep(th, t);
     var d = th.def, sc = SCALES[d.sc], len = sc.length, root = d.root;
     if (d.mel && Math.random() < d.dens) aVoice(th, d.mel, midiF(aNote(th, d, sc, root)), t + (Math.random() * 0.04), d.mel === 'bell' || d.mel === 'celesta' ? 0.1 : 0.13);
     if (d.pad && th.n % d.pad.every === 0) {
@@ -11489,11 +11541,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function auTick() {
     var th = AU.th, c = AU.ctx; if (!th || !c || c.state !== 'running') return;
     if (th.nextT < c.currentTime) th.nextT = c.currentTime + 0.05;
-    while (th.nextT < c.currentTime + 0.8) { auStep(th, th.nextT); th.nextT += th.def.step; }
+    while (th.nextT < c.currentTime + 0.8) { auStep(th, th.nextT); th.nextT += th.step || th.def.step; }
   }
   function auStart(id) {
     var c = AU.ctx, d = THEMES[id], t0 = c.currentTime;
-    var th = { id: id, def: d, n: 0, stops: [], bus: c.createGain(), nextT: t0 + 0.1 };
+    var th = { id: id, def: d, n: 0, si: 0, step: d.songs ? AUSONGS[d.songs[0]].step : 0, stops: [], bus: c.createGain(), nextT: t0 + 0.1 };
     th.bus.gain.setValueAtTime(0, t0); th.bus.gain.linearRampToValueAtTime(1, t0 + 2.5); th.bus.connect(AU.master);
     var send = c.createGain(); send.gain.value = d.wet; th.bus.connect(send); send.connect(AU.rev); th.send = send;
     (d.tex || []).forEach(function (x) { aTexture(th, x[0], x[1], x[2]); });
@@ -11518,7 +11570,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function audioSync() {
     var c = AU.ctx; if (!c) return;
     var id = null;
-    if (AU.on && S) { if ($('#uni') || AU.warp) id = 'cosmos'; else if (S.screen === 'world' && THEMES[themeFor(S.cur)]) id = themeFor(S.cur); else if (S.screen === 'play') id = 'cozy'; else if (S.screen === 'ribbons') id = 'ribbon'; }
+    if (AU.on && S) { if ($('#uni') || AU.warp) id = 'cosmos'; else if (S.screen === 'world' && THEMES[themeFor(S.cur)]) id = themeFor(S.cur); else if (['intro', 'homepick', 'look', 'sun', 'egg', 'name', 'play'].indexOf(S.screen) >= 0) id = 'petsong'; else if (S.screen === 'ribbons') id = RIB.spa ? 'ribDream' : ({ chill: 'ribChill', dream: 'ribDream' }[RIB.data && RIB.data.song] || 'ribBoth'); if (id === 'home') id = 'petsong'; }
     var sh = $('#sheet'), duck = !!(sh && !$('#uni')), dk = (sh && sh.querySelector('.infosheet, .winfo')) ? 0.7 : 0.35;
     var now = c.currentTime;
     AU.master.gain.setTargetAtTime(AU.on ? 0.6 : 0, now, 0.15);
@@ -12360,7 +12412,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       c.innerHTML = head + '<p>' + (here === 'ribbon' ? 'Your new things are waiting in the wardrobe. ' : '') + 'Where to?</p><div class="rib-seasons">' + Object.keys(RIB_ROOMS).filter(function (id) { return id !== here && ribOpen(id); }).map(function (id) { return '<button class="rib-chip" data-act="ribenter" data-to="' + id + '">' + RIB_ROOMS[id].n + '</button>'; }).join('') + '</div><button class="btn small rib-later" data-act="ribclose">Stay here</button>';
     } else if (p.id === 'contest') { if (!RIB.r) return false; RIB.stageCard(p, c, head); }
     else if (p.id === 'vip') RIB.vipCard(p, c, head);
-    else if (p.id === 'vipspa') c.innerHTML = head + '<p>A soft towel, warm bubbles and a massage.</p>' + btn('ribspa', 'Massage and spa') + later;
+    else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
     else if (p.id === 'vipcloset') c.innerHTML = head + '<p>All the VIP things are yours to try.</p>' + btn('ribdress', 'Dress up') + later;
     else return false;
     return true;
@@ -12683,44 +12735,131 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (off) { RIB.dressDoll(); if (RIB.ward) RIB.renderWard(); RIB.toast('Your VIP card has run out'); ribSave(); }
   };
   /* ----- massage and spa: a short, calm session ----- */
-  var RIB_SPA_STEPS = ['Warm bubbles all around...', 'A gentle shoulder massage...', 'A cool cucumber face mask...'];
+  /* Massage and spa, from Mira's drawing: back, then head, then feet, then hands. The player does it:
+     tap or rub each circle until it fills. It happens in its own little room, so nothing is in the way. */
+  var RIB_SPA_AT = { x: -3200, z: 3200 };
+  function ribSpaSteps(mermaid) {
+    return [
+      { id: 'back', n: 'Back', say: 'Rub the circles down the back.', turn: Math.PI, look: 30, eye: 36, dist: 80, wide: 86,
+        spots: [[0, 35, -6.2], [0, 29.5, -6.4], [0, 24, -6.6], [0, 18.5, -9]] },
+      { id: 'head', n: 'Head', say: 'Cucumbers on! Now gently rub the head.', turn: 0, look: 44, eye: 47, dist: 50, wide: 56,
+        spots: [[0, 51.5, 8], [-9.4, 45, 4], [9.4, 45, 4], [-5.4, 39, 8.4], [5.4, 39, 8.4]] },
+      mermaid ? { id: 'tail', n: 'Tail', say: 'Mermaids get a tail rub!', turn: 0, look: 11, eye: 30, dist: 66, wide: 84, spots: [[-6, 6, -4], [6, 6, -4], [0, 13, 4], [0, 20, 6]] }
+        : { id: 'feet', n: 'Feet', say: 'Now the feet. Rub every circle.', turn: 0, look: 5, eye: 24, dist: 46, wide: 56, spots: [[-4.2, 1.8, 5.4], [4.2, 1.8, 5.4], [-4, 8, 2.6], [4, 8, 2.6]] },
+      { id: 'hands', n: 'Hands', say: 'Last of all, the hands.', turn: 0, look: 32, eye: 38, dist: 76, wide: 96, spots: [[-18, 29.5, 2.4], [18, 29.5, 2.4], [-12.4, 31.4, 2.4], [12.4, 31.4, 2.4]] }
+    ];
+  }
   RIB.startSpa = function () {
     if (!RIB.scene || RIB.spa || RIB.ward || RIB.shop || RIB.travelling) return;
-    var el = $('.rib'), t = RIB.data.town; if (!el) return;
+    var el = $('.rib'); if (!el) return;
     RIB.card(null); RIB.target = null; RIB.keys = {};
-    if (t.area === 'town') { t.face = Math.atan2(-t.x, -t.z); t.cam = t.face + Math.PI; t.cam = Math.atan2(Math.sin(t.cam), Math.cos(t.cam)); } else { t.face = 0; t.cam = 0; }
-    var TH = THREE, g = new TH.Group(), i, bubbles = [], hands = [];
-    g.position.copy(RIB.doll.position); g.rotation.y = t.face; RIB.scene.add(g);
-    var bm = new TH.MeshBasicMaterial({ color: '#dff6ff', transparent: true, opacity: 0.7 });
-    for (i = 0; i < 22; i++) { var b = new TH.Mesh(new TH.SphereGeometry(1 + (i % 4) * 0.6, 8, 8), bm); b.userData = { a: i * 2.4, y: (i * 7) % 55, r: 11 + (i % 5) * 2.2 }; g.add(b); bubbles.push(b); }
-    [-1, 1].forEach(function (q) { var h = new TH.Mesh(new TH.SphereGeometry(3, 10, 8), RIB.mat('#ffd9c2')); h.userData.q = q; h.scale.set(1, 0.8, 1.2); g.add(h); hands.push(h); });
-    var mask = new TH.Group(); g.add(mask);
-    var face = new TH.Mesh(new TH.CircleGeometry(6.6, 24), new TH.MeshBasicMaterial({ color: '#bff0b0', transparent: true, opacity: 0.9 })); face.position.set(0, 43, 9.9); mask.add(face);
-    [-3.1, 3.1].forEach(function (x) { var c = new TH.Mesh(new TH.CircleGeometry(2.2, 18), new TH.MeshBasicMaterial({ color: '#6fbf5a' })); c.position.set(x, 45, 10.1); mask.add(c); var c2 = new TH.Mesh(new TH.CircleGeometry(1.4, 14), new TH.MeshBasicMaterial({ color: '#e2ffd8' })); c2.position.set(x, 45, 10.2); mask.add(c2); });
-    var mouth = new TH.Mesh(new TH.BoxGeometry(3.4, 0.9, 0.3), new TH.MeshBasicMaterial({ color: '#b5415a' })); mouth.position.set(0, 40.2, 10.2); mask.add(mouth);
-    RIB.spa = { t: 0, step: -1, g: g, bubbles: bubbles, hands: hands, mask: mask, len: REDUCE ? 1.2 : 2.4 };
-    var ui = document.createElement('div'); ui.className = 'rib-spa'; ui.id = 'ribSpa'; ui.innerHTML = '<p id="ribSpaText" aria-live="polite"></p><button class="btn small" data-act="ribspaend">Finish</button>'; el.appendChild(ui);
-    el.classList.add('dressing'); try { auChime(); } catch (e) { /* sound is optional */ }
+    var TH = THREE, g = new TH.Group(), i, bubbles = [], flames = [];
+    g.position.set(RIB_SPA_AT.x, 0, RIB_SPA_AT.z); RIB.scene.add(g);
+    function add(parent, geo, c, x, y, z) { var m = new TH.Mesh(geo, RIB.mat(c)); m.position.set(x, y, z); parent.add(m); return m; }
+    /* the room */
+    add(g, new TH.CylinderGeometry(120, 120, 2, 40), '#e9c9a0', 0, -2, 0);
+    add(g, new TH.CylinderGeometry(34, 36, 1.6, 36), '#bfe8dc', 0, -0.9, 0);
+    var wall = new TH.Mesh(new TH.CylinderGeometry(118, 118, 130, 40, 1, true), new TH.MeshBasicMaterial({ color: '#f3dcef', side: TH.BackSide })); wall.position.y = 55; g.add(wall);
+    [-52, 52].forEach(function (x) {
+      add(g, new TH.CylinderGeometry(7, 5, 11, 12), '#c97a56', x, 5, -34);
+      for (var k = 0; k < 7; k++) add(g, new TH.SphereGeometry(6.4, 8, 8), k % 2 ? '#5fb56a' : '#78c97a', x + Math.cos(k * 0.9) * 6, 16 + (k % 3) * 6, -34 + Math.sin(k * 0.9) * 5);
+    });
+    [-34, -24, 24, 34].forEach(function (x, k) {
+      add(g, new TH.CylinderGeometry(2.6, 2.6, 8 + (k % 2) * 5, 10), '#fff6e6', x, 4 + (k % 2) * 2.5, -22);
+      var f = new TH.Mesh(new TH.SphereGeometry(1.3, 8, 8), new TH.MeshBasicMaterial({ color: '#ffb52e' })); f.position.set(x, 10 + (k % 2) * 5, -22); f.scale.y = 1.7; g.add(f); flames.push(f);
+    });
+    ['#ffffff', '#9fd8ff', '#ffc2da'].forEach(function (c, k) { add(g, new TH.BoxGeometry(18, 4, 10), c, 0, 2 + k * 4.2, -46); });
+    var bm = new TH.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.65 });
+    for (i = 0; i < 18; i++) { var b = new TH.Mesh(new TH.SphereGeometry(1 + (i % 4) * 0.55, 8, 8), bm); b.userData = { a: i * 2.4, y: (i * 11) % 66, r: 24 + (i % 5) * 4 }; g.add(b); bubbles.push(b); }
+    /* your doll in a spa robe, hair up out of the way */
+    var h = ribCleanHero(RIB.data.hero), mermaid = h.body === 'mermaid';
+    h.hairStyle = 3; h.dress = mermaid ? h.dress : 1; if (!mermaid) { h.dressColor = 9; h.shoes = 1; }
+    ['bag', 'hold', 'wings', 'wand', 'crown', 'necklace', 'earrings'].forEach(function (k) { h[k] = 0; }); h.headband = 3;
+    var doll = ribDoll(h, RIB.mat); g.add(doll);
+    if (!mermaid) doll.userData.legs.forEach(function (leg) { leg.children.slice(1).forEach(function (m) { m.visible = false; }); var foot = add(leg, new TH.SphereGeometry(2.8, 10, 8), RIB_SKIN[h.skin], 0, -13, 1.4); foot.scale.set(1, 0.65, 1.5); [-1.6, 0, 1.6].forEach(function (tx) { add(leg, new TH.SphereGeometry(0.85, 8, 8), RIB_SKIN[h.skin], tx, -13.4, 5.4); }); });
+    var mask = new TH.Group(); doll.add(mask);
+    [-3.1, 3.1].forEach(function (x) {
+      [[2.5, '#5aa84a', 10.1], [1.8, '#cdf0b0', 10.25], [0.6, '#9ed082', 10.4]].forEach(function (q) { var c = new TH.Mesh(new TH.CircleGeometry(q[0], 18), new TH.MeshBasicMaterial({ color: q[1] })); c.position.set(x, 45, q[2]); mask.add(c); });
+    });
+    /* the two helping hands that follow your rubbing */
+    var puff = new TH.Group(); g.add(puff);
+    [-1.5, 1.5].forEach(function (x) { var m = add(puff, new TH.SphereGeometry(1.7, 10, 8), '#ff9ec4', x, 0, 0); m.scale.set(1, 0.8, 0.7); }); puff.visible = false;
+    var ui = document.createElement('div'); ui.className = 'rib-spaui'; ui.id = 'ribSpa';
+    ui.innerHTML = '<div class="rib-spots" id="ribSpots"></div><div class="rib-spa"><ol class="rib-spasteps" id="ribSpaSteps"></ol><p id="ribSpaText" aria-live="polite"></p><button class="btn small" data-act="ribspaend">Stop</button></div>';
+    el.appendChild(ui);
+    RIB.spa = { t: 0, step: -1, g: g, doll: doll, mask: mask, puff: puff, puffT: 0, bubbles: bubbles, flames: flames, steps: ribSpaSteps(mermaid), spots: [], wait: 0, cam: null };
+    RIB.doll.visible = false; el.classList.add('dressing');
+    var layer = ui.firstChild, last = null;
+    function rub(ev) {
+      var sp = RIB.spa; if (!sp || !last) return;
+      var r = layer.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, d = Math.hypot(ev.clientX - last.x, ev.clientY - last.y);
+      last = { x: ev.clientX, y: ev.clientY };
+      var best = null, bd = 36; sp.spots.forEach(function (q) { var dd = Math.hypot(q.sx - x, q.sy - y); if (!q.done && dd < bd) { bd = dd; best = q; } });
+      if (best) RIB.spaRub(best, Math.min(0.12, d / 260));
+    }
+    layer.addEventListener('pointerdown', function (ev) { ev.preventDefault(); last = { x: ev.clientX, y: ev.clientY }; try { layer.setPointerCapture(ev.pointerId); } catch (e) { /* optional */ } });
+    layer.addEventListener('pointermove', rub);
+    ['pointerup', 'pointercancel'].forEach(function (t) { layer.addEventListener(t, function (ev) {
+      /* a quick tap on a circle counts too */
+      var sp = RIB.spa; if (sp && last && t === 'pointerup') { var r = layer.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, hit = null; sp.spots.forEach(function (q) { if (!hit && !q.done && Math.hypot(q.sx - x, q.sy - y) < 36) hit = q; }); if (hit) RIB.spaRub(hit, 0.34); }
+      last = null;
+    }); });
+    RIB.spaStep(0);
+    audioSync();
+  };
+  RIB.spaStep = function (n) {
+    var sp = RIB.spa; if (!sp) return;
+    sp.step = n; sp.wait = 0; var st = sp.steps[n];
+    sp.doll.rotation.y = st.turn; sp.mask.visible = st.id !== 'back'; sp.doll.userData.arms.forEach(function (a, i) { a.rotation.z = (i ? 1 : -1) * (st.id === 'hands' ? 1 : st.id === 'back' || st.id === 'head' ? 1.9 : 0); });
+    var host = $('#ribSpots'); host.innerHTML = '';
+    sp.spots = st.spots.map(function (at, i) {
+      var b = document.createElement('button'); b.className = 'rib-spot'; b.setAttribute('aria-label', st.n + ' circle ' + (i + 1)); host.appendChild(b);
+      var q = { b: b, p: 0, done: false, at: new THREE.Vector3(at[0], at[1], at[2]).applyAxisAngle(new THREE.Vector3(0, 1, 0), st.turn), sx: -99, sy: -99 };
+      b.addEventListener('click', function (ev) { if (ev.detail === 0) RIB.spaRub(q, 0.34); });   /* keyboard; taps and rubs are handled by the layer */
+      return q;
+    });
+    $('#ribSpaSteps').innerHTML = sp.steps.map(function (q, i) { return '<li class="' + (i < n ? 'done' : i === n ? 'now' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '>' + q.n + '</li>'; }).join('');
+    $('#ribSpaText').textContent = st.say;
+    try { auChime(); } catch (e) { /* sound is optional */ }
+  };
+  RIB.spaRub = function (q, amount) {
+    var sp = RIB.spa; if (!sp || q.done || sp.wait) return;
+    q.p = Math.min(1, q.p + amount); q.b.style.setProperty('--p', (q.p * 100).toFixed(0) + '%');
+    sp.puff.position.set(q.at.x, q.at.y, q.at.z + 2.5); sp.puffT = 0.5; sp.puff.visible = true;
+    if (q.p < 0.999) return;
+    q.done = true; q.b.classList.add('done'); q.b.disabled = true;
+    var keep = RIB.doll.position.clone(); RIB.doll.position.set(RIB_SPA_AT.x + q.at.x, 0, RIB_SPA_AT.z + q.at.z + 4); RIB.sparkle(q.at.y); RIB.doll.position.copy(keep);
+    if (sp.spots.every(function (x) { return x.done; })) { sp.wait = 1.1; $('#ribSpaText').textContent = 'Ahh, that feels lovely.'; }
   };
   RIB.endSpa = function (done) {
     var sp = RIB.spa; if (!sp) return; RIB.spa = null;
     RIB.scene.remove(sp.g); sp.g.traverse(function (m) { if (m.geometry) m.geometry.dispose(); });
     var ui = $('#ribSpa'); if (ui) ui.parentNode.removeChild(ui);
     var el = $('.rib'); if (el) el.classList.remove('dressing');
+    RIB.doll.visible = true; RIB.snap = true; RIB.sparks.forEach(function (m) { RIB.scene.remove(m); }); RIB.sparks = [];
     RIB.quiet = RIB.data.town.area === 'town' ? 'vip' : 'vipspa';
+    audioSync();
     if (done) { RIB.sparkle(34); RIB.toast('You feel wonderful!'); }
   };
   RIB.moveSpa = function (dt) {
     var sp = RIB.spa; if (!sp) return;
     sp.t += dt;
-    var step = Math.floor(sp.t / sp.len);
-    if (step >= 3) return RIB.endSpa(true);
-    if (step !== sp.step) { sp.step = step; var tx = $('#ribSpaText'); if (tx) tx.textContent = RIB_SPA_STEPS[step]; }
-    sp.g.position.copy(RIB.doll.position);
-    sp.bubbles.forEach(function (b) { var u = b.userData; b.visible = step === 0 || step === 1; var y = REDUCE ? u.y : (u.y + sp.t * 14) % 55; b.position.set(Math.cos(u.a + (REDUCE ? 0 : sp.t * 0.5)) * u.r, y, Math.sin(u.a) * u.r * 0.7); });
-    sp.hands.forEach(function (h) { var q = h.userData.q; h.visible = step === 1; h.position.set(q * (8.6 + (REDUCE ? 0 : Math.sin(sp.t * 7) * 0.8)), 34.5 + (REDUCE ? 0 : Math.max(0, Math.sin(sp.t * 9 + q)) * 2.4), -1); });
-    sp.mask.visible = step === 2;
-    if (step === 1 && !REDUCE) RIB.doll.rotation.z = Math.sin(sp.t * 3.5) * 0.045; else RIB.doll.rotation.z = 0;
+    RIB.petSprites.forEach(function (q) { var o = q.sp || q; if (o && o.position) o.visible = false; });
+    sp.bubbles.forEach(function (b) { var u = b.userData, y = REDUCE ? u.y : (u.y + sp.t * 7) % 66; b.position.set(Math.cos(u.a) * u.r, y, Math.sin(u.a) * u.r * 0.5 - 14); });
+    if (!REDUCE) sp.flames.forEach(function (f, i) { f.scale.y = 1.7 + Math.sin(sp.t * 11 + i * 2) * 0.3; });
+    if (sp.puffT > 0) { sp.puffT -= dt; sp.puff.rotation.z = REDUCE ? 0 : Math.sin(sp.t * 14) * 0.35; if (sp.puffT <= 0) sp.puff.visible = false; }
+    if (sp.wait) { sp.wait -= dt; if (sp.wait <= 0) { if (sp.step + 1 >= sp.steps.length) return RIB.endSpa(true); RIB.spaStep(sp.step + 1); } }
+  };
+  /* the camera for each part of the massage; also puts the circles on top of the right places */
+  RIB.spaCamera = function (cam, w, h, dt) {
+    var sp = RIB.spa, st = sp.steps[sp.step], narrow = w < 700, d = narrow ? st.wide : st.dist, k = REDUCE || !sp.cam ? 1 : Math.min(1, dt * 5);
+    if (!sp.cam) sp.cam = new THREE.Vector3(d, st.eye, st.look);
+    sp.cam.x += (d - sp.cam.x) * k; sp.cam.y += (st.eye - sp.cam.y) * k; sp.cam.z += (st.look - sp.cam.z) * k;
+    cam.position.set(RIB_SPA_AT.x, sp.cam.y, RIB_SPA_AT.z + sp.cam.x); cam.lookAt(RIB_SPA_AT.x, sp.cam.z, RIB_SPA_AT.z);
+    cam.setViewOffset(w, h, 0, Math.min(70, h * 0.09), w, h);   /* sit a little higher, above the panel */
+    cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    var v = new THREE.Vector3();
+    sp.spots.forEach(function (q) { v.set(RIB_SPA_AT.x + q.at.x, q.at.y, RIB_SPA_AT.z + q.at.z).project(cam); q.sx = (v.x + 1) / 2 * w; q.sy = (1 - v.y) / 2 * h; q.b.style.translate = q.sx.toFixed(1) + 'px ' + q.sy.toFixed(1) + 'px'; });
   };
   /* ----- contests: single player. Judges look only at the outfit; the doll and a pet are the team of two.
      The other contestants are computer characters. The points are trial rules. ----- */
@@ -12848,8 +12987,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     c.innerHTML = head + '<p>Enter with your doll and a pet partner. Dress for the theme!</p><div class="rib-medals"><span class="gold">Gold ' + (m.gold | 0) + '</span><span class="silver">Silver ' + (m.silver | 0) + '</span><span class="bronze">Bronze ' + (m.bronze | 0) + '</span></div><div class="rib-seasons">' +
       RIB_CONTESTS.map(function (q) { var best = RIB.data.contests[q.id] | 0; return '<button class="rib-chip" data-act="ribcontest" data-id="' + q.id + '">' + q.n + (best ? ' (best ' + best + ')' : '') + '</button>'; }).join('') + '</div><button class="btn small rib-later" data-act="ribclose">Not now</button>';
   };
+  var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']];
   function ribDefault() {
-    return { version: 1, placeColor: 'pink', inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
+    return { version: 1, placeColor: 'pink', song: 'both', inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
@@ -12870,6 +13010,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     d.pets = ribCleanPets(d.pets); d.petsSold = d.petsSold.slice(-20);
     ['flowers', 'poisons'].forEach(function (k) { var v = d.inv[k]; d.inv[k] = v >= 0 ? Math.min(99, v | 0) : 0; }); d.coins = d.coins >= 0 ? Math.min(99999, d.coins | 0) : 0;
     if (!RIB_SEASONS.some(function (q) { return q[0] === d.season; })) d.season = 'auto';
+    if (!RIB_SONGS.some(function (q) { return q[0] === d.song; })) d.song = 'both';
     if (!RIB_PAINTS.some(function (q) { return q.id === d.placeColor; })) d.placeColor = 'pink';
     d.wardrobe = d.wardrobe.filter(function (w) { return w && typeof w === 'object' && w.outfit; }).slice(0, RIB_MAXDRESS).map(function (w, i) { var o = ribCleanHero(w.outfit); return { id: String(w.id || 'd' + i).slice(0, 24), name: String(w.name || 'My dress ' + (i + 1)).slice(0, 24), slot: 'dress', color: RIB_COLS[o.dressColor], saved: true, outfit: o }; });
     var ar = RIB_ROOMS[d.town.area];
@@ -12882,7 +13023,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   screens.ribbons = function () {
     return '<section class="screen rib"><div class="rib-view" id="ribView"></div>' +
       '<header class="rib-top"><button class="btn small ghost" data-act="ribback">Back to Magical Pets</button><div class="rib-title"><p class="kicker">A game by Mira</p><h2>Ribbon&rsquo;s Dress Up</h2></div><button class="fsbtn sndbtn" data-act="sound" aria-label="Mute sound">' + SND_ICON + '</button></header>' +
-      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
+      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-seasonbtn" data-act="ribsongs">Songs</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
@@ -13096,7 +13237,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.start = function () {
     RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
     var view = $('#ribView'); if (!view) return;
-    RIB.kd = function (ev) { if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
+    RIB.kd = function (ev) { if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.spa) { RIB.endSpa(false); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
     RIB.pu = function () { RIB.keys = {}; };
     document.addEventListener('keydown', RIB.kd); document.addEventListener('keyup', RIB.kd); document.addEventListener('pointerup', RIB.pu); document.addEventListener('pointercancel', RIB.pu); window.addEventListener('blur', RIB.pu);
     $('.rib-pad').addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-rk]'); if (b) { RIB.keys[b.dataset.rk] = true; RIB.target = null; ev.preventDefault(); } });
@@ -13246,9 +13387,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
       var lx = wx + Math.sin(t.cam) * 40, ly = 36, lz = wz - Math.cos(t.cam) * 40;
       RIB.vipTick += dt; if (RIB.vipTick > 2) { RIB.vipTick = 0; if (!ribVip()) RIB.checkVip(); }
-      if (RIB.ward || RIB.spa) {
+      if (RIB.ward) {
         /* the camera comes round to face the doll; closer for hair, jewels and face. The doll sits clear of the wardrobe panel. */
-        var close = RIB.ward ? RIB.ward.tab === 'face' || RIB.ward.tab === 'jewels' || RIB.ward.tab === 'hair' : RIB.spa.step === 2, narrow = w < 700, dist = close ? 62 : narrow ? 128 : 105;
+        var close = RIB.ward.tab === 'face' || RIB.ward.tab === 'jewels' || RIB.ward.tab === 'hair', narrow = w < 700, dist = close ? 62 : narrow ? 128 : 105;
         var dx2 = wx + Math.sin(t.face) * dist, dz2 = wz + Math.cos(t.face) * dist, dy2 = close ? 48 : 40;
         RIB.camPos.set(cx, cy, cz); if (!RIB.wcam || RIB.snap || REDUCE) RIB.wcam = new THREE.Vector4(dx2, dy2, dz2, close ? 43 : 29);
         var k3 = REDUCE ? 1 : Math.min(1, dt * 6); RIB.wcam.x += (dx2 - RIB.wcam.x) * k3; RIB.wcam.y += (dy2 - RIB.wcam.y) * k3; RIB.wcam.z += (dz2 - RIB.wcam.z) * k3; RIB.wcam.w += ((close ? 43 : 29) - RIB.wcam.w) * k3;
@@ -13264,6 +13405,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (panel) cam.setViewOffset(w, h, narrow2 ? 0 : panel.offsetWidth / 2, narrow2 ? panel.offsetHeight / 2 - 10 : 0, w, h);
       }
       cam.lookAt(lx, ly, lz);
+      if (RIB.spa) RIB.spaCamera(cam, w || RIB.w, h || RIB.h, dt);
       if (t.area !== 'town') {   /* in a secret room, things between you and the camera step out of the way */
         var bx = cam.position.x - wx, bz = cam.position.z - wz, bl = Math.hypot(bx, bz) || 1;
         RIB.ring.forEach(function (q) { if (q.room !== t.area) return; var show = ((q.x - t.x) * bx + (q.z - t.z) * bz) / bl < 45; q.m.forEach(function (m) { m.visible = show; }); });
@@ -13292,11 +13434,18 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribcontestend = function () { RIB.closeContest(); };
   handlers.ribissue = function () { if (RIB.on) RIB.issueCard(); };
   handlers.ribspa = function () { if (RIB.on) RIB.startSpa(); };
-  handlers.ribspaend = function () { RIB.endSpa(false); if (RIB.doll) RIB.doll.rotation.z = 0; };
+  handlers.ribspaend = function () { RIB.endSpa(false); };
   handlers.ribshop = function () { if (RIB.on) RIB.openShop(); };
   handlers.ribshopdone = function () { RIB.closeShop(); };
   handlers.ribadopt = function (b) { if (RIB.shop) { var inp = $('#ribPetName'); RIB.shop.name = inp ? inp.value : ''; RIB.adopt(b.dataset.r, b.dataset.pay); } };
   handlers.ribsell = function (b) { RIB.sell(b.dataset.id); };
+  RIB.songCard = function () {
+    var c = $('#ribCard'); if (!c || RIB.data.town.area !== 'town') return;
+    RIB.shown = 'songs'; c.hidden = false; c.classList.remove('high');
+    c.innerHTML = '<b>Songs</b><div class="rib-seasons">' + RIB_SONGS.map(function (q) { var on = RIB.data.song === q[0]; return '<button class="rib-chip' + (on ? ' on' : '') + '" data-act="ribsong" data-v="' + q[0] + '" aria-pressed="' + on + '">' + q[1] + '</button>'; }).join('') + '</div><button class="btn small primary" data-act="ribclose">Okay</button>';
+  };
+  handlers.ribsongs = function () { if (RIB.on) RIB.songCard(); };
+  handlers.ribsong = function (b) { if (!RIB.on) return; RIB.data.song = b.dataset.v; ribSave(); RIB.songCard(); audioSync(); };
   handlers.ribpaints = function () { if (RIB.on) RIB.paintCard(); };
   handlers.ribpaint = function (b) { if (!RIB.on || RIB.data.town.area !== 'town') return; RIB.data.placeColor = b.dataset.v; RIB.applyPaint(); RIB.paintCard(); RIB.sparkle(24); ribSave(); };
   handlers.ribpeek = function () { if (RIB.on) RIB.peek(); };
