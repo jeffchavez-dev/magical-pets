@@ -254,3 +254,5 @@ Random names, other languages and Mira's playtest are still to come.
 
 **3D everything, step 1: the character.** The classic look (Change my look) is now drawn as the same 3D doll as in Ribbon's Dress Up, in every screen where you appear (look screen, walks, dives, house). Your choices map onto the doll (hair style, colors, dress for the Dress outfit, bow or star clip, tail). The old drawn picture is kept only as a fallback when 3D is not available. The pets, eggs, Dex and menu screens are still drawings; they are the next steps.
 
+**3D everything, step 2: the pets.** Every pet (all types, bodies and growth stages) is now a lit, puffy 3D model instead of a flat drawing. It is built automatically from the pet's own drawn parts: round parts become domes, ears and crowns become thick shapes, tails become tubes. The model is drawn once and kept, and quietly prepared while the game is idle. The eyes, mouth and blush are still drawn on top, so happy, sad and angry moods work as before. If 3D is not available the old drawings are used.
+

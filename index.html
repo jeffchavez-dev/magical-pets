@@ -1971,7 +1971,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }
     return '<polygon points="' + p.join(' ') + '" fill="' + fill + '" stroke="' + fill + '" stroke-width="4" stroke-linejoin="round"/>';
   }
-  function petSVG(typeId, stage, name, bodyId) {
+  function petSVG2D(typeId, stage, name, bodyId, u3) {
     var t = TYPES[typeId], B = BODIES[bodyId] || BODIES.bear, s2 = stage >= 2, s3 = stage >= 3, s4 = stage >= 4;
     var tail = s2 ? B.tail(t) : B.tail1(t);
     var mane = (s4 ? spikes(100, 106, 110, 76, 13, '#ffd86b') : '') + (s3 ? spikes(100, 106, 96, 68, 13, t.dark) + spikes(100, 106, 80, 62, 13, t.light) : '');
@@ -1985,12 +1985,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       (s2 ? '<circle cx="100" cy="110" r="98" fill="url(#aura)"/>' : '') +
       (s4 ? '<circle class="maxring" cx="100" cy="106" r="103" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"/>' + star(22, 40, 8, '#fff3a8') + star(178, 34, 9, '#fff3a8') + star(14, 122, 6, '#ffd86b') + star(186, 126, 6, '#ffd86b') : '') +
       '<ellipse cx="100" cy="178" rx="54" ry="9" fill="#000" opacity=".25"/>' +
+      (u3 ? '<image x="0" y="0" width="200" height="200" href="' + u3 + '"/>' : (
       t.back(s2) + tail + mane +
       '<ellipse cx="72" cy="168" rx="17" ry="10" fill="' + t.dark + '"/><ellipse cx="128" cy="168" rx="17" ry="10" fill="' + t.dark + '"/>' +
       B.ears(t) +
       '<ellipse cx="100" cy="112" rx="64" ry="58" fill="' + t.body + '"/>' +
       '<ellipse cx="100" cy="134" rx="38" ry="28" fill="' + t.light + '"/>' +
-      B.muzzle(t) +
+      B.muzzle(t)
+      )) +
       '<g class="eyes-open"><ellipse cx="80" cy="108" rx="8.5" ry="11" fill="#2a1a55"/><ellipse cx="120" cy="108" rx="8.5" ry="11" fill="#2a1a55"/><circle cx="83" cy="103" r="3" fill="#fff"/><circle cx="123" cy="103" r="3" fill="#fff"/></g>' +
       '<g class="eyes-happy" fill="none" stroke="#2a1a55" stroke-width="5" stroke-linecap="round"><path d="M70 112 Q80 98 90 112"/><path d="M110 112 Q120 98 130 112"/></g>' +
       '<g class="eyes-sad"><ellipse cx="80" cy="112" rx="8.5" ry="10" fill="#2a1a55"/><ellipse cx="120" cy="112" rx="8.5" ry="10" fill="#2a1a55"/><circle cx="83" cy="108" r="3.4" fill="#fff"/><circle cx="123" cy="108" r="3.4" fill="#fff"/></g>' +
@@ -2000,11 +2002,112 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<path class="brows-angry" d="M64 94 L94 106 M136 94 L106 106" stroke="#2a1a55" stroke-width="6.5" stroke-linecap="round" fill="none"/>' +
       '<path class="steam" d="M152 56 l9 -5 m-7 12 l11 2 m-13 5 l9 5" stroke="#ff4d6d" stroke-width="4" stroke-linecap="round" fill="none"/>' +
       '<circle class="blush" cx="64" cy="124" r="7" fill="#ff8fb8" opacity=".55"/><circle class="blush" cx="136" cy="124" r="7" fill="#ff8fb8" opacity=".55"/>' +
-      mouths + B.face(t) +
-      t.front(s2) +
-      (s2 ? star(100, 142, 10, '#ffd86b') : '') +
+      mouths + (u3 ? '' : B.face(t) + t.front(s2) + (s2 ? star(100, 142, 10, '#ffd86b') : '')) +
       '</svg>';
   }
+  /* ----- 3D pets: the pet's drawn parts are rebuilt as puffy low-poly shapes (round things become domes,
+     outlines become thick slabs, strokes become tubes), lit and photographed once. The eyes, mouth and
+     blush stay drawn on top so the moods keep working. ----- */
+  var PET3 = { cache: {}, r: null, dead: false, n: 0 };
+  function pet3dURL(typeId, stage, bodyId) {
+    if (typeof THREE === 'undefined' || PET3.dead || !TYPES[typeId]) return null;
+    var key = typeId + '|' + stage + '|' + bodyId; if (PET3.cache[key] !== undefined) return PET3.cache[key];
+    var url = null;
+    try { url = pet3dRender(typeId, stage, bodyId); } catch (e) { url = null; }
+    if (++PET3.n > 400) { PET3.cache = {}; PET3.n = 0; PET3.cache[key] = url; }
+    return (PET3.cache[key] = url);
+  }
+  function pet3dRender(typeId, stage, bodyId) {
+    var TH = THREE, t = TYPES[typeId], B = BODIES[bodyId] || BODIES.bear, s2 = stage >= 2, s3 = stage >= 3, s4 = stage >= 4, NS = 'http://www.w3.org/2000/svg';
+    if (!PET3.r) { try { PET3.r = new TH.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); PET3.r.setSize(300, 300, false); } catch (e) { PET3.dead = true; return null; } }
+    var tail = s2 ? B.tail(t) : B.tail1(t), mane = (s4 ? spikes(100, 106, 110, 76, 13, '#ffd86b') : '') + (s3 ? spikes(100, 106, 96, 68, 13, t.dark) + spikes(100, 106, 80, 62, 13, t.light) : '');
+    var pre = t.back(s2) + tail + mane + '<ellipse cx="72" cy="168" rx="17" ry="10" fill="' + t.dark + '"/><ellipse cx="128" cy="168" rx="17" ry="10" fill="' + t.dark + '"/>' + B.ears(t);
+    var post = '<ellipse cx="100" cy="134" rx="38" ry="28" fill="' + t.light + '"/>' + B.muzzle(t) + B.face(t) + t.front(s2) + (s2 ? star(100, 142, 10, '#ffd86b') : '');
+    var host = document.createElementNS(NS, 'svg'); host.setAttribute('width', '200'); host.setAttribute('height', '200'); host.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
+    document.body.appendChild(host);
+    var items = [], mats = {}, g = new TH.Group(), placed = [], zBody = function (x, y) { var dx = (x - 100) / 64, dy = (y - 112) / 58, q = 1 - dx * dx - dy * dy; return q > 0 ? 48 * Math.sqrt(q) : 0; };
+    function num(el, k) { return parseFloat(el.getAttribute(k)) || 0; }
+    function attr(el, k, d) { var v = el.getAttribute(k); return v === null ? d : v; }
+    function collect(el, inh, isPost) {
+      var st = { fill: attr(el, 'fill', inh.fill), stroke: attr(el, 'stroke', inh.stroke), sw: parseFloat(attr(el, 'stroke-width', inh.sw)) || 1, op: inh.op * parseFloat(attr(el, 'opacity', 1)) * parseFloat(attr(el, 'fill-opacity', 1)), dash: attr(el, 'stroke-dasharray', inh.dash) }, tag = el.tagName.toLowerCase();
+      if (tag === 'g') { Array.prototype.forEach.call(el.children, function (c) { collect(c, st, isPost); }); return; }
+      if (/^(circle|ellipse|polygon|rect|path)$/.test(tag)) items.push({ el: el, tag: tag, st: st, post: isPost });
+    }
+    function mat(c, op) {
+      var k = c + '|' + op; if (mats[k]) return mats[k]; var col; try { col = new TH.Color(c); } catch (e) { col = new TH.Color('#ffffff'); }
+      return (mats[k] = new TH.MeshLambertMaterial({ color: col, transparent: op < 0.99, opacity: op, side: TH.DoubleSide }));
+    }
+    function addFrag(frag, isPost) { var w = document.createElementNS(NS, 'g'); w.innerHTML = frag; host.appendChild(w); Array.prototype.forEach.call(w.children, function (c) { collect(c, { fill: '#000000', stroke: 'none', sw: 1, op: 1, dash: null }, isPost); }); }
+    addFrag(pre, false); items.push({ body: true }); addFrag(post, true);
+    function X(x) { return x - 100; } function Y(y) { return 180 - y; }
+    function slab(pts, zc, rz, color, op) {
+      var sh = new TH.Shape(); pts.forEach(function (q, i) { if (i) sh.lineTo(X(q[0]), Y(q[1])); else sh.moveTo(X(q[0]), Y(q[1])); });
+      var geo = new TH.ExtrudeGeometry(sh, { depth: rz, bevelEnabled: true, bevelThickness: rz * 0.5, bevelSize: Math.min(1.6, rz * 0.5), bevelSegments: 1 }); geo.translate(0, 0, -rz / 2);
+      var m = new TH.Mesh(geo, mat(color, op)); m.position.z = zc; g.add(m);
+    }
+    function tube(pts, zc, r, color, op) {
+      if (pts.length < 2) return; var vs = pts.map(function (q) { return new TH.Vector3(X(q[0]), Y(q[1]), zc); });
+      var m = new TH.Mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(vs), Math.max(3, vs.length * 2), r, 6, false), mat(color, op)); g.add(m);
+      [vs[0], vs[vs.length - 1]].forEach(function (v) { var b = new TH.Mesh(new TH.SphereGeometry(r, 8, 6), mat(color, op)); b.position.copy(v); g.add(b); });
+    }
+    items.forEach(function (it, idx) {
+      if (it.body) { var bm = new TH.Mesh(new TH.SphereGeometry(1, 28, 20), mat(t.body, 1)); bm.scale.set(64, 58, 48); bm.position.set(0, Y(112), 0); g.add(bm); placed.push({ x0: 36, y0: 54, x1: 164, y1: 170, top: 48, body: true }); return; }
+      var el = it.el, st = it.st, bb; try { bb = el.getBBox(); } catch (e) { return; } if (!bb || !(bb.width > 0 || bb.height > 0)) return;
+      var cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, filled = st.fill && st.fill !== 'none' && st.fill.indexOf('url') < 0, stroked = st.stroke && st.stroke !== 'none';
+      if (!filled && !stroked) return;
+      var base = 0, hit = false;
+      placed.forEach(function (q) { if (q.body) { if (it.post && cx > 36 && cx < 164 && cy > 54 && cy < 170 && zBody(cx, cy) > 0) { base = Math.max(base, zBody(cx, cy)); hit = true; } } else if (bb.x < q.x1 && bb.x + bb.width > q.x0 && bb.y < q.y1 && bb.y + bb.height > q.y0) { base = Math.max(base, q.top); hit = true; } });
+      var small = Math.min(bb.width, bb.height), rz = hit ? 2.6 : Math.max(3, Math.min(11, small * 0.45)), zc = hit ? base - rz * 0.35 : (it.post ? 6 : 0), op = st.op;
+      var color = filled ? st.fill : st.stroke;
+      if (it.tag === 'circle' || it.tag === 'ellipse') {
+        var rx = it.tag === 'circle' ? num(el, 'r') : num(el, 'rx'), ry = it.tag === 'circle' ? rx : num(el, 'ry'), ecx = num(el, 'cx'), ecy = num(el, 'cy'), tf = /rotate\(\s*(-?[\d.]+)/.exec(attr(el, 'transform', ''));
+        var m;
+        if (filled) { m = new TH.Mesh(new TH.SphereGeometry(1, 16, 12), mat(color, op)); m.scale.set(rx, ry, rz); }
+        else { m = new TH.Mesh(new TH.TorusGeometry(1, (st.sw / 2) / Math.max(rx, 1), 6, 22), mat(color, op)); m.scale.set(rx, ry, rx); }
+        m.position.set(X(ecx), Y(ecy), zc); if (tf) m.rotation.z = -parseFloat(tf[1]) * Math.PI / 180; g.add(m);
+      } else if (it.tag === 'rect') {
+        var rm = new TH.Mesh(new TH.BoxGeometry(num(el, 'width'), num(el, 'height'), rz * 2), mat(color, op)); rm.position.set(X(num(el, 'x') + num(el, 'width') / 2), Y(num(el, 'y') + num(el, 'height') / 2), zc); g.add(rm);
+      } else if (it.tag === 'polygon') {
+        var pts = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number), poly = []; for (var i = 0; i + 1 < pts.length; i += 2) poly.push([pts[i], pts[i + 1]]);
+        if (poly.length > 2) slab(poly, zc, rz * 1.6, color, op);
+      } else {
+        (el.getAttribute('d') || '').split(/(?=[Mm])/).forEach(function (d) {
+          if (!d.trim()) return; var pe = document.createElementNS(NS, 'path'); pe.setAttribute('d', d); host.appendChild(pe); var len = 0; try { len = pe.getTotalLength(); } catch (e) { len = 0; }
+          if (len > 0) {
+            var n = Math.max(6, Math.min(60, Math.round(len / 5))), pp = []; for (var k = 0; k <= n; k++) { var q = pe.getPointAtLength(len * k / n); pp.push([q.x, q.y]); }
+            if (filled) slab(pp, zc, rz * 1.6, color, op);
+            else if (st.dash && /^[\d.]+[\s,]+[\d.]+/.test(st.dash)) {
+              var da = st.dash.split(/[\s,]+/).map(Number), step = 3, on = da[0], off = da[1] || da[0], cyc = on + off, seg = [];
+              for (k = 0; k <= len; k += step) { var q2 = pe.getPointAtLength(k), inOn = (k % cyc) < on; if (inOn) seg.push([q2.x, q2.y]); else if (seg.length) { tube(seg, zc + 0.8, st.sw / 2 + 0.6, color, op); seg = []; } }
+              if (seg.length) tube(seg, zc + 0.8, st.sw / 2 + 0.6, color, op);
+            } else tube(pp, zc, Math.max(1, st.sw / 2), color, op);
+          }
+          host.removeChild(pe);
+        });
+      }
+      var top = zc + rz * (it.tag === 'path' || it.tag === 'polygon' ? 1.2 : 1);
+      if (st.sw > 3 && !filled) top = zc + st.sw / 2;
+      placed.push({ x0: bb.x, y0: bb.y, x1: bb.x + bb.width, y1: bb.y + bb.height, top: top });
+    });
+    document.body.removeChild(host);
+    var sc = new TH.Scene(); sc.add(g); sc.add(new TH.HemisphereLight(0xffffff, 0xb0a4d0, 0.85)); var sun = new TH.DirectionalLight(0xffffff, 0.6); sun.position.set(-90, 160, 200); sc.add(sun);
+    var cam = new TH.OrthographicCamera(-100, 100, 180, -20, 1, 600); cam.position.set(0, 0, 300); cam.lookAt(0, 0, 0);
+    PET3.r.setClearColor(0x000000, 0); PET3.r.render(sc, cam);
+    var url = PET3.r.domElement.toDataURL('image/webp', 0.92);
+    g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
+    return url;
+  }
+  /* draw the likely pets quietly while the game is idle, so screens with many pets (the Dex) open fast */
+  function pet3dWarm() {
+    var todo = []; Object.keys(TYPES).forEach(function (t) { (BODY_OPTIONS[t] || []).forEach(function (b) { [1, 2, 3].forEach(function (st) { todo.push([t, st, b]); }); }); });
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 8; } }); }, 60); };
+    function step(dl) {
+      var n = 0; while (todo.length && n < 6 && (!dl || dl.timeRemaining() > 12) && PET3.n < 380 && !PET3.dead) { var q = todo.shift(); if (!document.hidden) { pet3dURL(q[0], q[1], q[2]); n++; } }
+      if (todo.length && PET3.n < 380 && !PET3.dead) idle(step);
+    }
+    idle(step);
+  }
+  function petSVG(typeId, stage, name, bodyId) { return petSVG2D(typeId, stage, name, bodyId, pet3dURL(typeId, stage, bodyId)); }
   function petHTML(typeId, stage, name, bodyId) {
     return '<div class="pet stage' + stage + '" id="pet">' + petSVG(typeId, stage, name, bodyId) + '</div>';
   }
@@ -13792,6 +13895,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
 
   newGame();
   render();
+  setTimeout(pet3dWarm, 5000);
 })();
 </script>
 </body>
