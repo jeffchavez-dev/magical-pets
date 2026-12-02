@@ -12293,8 +12293,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'secret', n: 'The Big Painting', x: 0, z: -285, fx: 44, fz: -205, col: '#4fb3ec', text: 'A very big painting. Is there something behind it? Not yet...' },
     { id: 'pets', n: 'Pet Garden', x: -230, z: 170, fx: -170, fz: 130, col: '#7ccf6a', text: 'A cosy garden for pets. The pet shop is coming soon.' },
     { id: 'house', n: 'My House', x: 305, z: 45, fx: 235, fz: 45, col: '#ff9b3d', text: '' },
-    { id: 'contest', n: 'Contest Stage', x: 230, z: 170, fx: 170, fz: 130, col: '#ffd34e', text: 'Contests are held here.' }
+    { id: 'contest', n: 'Contest Stage', x: 230, z: 170, fx: 170, fz: 130, col: '#ffd34e', text: 'Contests are held here.' },
+    /* level two: these open when the town grows (the words are placeholders for Mira) */
+    { id: 'meadow', n: 'Star Meadow', lv: 2, x: -420, z: -290, fx: -365, fz: -250, col: '#ffe36b', text: 'A new sunny meadow! Extra flowers and poisons grow all over it. Stars you earn make the town bigger.' },
+    { id: 'pond', n: 'Star Pond', lv: 2, x: 420, z: 290, fx: 365, fz: 250, col: '#7fd8ff', text: 'A pretty pond with a rainbow over it. More to do here soon.' }
   ];
+  /* stars are earned by playing; the town grows when you have enough (the numbers are trial values for Mira) */
+  var RIB_LV2 = 30, RIB_R1 = 370, RIB_R2 = 560;
+  function ribLevel() { return RIB.data && RIB.data.stars >= RIB_LV2 ? 2 : 1; }
   /* ----- wardrobe choices (the labels are plain descriptions; Mira can rename any of them) ----- */
   var RIB_COLS = ['#ff5fa2', '#ff9ec4', '#e0457b', '#ff9b3d', '#ffd34e', '#7ccf6a', '#4fb3ec', '#4a6cf0', '#9b6bf0', '#ffffff', '#2a2447'];
   var RIB_EYES = ['#2a1a55', '#6b4020', '#2f7fd0', '#2f9a55', '#8a4de0', '#7a8699', '#ff4f9a', '#e8a400'];
@@ -12441,7 +12447,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var a = RIB.data.town.area, c = RIB.data.codes, list;
     if (a === 'vip') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
-    list = RIB_PLACES.slice();
+    list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12657,7 +12663,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     });
   };
   /* ----- flowers and poisons that grow around town, ready to be picked ----- */
-  var RIB_GROW = { flowers: [[-80, 205], [130, 62], [-300, 52], [305, 42], [-140, -188], [200, 250], [-62, 318], [72, -140]], poisons: [[85, 205], [-130, 62], [-300, -185], [300, -192], [140, -165], [-200, 260], [66, 318], [-72, -140]] };
+  var RIB_GROW = { flowers: [[-440, -240, 2], [-380, -350, 2], [-510, -290, 2], [440, 340, 2], [380, 220, 2], [500, 280, 2], [-80, 205], [130, 62], [-300, 52], [305, 42], [-140, -188], [200, 250], [-62, 318], [72, -140]], poisons: [[85, 205], [-130, 62], [-300, -185], [300, -192], [140, -165], [-200, 260], [66, 318], [-72, -140],
+      [-470, -330, 2], [-330, -380, 2], [-500, -200, 2], [330, 410, 2], [470, 200, 2], [500, 360, 2]] };
   RIB.buildPicks = function (mat) {
     var TH = THREE, sc = RIB.scene; RIB.picks = [];
     Object.keys(RIB_GROW).forEach(function (kind) {
@@ -12674,30 +12681,44 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
           add(new TH.SphereGeometry(8, 14, 10, 0, 6.2832, 0, 1.57), '#8a3fd0', 0, 9, 0);
           [[3, 15.5, 4], [-4, 14.4, 2], [1, 16.6, -3], [5, 13, -3]].forEach(function (d) { add(new TH.SphereGeometry(1.4, 6, 6), '#9cff7a', d[0], d[1], d[2]); });
         }
-        RIB.picks.push({ g: g, kind: kind, x: q[0], z: q[1], back: 0 });
+        RIB.picks.push({ g: g, kind: kind, x: q[0], z: q[1], back: 0, lv: q[2] || 1 }); if (q[2]) (RIB.lv2 || sc).add(g);
       });
     });
   };
   RIB.movePicks = function () {
     var t = RIB.data.town, now = Date.now();
     (RIB.picks || []).forEach(function (q, i) {
+      if (q.lv > ribLevel()) return;
       if (q.back && now > q.back) { q.back = 0; q.g.visible = true; }
       if (q.back) return;
       q.g.rotation.y = REDUCE ? 0 : RIB.t * 0.8 + i; q.g.position.y = REDUCE ? 0 : Math.abs(Math.sin(RIB.t * 2 + i)) * 1.6;
       if (t.area === 'town' && !RIB.ward && Math.hypot(t.x - q.x, t.z - q.z) < 15) {
         if (RIB.data.inv[q.kind] >= 99) return;
-        q.back = now + RIB_REGROW; q.g.visible = false; RIB.data.inv[q.kind]++; RIB.bag(); RIB.toast(q.kind === 'flowers' ? '+1 flower' : '+1 poison'); RIB.sparkle(18); ribSave();
+        q.back = now + RIB_REGROW; q.g.visible = false; RIB.data.inv[q.kind]++; RIB.bag(); RIB.toast(q.kind === 'flowers' ? '+1 flower' : '+1 poison'); RIB.sparkle(18); if (++RIB.data.bits >= 4) { RIB.data.bits = 0; RIB.addStars(1, 'picking'); } ribSave();
         try { auAct('pad', 1); } catch (e) { /* sound is optional */ }
       }
     });
   };
+  /* show or hide the level-two ring; "grow" makes it rise up out of the ground */
+  RIB.applyLevel = function (grow) {
+    var two = ribLevel() >= 2; RIB_ROOMS.town.r = two ? RIB_R2 : RIB_R1;
+    if (RIB.lv2) { RIB.lv2.visible = two; RIB.ring1.visible = !two; RIB.lv2.scale.y = two && grow && !REDUCE ? 0.02 : 1; RIB.grow = two && grow && !REDUCE ? 0 : null; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lv]'), function (b) { b.hidden = (+b.dataset.lv) > ribLevel(); });
+    if (two && grow) RIB.sparkle(40);
+  };
+  RIB.addStars = function (n, why) {
+    var d = RIB.data; if (!d || n < 1) return; var was = ribLevel(); d.stars = Math.min(9999, d.stars + n);
+    RIB.toast('+' + n + ' star' + (n > 1 ? 's' : '') + (why ? ' · ' + why : ''), 1800); RIB.bag();
+    if (was < 2 && ribLevel() >= 2) { RIB.applyLevel(true); RIB.toast('Level 2! The town grew. Find the new places.', 5200); try { auChime(); } catch (e) { /* sound is optional */ } }
+    ribSave();
+  };
   RIB.bag = function () {
     var b = $('#ribBag'); if (!b) return; var d = RIB.data;
-    b.innerHTML = '<span><i style="background:#ff5fa2"></i>Flowers ' + d.inv.flowers + '</span><span><i style="background:#8a3fd0"></i>Poisons ' + d.inv.poisons + '</span><span><i style="background:#ffd34e"></i>Coins ' + d.coins + '</span>';
+    b.innerHTML = '<span><i style="background:#ff5fa2"></i>Flowers ' + d.inv.flowers + '</span><span><i style="background:#8a3fd0"></i>Poisons ' + d.inv.poisons + '</span><span><i style="background:#ffd34e"></i>Coins ' + d.coins + '</span><span><i style="background:#fff3a8"></i>Stars ' + d.stars + (ribLevel() < 2 ? ' / ' + RIB_LV2 : ' (Level 2)') + '</span>';
   };
-  RIB.toast = function (txt) {
+  RIB.toast = function (txt, ms) {
     var el = $('.rib'); if (!el) return; var t = document.createElement('div'); t.className = 'rib-toast'; t.textContent = txt; el.appendChild(t);
-    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 1500);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 1500);
   };
   /* ----- the pet shop panel ----- */
   RIB.openShop = function () {
@@ -12890,7 +12911,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.doll.visible = true; RIB.snap = true; RIB.sparks.forEach(function (m) { RIB.scene.remove(m); }); RIB.sparks = [];
     RIB.quiet = RIB.data.town.area === 'town' ? 'vip' : 'vipspa';
     audioSync();
-    if (done) { RIB.sparkle(34); RIB.toast('You feel wonderful!'); }
+    if (done) { RIB.sparkle(34); RIB.toast('You feel wonderful!'); RIB.addStars(2, 'massage'); }
   };
   RIB.moveSpa = function (dt) {
     var sp = RIB.spa; if (!sp) return;
@@ -13011,7 +13032,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     sh.table.forEach(function (a, i) { a.tx = spots[i][0]; a.ty = spots[i][1]; a.tz = spots[i][2]; });
     if (r.rank < 3) d.medals[RIB_MEDALS[r.rank]] = Math.min(999, (d.medals[RIB_MEDALS[r.rank]] | 0) + 1);
     var mine = r.table[r.rank].total; if (mine > (d.contests[C.c.id] | 0)) d.contests[C.c.id] = mine;
-    C.phase = 'result'; ribSave(); RIB.renderContest(); try { auArrive(); } catch (e) { /* sound is optional */ }
+    C.phase = 'result'; RIB.addStars(1 + (r.rank < 3 ? 3 - r.rank : 0), 'contest'); ribSave(); RIB.renderContest(); try { auArrive(); } catch (e) { /* sound is optional */ }
   };
   RIB.moveShow = function (dt) {
     var sh = RIB.show, C = RIB.contest; if (!sh || !C) return;
@@ -13040,7 +13061,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']];
   function ribDefault() {
-    return { version: 1, placeColor: 'pink', song: 'both', inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
+    return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
@@ -13058,6 +13079,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     d.hero = ribCleanHero(raw.hero);
     ['gold', 'silver', 'bronze'].forEach(function (k) { var v = d.medals[k]; d.medals[k] = v >= 0 ? Math.min(999, v | 0) : 0; }); ['mermaidChristmas', 'firstDayAtSchool'].forEach(function (k) { var v = d.contests[k]; d.contests[k] = v >= 0 ? Math.min(999, v | 0) : 0; });
     d.vip.cardOwnerName = String(d.vip.cardOwnerName || '').slice(0, 16); d.vip.expiresAt = typeof raw.vip === 'object' && raw.vip && typeof raw.vip.expiresAt === 'string' && !isNaN(Date.parse(raw.vip.expiresAt)) ? raw.vip.expiresAt : null;
+    d.stars = d.stars >= 0 ? Math.min(9999, d.stars | 0) : 0; d.bits = d.bits >= 0 ? d.bits % 4 : 0; RIB_ROOMS.town.r = d.stars >= RIB_LV2 ? RIB_R2 : RIB_R1;
     d.pets = ribCleanPets(d.pets); d.petsSold = d.petsSold.slice(-20);
     ['flowers', 'poisons'].forEach(function (k) { var v = d.inv[k]; d.inv[k] = v >= 0 ? Math.min(99, v | 0) : 0; }); d.coins = d.coins >= 0 ? Math.min(99999, d.coins | 0) : 0;
     if (!RIB_SEASONS.some(function (q) { return q[0] === d.season; })) d.season = 'auto';
@@ -13074,7 +13096,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   screens.ribbons = function () {
     return '<section class="screen rib"><div class="rib-view" id="ribView"></div>' +
       '<header class="rib-top"><button class="btn small ghost" data-act="ribback">' + (RIB_FROM ? 'Back to my house' : 'Back to Magical Pets') + '</button><div class="rib-title"><p class="kicker">A game by Mira</p><h2>Ribbon&rsquo;s Dress Up</h2></div><button class="fsbtn sndbtn" data-act="sound" aria-label="Mute sound">' + SND_ICON + '</button></header>' +
-      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-seasonbtn" data-act="ribsongs">Songs</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
+      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"' + (p.lv ? ' data-lv="' + p.lv + '" hidden' : '') + '><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-seasonbtn" data-act="ribsongs">Songs</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
@@ -13249,7 +13271,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else {
       var n = 1; while (list.some(function (d) { return d.name === 'My dress ' + n; })) n++;
       list.push({ id: 'd' + Date.now().toString(36) + n, name: 'My dress ' + n, slot: 'dress', color: RIB_COLS[h.dressColor], saved: true, outfit: h });
-      RIB.ward.msg = 'Saved as My dress ' + n + '.'; RIB.sparkle(26); try { auChime(); } catch (e) { /* sound is optional */ }
+      RIB.ward.msg = 'Saved as My dress ' + n + '.'; RIB.sparkle(26); try { auChime(); } catch (e) { /* sound is optional */ } RIB.addStars(1, 'new look');
     }
     RIB.renderWard(); ribSave();
   };
@@ -13282,7 +13304,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>' + esc(p.text) + '</p>' + (p.id === 'wardrobe' && RIB.r ? '<button class="btn small primary" data-act="ribdress">Dress up</button> <button class="btn small rib-later" data-act="ribclose">Not now</button>' : '<button class="btn small primary" data-act="ribclose">Okay</button>');
   };
   RIB.jump = function (id) {
-    var p = RIB_PLACES.filter(function (q) { return q.id === id; })[0]; if (!p || RIB.ward) return; RIB.closeShop();
+    var p = RIB_PLACES.filter(function (q) { return q.id === id; })[0]; if (!p || RIB.ward || (p.lv || 1) > ribLevel()) return; RIB.closeShop();
     var t = RIB.data.town; if (t.area !== 'town') return; t.x = p.fx; t.z = p.fz; t.face = Math.atan2(p.x - p.fx, p.z - p.fz); t.cam = Math.atan2(p.x - p.fx, -(p.z - p.fz));
     RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p); ribSave();
   };
@@ -13297,7 +13319,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     try { if (window.THREE) r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { r = null; }
     if (!r) { view.innerHTML = '<p class="rib-no">This device cannot show the 3D town. Use the buttons to visit each place.</p>'; RIB.paintPlace(); RIB.applyPaint(); RIB.bag(); return; }
     RIB.r = r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setClearColor(0x000000, 0); view.appendChild(r.domElement);
-    RIB.build(); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag();
+    RIB.build(); RIB.applyLevel(false); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag();
     var down = null;
     view.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, spin: RIB.ward ? RIB.ward.spin : 0, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
     view.addEventListener('pointermove', function (e) { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (RIB.ward) RIB.ward.spin = down.spin + (e.clientX - down.x) * 0.012; else RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; } });
@@ -13324,22 +13346,26 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     function sign(text, col, x, y, z) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 112; var c = cv.getContext('2d');
       function draw() { c.clearRect(0, 0, 512, 112); c.fillStyle = '#2a1a55'; c.beginPath(); c.moveTo(56, 8); c.arcTo(504, 8, 504, 104, 48); c.arcTo(504, 104, 8, 104, 48); c.arcTo(8, 104, 8, 8, 48); c.arcTo(8, 8, 504, 8, 48); c.closePath(); c.fill(); c.lineWidth = 8; c.strokeStyle = col; c.stroke(); c.fillStyle = '#fff'; c.font = '700 52px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 256, 60); }
-      draw(); var tex = new TH.CanvasTexture(cv), sp = new TH.Sprite(new TH.SpriteMaterial({ map: tex, transparent: true })); sp.scale.set(92, 20, 1); sp.position.set(x, y, z); sc.add(sp);
+      draw(); var tex = new TH.CanvasTexture(cv), sp = new TH.Sprite(new TH.SpriteMaterial({ map: tex, transparent: true })); sp.scale.set(92, 20, 1); sp.position.set(x, y, z); sc.add(sp); var ret = sp;
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); tex.needsUpdate = true; });
+      return sp;
     }
     sc.fog = new TH.Fog('#ffd9ec', 520, 1100);
     sc.add(new TH.HemisphereLight(0xffffff, 0xb890cc, 0.74)); var sun = new TH.DirectionalLight(0xfff0dd, 0.42); sun.position.set(-200, 500, 250); sc.add(sun);
     /* ground: lawn, the round plaza and a path to every place */
     RIB.lawn = disc(900, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
+    var lv2 = new TH.Group(), ring1 = new TH.Group(); sc.add(lv2, ring1); RIB.lv2 = lv2; RIB.ring1 = ring1;
+    var lvDisc = new TH.Mesh(new TH.CircleGeometry(RIB_R2 + 30, 64), mat('#b9e8a2')); lvDisc.rotation.x = -Math.PI / 2; lvDisc.position.y = -0.2; lv2.add(lvDisc);
+    for (var sx = 0; sx < 40; sx++) { var sa = sx / 40 * 6.283, st = new TH.Mesh(new TH.OctahedronGeometry(5), mat('#fff3a8')); st.position.set(Math.cos(sa) * (RIB_R2 + 4), 5, Math.sin(sa) * (RIB_R2 + 4)); lv2.add(st); }
     var paintable = { rings: [disc(150, '#ffe3ef', 0, 0, 0), disc(118, '#ffd0e6', 0, 0.15, 0), disc(70, '#fff2f8', 0, 0.3, 0)], paths: [], stone: [], arch: [] };
     RIB.paintable = paintable; RIB.sparks = []; RIB.sparkGeo = null;
-    RIB_PLACES.forEach(function (p) { var len = Math.hypot(p.fx, p.fz), path = box(36, 0.5, len, '#ffeccb', p.fx / 2, 0.2, p.fz / 2); path.rotation.y = Math.atan2(p.fx, p.fz); paintable.paths.push(path, disc(40, '#ffeccb', p.fx, 0.5, p.fz)); });
+    RIB_PLACES.forEach(function (p) { var len = Math.hypot(p.fx, p.fz), path = box(36, 0.5, len, '#ffeccb', p.fx / 2, 0.2, p.fz / 2); path.rotation.y = Math.atan2(p.fx, p.fz); var pd = disc(40, '#ffeccb', p.fx, 0.5, p.fz); paintable.paths.push(path, pd); if (p.lv) { lv2.add(path); lv2.add(pd); path.position.y = 0.45; } });
     /* the fountain in the middle of the plaza */
     paintable.stone.push(cyl(42, 46, 12, '#d9cdf5', 0, 6, 0), cyl(7, 9, 34, '#d9cdf5', 0, 24, 0), cyl(20, 12, 6, '#d9cdf5', 0, 40, 0)); cyl(36, 36, 2, '#7fd8ff', 0, 12.5, 0); bow(0, 56, 0, 0.9); block(0, 0, 50);
     RIB.drops = []; for (var i = 0; i < 18; i++) { var dr = ball(2.2, '#bfeaff', 0, 44, 0); dr.userData = { a: i / 18 * 6.283, p: i / 18 }; RIB.drops.push(dr); }
     /* the five places, each turned to face the plaza */
     RIB_PLACES.forEach(function (p) {
-      var g = new TH.Group(); g.position.set(p.x, 0, p.z); g.rotation.y = Math.atan2(p.fx - p.x, p.fz - p.z); sc.add(g);
+      var g = new TH.Group(); g.position.set(p.x, 0, p.z); g.rotation.y = Math.atan2(p.fx - p.x, p.fz - p.z); (p.lv ? lv2 : sc).add(g);
       if (p.id === 'wardrobe') {
         box(100, 66, 62, '#ffc2dd', 0, 33, -6, g); var rf = mesh(new TH.ConeGeometry(82, 40, 4), '#ff5fa2', 0, 86, -6, g); rf.rotation.y = Math.PI / 4; rf.scale.z = 0.7; bow(0, 70, 38, 1.2, g);
         box(24, 38, 3, '#8a3f74', 0, 19, 26, g); [-32, 32].forEach(function (x) { box(24, 28, 3, '#dff6ff', x, 30, 26, g); cyl(2, 7, 16, '#b388ff', x, 26, 28.5, g, 8); ball(4, '#ffd9c2', x, 38, 28.5, g); });
@@ -13374,6 +13400,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         box(38, 28, 34, '#ffb36b', 0, 14, -28, g); var roof = mesh(new TH.ConeGeometry(34, 22, 4), '#e0605a', 0, 39, -28, g); roof.rotation.y = Math.PI / 4; box(15, 18, 2, '#5a3b2e', 0, 9, -10.5, g);
         cyl(9, 11, 5, '#4fb3ec', 28, 2.5, 8, g); ball(6, '#ff5c7a', -26, 6, 14, g);
         block(p.x - 0 , p.z, 30);
+      } else if (p.id === 'meadow') {
+        var md = new TH.Mesh(new TH.CircleGeometry(80, 40), mat('#fff2a8')); md.rotation.x = -Math.PI / 2; md.position.y = 0.6; g.add(md);
+        for (i = 0; i < 9; i++) { var ma = i / 9 * 6.283, mx2 = Math.cos(ma) * 62, mz2 = Math.sin(ma) * 62, mc = ['#ff7eb6', '#ffd34e', '#b388ff', '#7fd8ff', '#ff9b3d'][i % 5]; cyl(1.6, 1.6, 24, '#3f9d4a', mx2, 12, mz2, g, 6); for (var pt = 0; pt < 6; pt++) ball(5, mc, mx2 + Math.cos(pt * 1.047) * 7, 26, mz2 + Math.sin(pt * 1.047) * 7, g); ball(4.4, '#fff3a8', mx2, 26, mz2, g); }
+        cyl(12, 16, 10, '#d9cdf5', 0, 5, 0, g); var ms = mesh(new TH.OctahedronGeometry(15), '#ffe36b', 0, 34, 0, g); ms.scale.y = 1.4; RIB.meadowStar = ms; block(p.x, p.z, 18);
+      } else if (p.id === 'pond') {
+        var pw = new TH.Mesh(new TH.CircleGeometry(66, 40), mat('#7fd8ff')); pw.rotation.x = -Math.PI / 2; pw.position.y = 0.8; g.add(pw); var pr = new TH.Mesh(new TH.RingGeometry(66, 74, 40), mat('#d9cdf5')); pr.rotation.x = -Math.PI / 2; pr.position.y = 1; g.add(pr);
+        [[-22, 8], [0, -6], [24, 6], [8, 28], [-14, -30]].forEach(function (q) { cyl(7, 8, 3, '#f1e6d0', q[0], 2, q[1], g, 10); });
+        ['#ff5fa2', '#ff9b3d', '#ffd34e', '#7ccf6a', '#4fb3ec', '#9b6bf0'].forEach(function (c, k) { var a2 = new TH.Mesh(new TH.TorusGeometry(52 - k * 5, 2.4, 6, 30, Math.PI), mat(c)); a2.position.set(0, 0, -64); g.add(a2); });
+        ball(7, '#fff3a8', 50, 4, 18, g); ball(6, '#ffc2dd', -48, 4, -14, g); block(p.x, p.z, 4);
       } else {
         box(120, 14, 70, '#8a5cd8', 0, 7, -4, g); box(128, 3, 78, '#ffd34e', 0, 14.5, -4, g);
         [-62, 62].forEach(function (x) { cyl(5, 5, 100, '#fff8e6', x, 50, -36, g); box(24, 82, 8, '#e0457b', x * 0.82, 56, -34, g); ball(7, '#ffd34e', x, 104, -36, g); }); box(132, 18, 8, '#e0457b', 0, 94, -36, g);
@@ -13381,13 +13416,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         var star = mesh(new TH.OctahedronGeometry(11), '#fff3a8', 0, 76, -31, g); star.scale.z = 0.35; RIB.star = star;
         block(p.x, p.z, 66);
       }
-      sign(p.n, p.col, p.x, p.id === 'secret' ? 182 : p.id === 'pets' ? 96 : p.id === 'house' ? 102 : 132, p.z);
+      var sg = sign(p.n, p.col, p.x, p.id === 'secret' ? 182 : p.id === 'pets' ? 96 : p.id === 'house' ? 102 : p.lv ? 70 : 132, p.z); if (p.lv) lv2.add(sg);
     });
     /* trees, lamps and flowers round the town */
-    for (i = 0; i < 46; i++) {
-      var an = i / 46 * 6.283 + (i % 3) * 0.03, rad = 395 + (i * 37 % 60), tx = Math.cos(an) * rad, tz = Math.sin(an) * rad;
-      cyl(5, 7, 30, '#9a6a44', tx, 15, tz, null, 7); RIB.canopy.push(ball(28, ['#7ccf6a', '#ff9ed8', '#5fbf8a', '#ffc2dd'][i % 4], tx, 48, tz), ball(18, ['#9be37f', '#ffc9ec', '#7fd8a8', '#ffe0ef'][i % 4], tx + 10, 66, tz + 4));
-    }
+    [[46, 395, ring1], [64, RIB_R2 + 30, lv2]].forEach(function (rg) {
+      for (i = 0; i < rg[0]; i++) {
+        var an = i / rg[0] * 6.283 + (i % 3) * 0.03, rad = rg[1] + (i * 37 % 60), tx = Math.cos(an) * rad, tz = Math.sin(an) * rad;
+        cyl(5, 7, 30, '#9a6a44', tx, 15, tz, rg[2], 7); RIB.canopy.push(ball(28, ['#7ccf6a', '#ff9ed8', '#5fbf8a', '#ffc2dd'][i % 4], tx, 48, tz, rg[2]), ball(18, ['#9be37f', '#ffc9ec', '#7fd8a8', '#ffe0ef'][i % 4], tx + 10, 66, tz + 4, rg[2]));
+      }
+    });
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
     /* a welcome arch with a big ribbon bow */
@@ -13436,6 +13473,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (w && h && (w !== RIB.w || h !== RIB.h)) { RIB.w = w; RIB.h = h; RIB.r.setSize(w, h, false); RIB.r.domElement.style.width = w + 'px'; RIB.r.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.fov = w < h ? 66 : 50; cam.updateProjectionMatrix(); }
       var bob = moved && !REDUCE ? Math.abs(Math.sin(RIB.t * 11)) * 1.6 : 0, swing = moved ? Math.sin(RIB.t * 11) * 0.6 : 0, u = RIB.doll.userData;
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
+      if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.lv2.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
+      if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
       RIB.doll.position.set(wx, bob + (u.tail ? 3 : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
