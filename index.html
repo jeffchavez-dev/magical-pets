@@ -12612,7 +12612,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'common', n: 'Common', flowers: 1, either: true, poisons: 1, sell: 10, stage: 1, types: ['grass', 'water', 'fire'], powers: ['codes'] },
     { id: 'rare', n: 'Rare', flowers: 3, either: true, poisons: 3, sell: 25, stage: 2, types: ['psychic', 'ice', 'electric'], powers: ['contest'] },
     { id: 'superultra', n: 'Super Ultra Rare', flowers: 5, either: true, poisons: 5, sell: 60, stage: 3, types: ['dragon', 'light', 'shadow'], powers: ['vip'] },
-    { id: 'rainbow', n: 'Rainbow', flowers: 5, either: false, poisons: 5, sell: 150, stage: 3, types: ['fairy'], powers: ['codes', 'contest', 'vip'] }
+    { id: 'rainbow', n: 'Rainbow', flowers: 3, either: false, poisons: 3, sell: 150, stage: 3, types: ['fairy'], powers: ['codes', 'contest', 'vip'] }
   ];
   var RIB_POWERS = { codes: 'Knows magic words for secret doors', contest: 'Helps you win contests', vip: 'Takes you past the VIP desk' };
   function ribRarity(id) { return RIB_RARITIES.filter(function (r) { return r.id === id; })[0]; }
