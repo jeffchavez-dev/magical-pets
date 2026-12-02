@@ -12670,6 +12670,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }
     if (el) el.classList.toggle('inroom', id !== 'town');
     if (id === 'sea') RIB.resetPearls();
+    if (id === 'room') RIB.applyGifts();
     if (id === 'grotto' && !RIB.data.secrets.grottoGift) { RIB.data.secrets.grottoGift = true; ribSave(); setTimeout(function () { if (RIB.on) RIB.addStars(3, 'Pearl Grotto'); }, 700); }
   };
   /* walk through a door, or teleport: a short swirl, then you are there */
@@ -12724,7 +12725,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { var gw = mesh(new TH.ConeGeometry(9, 32, 12), c, 74 + k * 14, 33, -34); gw.userData.k = k; ball(3.4, c, 74 + k * 14, 50, -34); });
         [66, 126].forEach(function (x) { cyl(1.2, 1.2, 52, '#ffd34e', x, 26, -34, 8); });
       }
-      if (id === 'room') { box(70, 50, 3, '#d9a83a', 0, 62, -A.r - 6); box(60, 40, 2, '#ff9ed8', 0, 62, -A.r - 4); var rug = mesh(new TH.CircleGeometry(70, 40), '#e0457b', 0, 0.3, 0); rug.rotation.x = -Math.PI / 2; }
+      if (id === 'room') {
+        RIB.gifts = [[-80, -30, '#ff7eb6', 'coins'], [80, -30, '#4fb3ec', 'flowers'], [-80, 45, '#b388ff', 'poisons'], [80, 45, '#ffd34e', 'star']].map(function (q) {
+          var gg = new TH.Group(); gg.position.set(q[0], 0, q[1]); g.add(gg);
+          [[18, 14, 18, q[2], 7], [20, 5, 20, '#ffffff', 16.5], [4, 14.5, 18.5, '#ffffff', 7], [18.5, 14.5, 4, '#ffffff', 7]].forEach(function (b) { var m = new TH.Mesh(new TH.BoxGeometry(b[0], b[1], b[2]), mat(b[3])); m.position.y = b[4]; gg.add(m); });
+          [-1, 1].forEach(function (k) { var bw = new TH.Mesh(new TH.SphereGeometry(5, 10, 8), mat('#ffffff')); bw.scale.set(1, 0.6, 0.6); bw.position.set(k * 4.5, 22, 0); gg.add(bw); });
+          return { g: gg, x: q[0], z: q[1], what: q[3] };
+        });
+        box(70, 50, 3, '#d9a83a', 0, 62, -A.r - 6); box(60, 40, 2, '#ff9ed8', 0, 62, -A.r - 4); var rug = mesh(new TH.CircleGeometry(70, 40), '#e0457b', 0, 0.3, 0); rug.rotation.x = -Math.PI / 2; }
       if (id === 'passage') { var pool = mesh(new TH.CircleGeometry(40, 32), '#4fd8ff', -62, 0.4, -50); pool.rotation.x = -Math.PI / 2; for (i = 0; i < 14; i++) ball(2 + (i % 3), '#dffaff', -62 + Math.sin(i * 2.1) * 30, 8 + i * 6, -50 + Math.cos(i * 1.7) * 30); }
       if (id === 'sea') {
         var S2 = RIB.sea = { fish: [], bubbles: [], pearls: [], got: 0 };
@@ -12749,6 +12757,26 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var S2 = RIB.sea; if (!S2 || S2.got < S2.pearls.length || RIB.data.secrets.grotto) return;
     RIB.data.secrets.grotto = true; RIB.data.secrets.teleportRooms = Object.keys(RIB_ROOMS).filter(function (id) { return id !== 'town' && ribOpen(id); }); S2.door.visible = S2.door.userData.knob.visible = true; ribSave();
     RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The chest clicks open. A shell door appears!', 3200); RIB.card(null);
+  };
+  /* the four gifts in the Secret Room: each can be opened once a day (they are back the next day) */
+  function ribToday() { return new Date().toDateString(); }
+  RIB.applyGifts = function () {
+    var sec = RIB.data.secrets; if (!RIB.gifts) return; if (sec.giftDay !== ribToday()) { sec.giftDay = ribToday(); sec.gifts = 0; }
+    RIB.gifts.forEach(function (q, i) { q.g.visible = !(sec.gifts & (1 << i)); });
+  };
+  RIB.moveGifts = function (dt) {
+    var t = RIB.data.town; if (!RIB.gifts || t.area !== 'room') return; RIB.applyGifts(); var d = RIB.data;
+    RIB.gifts.forEach(function (q, i) {
+      if (!q.g.visible) return; if (!REDUCE) { q.g.rotation.y = RIB.t * 0.8; q.g.position.y = 2 + Math.sin(RIB.t * 2 + i) * 2; }
+      if (Math.hypot(t.x - q.x, t.z - q.z) < 18) {
+        d.secrets.gifts |= 1 << i; q.g.visible = false; RIB.sparkle(24); try { auChime(); } catch (e) { /* sound is optional */ }
+        if (q.what === 'coins') { d.coins = Math.min(99999, d.coins + 30); RIB.toast('A gift! +30 coins', 2200); }
+        else if (q.what === 'flowers') { d.inv.flowers = Math.min(99, d.inv.flowers + 2); RIB.toast('A gift! +2 flowers', 2200); }
+        else if (q.what === 'poisons') { d.inv.poisons = Math.min(99, d.inv.poisons + 2); RIB.toast('A gift! +2 poisons', 2200); }
+        else RIB.addStars(1, 'secret gift');
+        RIB.bag(); ribSave();
+      }
+    });
   };
   RIB.moveSea = function (dt) {
     var S2 = RIB.sea, t = RIB.data.town; if (!S2 || t.area !== 'sea') return;
@@ -13333,7 +13361,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']];
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { giftDay: '', gifts: 0, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
@@ -13800,7 +13828,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (!moved) { var br = Math.sin(RIB.t * 2); RIB.doll.position.y += (br + 1) * 0.25; u.arms[0].rotation.z = -0.05 - br * 0.04; u.arms[1].rotation.z = 0.05 + br * 0.04; } else { u.arms[0].rotation.z = u.arms[1].rotation.z = 0; }
         if (RIB.twirl > 0) { RIB.twirl = Math.max(0, RIB.twirl - dt * 1.7); var e = RIB.twirl * RIB.twirl; RIB.doll.rotation.y += e * Math.PI * 2; }
       }
-      RIB.movePets(dt, moved); RIB.moveGarden(dt); RIB.movePicks(); RIB.moveSpa(dt); RIB.moveShow(dt); RIB.moveSparks(dt); RIB.moveSeason(dt); RIB.moveSea(dt);
+      RIB.movePets(dt, moved); RIB.moveGarden(dt); RIB.movePicks(); RIB.moveSpa(dt); RIB.moveShow(dt); RIB.moveSparks(dt); RIB.moveSeason(dt); RIB.moveSea(dt); RIB.moveGifts(dt);
       RIB.r.render(RIB.scene, cam);
     }
     RIB.raf = requestAnimationFrame(RIB.frame);
