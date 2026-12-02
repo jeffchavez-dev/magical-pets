@@ -274,6 +274,7 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib.dressing .rib-go, .rib.dressing .rib-pad, .rib.dressing .rib-hint { display: none; }
 .rib-card .btn:not(.primary) { background: #efe6ff; color: #3a1450; }
 .rib-card .rib-later { background: #efe6ff; color: #3a1450; }
+.rib-go .rib-seabtn[hidden] { display: none; }
 .rib-go .rib-seasonbtn { background: rgba(138,77,224,.95); }
 .rib-blurb { font-size: 14px; margin: 4px 0 8px; } .rib-change { width: 100%; min-height: 40px; font-size: 14px; background: #efe6ff; color: #3a1450; }
 .rib-medals { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; } .rib-medals span { padding: 4px 10px; border-radius: 999px; font: 700 12px var(--font-display); }
@@ -12657,12 +12658,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   /* show or hide the entrances that the codes have opened */
   RIB.showSecrets = function () {
+    var sb = document.querySelector('[data-sea]'); if (sb) sb.hidden = !RIB.data.codes.mermaid;
     var c = RIB.data.codes; if (!RIB.scene) return;
     if (RIB.way) { RIB.way.passage.visible = c.mermaid; RIB.way.ribbon.visible = c.ribbonsDressUp; }
   };
   /* paint the sky and fog for wherever you are */
   RIB.paintPlace = function () {
     var id = RIB.data.town.area, A = RIB_ROOMS[id], el = $('.rib');
+    var sb2 = document.querySelector('[data-sea]'); if (sb2) sb2.hidden = !RIB.data.codes.mermaid;
     if (id === 'town') RIB.applySeason();
     else {
       if (el) el.style.background = 'linear-gradient(' + A.sky[0] + ' 0, ' + A.sky[1] + ' 100%)';
@@ -13393,7 +13396,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   screens.ribbons = function () {
     return '<section class="screen rib"><div class="rib-view" id="ribView"></div>' +
       '<header class="rib-top"><button class="btn small ghost" data-act="ribback">' + (RIB_FROM ? 'Back to my house' : 'Back to Magical Pets') + '</button><div class="rib-title"><p class="kicker">A game by Mira</p><h2>Ribbon&rsquo;s Dress Up</h2></div><button class="fsbtn sndbtn" data-act="sound" aria-label="Mute sound">' + SND_ICON + '</button></header>' +
-      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"' + (p.lv ? ' data-lv="' + p.lv + '" hidden' : '') + '><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-seasonbtn" data-act="ribsongs">Songs</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
+      '<nav class="rib-go" aria-label="Places in Ribbon Town">' + RIB_PLACES.map(function (p) { return '<button data-act="ribgo" data-p="' + p.id + '"' + (p.lv ? ' data-lv="' + p.lv + '" hidden' : '') + '><i style="background:' + p.col + '"></i>' + esc(p.n) + '</button>'; }).join('') + '<button class="rib-seabtn" data-act="ribenter" data-to="sea" data-sea hidden><i style="background:#4fd8ff"></i>Secret Sea</button><button class="rib-seasonbtn" data-act="ribseasons">Season: <span id="ribSeasonName"></span></button><button class="rib-seasonbtn" data-act="ribpaints"><i id="ribPaintDot"></i>Town color</button><button class="rib-seasonbtn" data-act="ribsongs">Songs</button><button class="rib-home" data-act="ribenter" data-to="town">Back to town</button></nav>' +
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
