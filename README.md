@@ -256,5 +256,4 @@ Random names, other languages and Mira's playtest are still to come.
 
 **3D everything, step 2: the pets.** Every pet (all types, bodies and growth stages) is now a lit, puffy 3D model instead of a flat drawing. It is built automatically from the pet's own drawn parts: round parts become domes, ears and crowns become thick shapes, tails become tubes. The model is drawn once and kept, and quietly prepared while the game is idle. The eyes, mouth and blush are still drawn on top, so happy, sad and angry moods work as before. If 3D is not available the old drawings are used.
 
-**Gifts in the Secret Room (phase four, my reading).** Four wrapped gifts sit around the rug in Ribbon's Secret Room: pink = 30 coins, blue = 2 flowers, purple = 2 poisons, gold = 1 star. Walk up to one to open it. Each can be opened once a day and is back the next day. The amounts are made-up placeholders for Mira.
-
+**Gifts in the Secret Room.** Three wrapped gifts sit in Ribbon's Secret Room (the one the `flower charmed` code opens): a gold one with a **crown**, a pink one with a **wand** and a blue one with **wings**. Walk up to a gift to open it; that kind of item then shows in the wardrobe's **New!** tab (one gift = one kind; the crown gift shows Crown only, and so on). The `ribbons dress up` code still unlocks all three kinds at once. Opened gifts stay opened.

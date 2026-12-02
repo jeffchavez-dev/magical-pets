@@ -12726,7 +12726,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         [66, 126].forEach(function (x) { cyl(1.2, 1.2, 52, '#ffd34e', x, 26, -34, 8); });
       }
       if (id === 'room') {
-        RIB.gifts = [[-80, -30, '#ff7eb6', 'coins'], [80, -30, '#4fb3ec', 'flowers'], [-80, 45, '#b388ff', 'poisons'], [80, 45, '#ffd34e', 'star']].map(function (q) {
+        RIB.gifts = [[-80, -20, '#ffd34e', 'crown'], [0, -80, '#ff7eb6', 'wand'], [80, -20, '#4fb3ec', 'wings']].map(function (q) {
           var gg = new TH.Group(); gg.position.set(q[0], 0, q[1]); g.add(gg);
           [[18, 14, 18, q[2], 7], [20, 5, 20, '#ffffff', 16.5], [4, 14.5, 18.5, '#ffffff', 7], [18.5, 14.5, 4, '#ffffff', 7]].forEach(function (b) { var m = new TH.Mesh(new TH.BoxGeometry(b[0], b[1], b[2]), mat(b[3])); m.position.y = b[4]; gg.add(m); });
           [-1, 1].forEach(function (k) { var bw = new TH.Mesh(new TH.SphereGeometry(5, 10, 8), mat('#ffffff')); bw.scale.set(1, 0.6, 0.6); bw.position.set(k * 4.5, 22, 0); gg.add(bw); });
@@ -12758,23 +12758,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.data.secrets.grotto = true; RIB.data.secrets.teleportRooms = Object.keys(RIB_ROOMS).filter(function (id) { return id !== 'town' && ribOpen(id); }); S2.door.visible = S2.door.userData.knob.visible = true; ribSave();
     RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The chest clicks open. A shell door appears!', 3200); RIB.card(null);
   };
-  /* the four gifts in the Secret Room: each can be opened once a day (they are back the next day) */
-  function ribToday() { return new Date().toDateString(); }
-  RIB.applyGifts = function () {
-    var sec = RIB.data.secrets; if (!RIB.gifts) return; if (sec.giftDay !== ribToday()) { sec.giftDay = ribToday(); sec.gifts = 0; }
-    RIB.gifts.forEach(function (q, i) { q.g.visible = !(sec.gifts & (1 << i)); });
-  };
+  /* the three gifts in the Secret Room: a crown, a wand and wings. Opening one adds that kind of thing to the wardrobe (New! tab). */
+  var RIB_GIFTS = { crown: ['giftCrown', 'The Crown'], wand: ['giftWand', 'The Wand'], wings: ['giftWings', 'The Wings'] };
+  function ribBonusOpen(k) { var d = RIB.data; return !!(d.codes.ribbonsDressUp || (RIB_GIFTS[k] && d.secrets[RIB_GIFTS[k][0]])); }
+  RIB.applyGifts = function () { if (!RIB.gifts) return; RIB.gifts.forEach(function (q) { q.g.visible = !RIB.data.secrets[RIB_GIFTS[q.what][0]]; }); };
   RIB.moveGifts = function (dt) {
     var t = RIB.data.town; if (!RIB.gifts || t.area !== 'room') return; RIB.applyGifts(); var d = RIB.data;
     RIB.gifts.forEach(function (q, i) {
       if (!q.g.visible) return; if (!REDUCE) { q.g.rotation.y = RIB.t * 0.8; q.g.position.y = 2 + Math.sin(RIB.t * 2 + i) * 2; }
       if (Math.hypot(t.x - q.x, t.z - q.z) < 18) {
-        d.secrets.gifts |= 1 << i; q.g.visible = false; RIB.sparkle(24); try { auChime(); } catch (e) { /* sound is optional */ }
-        if (q.what === 'coins') { d.coins = Math.min(99999, d.coins + 30); RIB.toast('A gift! +30 coins', 2200); }
-        else if (q.what === 'flowers') { d.inv.flowers = Math.min(99, d.inv.flowers + 2); RIB.toast('A gift! +2 flowers', 2200); }
-        else if (q.what === 'poisons') { d.inv.poisons = Math.min(99, d.inv.poisons + 2); RIB.toast('A gift! +2 poisons', 2200); }
-        else RIB.addStars(1, 'secret gift');
-        RIB.bag(); ribSave();
+        d.secrets[RIB_GIFTS[q.what][0]] = true; q.g.visible = false; RIB.sparkle(30); try { auChime(); } catch (e) { /* sound is optional */ }
+        RIB.toast('A gift! ' + RIB_GIFTS[q.what][1] + ' is in your wardrobe now. Look in the New! tab.', 3600); ribSave();
       }
     });
   };
@@ -13361,7 +13355,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']];
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { giftDay: '', gifts: 0, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
@@ -13546,7 +13540,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         return '<div class="rib-dress"><i style="background:' + (d.outfit.dress ? RIB_COLS[d.outfit.dressColor] : LOOK.top[d.outfit.top]) + '"></i><b>' + esc(d.name) + '</b><button data-act="ribwear" data-id="' + esc(d.id) + '">Wear</button><button class="del" data-act="ribdel" data-id="' + esc(d.id) + '" aria-label="Delete ' + esc(d.name) + '">' + (W.sure === d.id ? 'Sure?' : 'Delete') + '</button></div>';
       }).join('') : '<p class="rib-empty">No saved dresses yet. Tap <b>Save this dress</b> to keep what you are wearing.</p>';
     } else {
-      html = RIB_FIELDS.filter(function (f) { return f.tab === W.tab && (!f.mermaid || h.body === 'mermaid'); }).map(function (f) {
+      html = RIB_FIELDS.filter(function (f) { return f.tab === W.tab && (!f.mermaid || h.body === 'mermaid') && (f.tab !== 'bonus' || ribBonusOpen(f.k)); }).map(function (f) {
         return '<div class="rib-row"><span>' + f.t + '</span><div>' + (f.cols || f.names).map(function (o, i) {
           var v = f.vals ? f.vals[i] : i, on = h[f.k] === v, vip = ribIsVipPick(f, i), mark = vip ? ' vip' + (ribVip() ? '' : ' locked') : '';
           return f.cols ? '<button class="rib-sw' + (on ? ' on' : '') + mark + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" style="background:' + o + '" aria-pressed="' + on + '" aria-label="' + f.t + ' ' + (i + 1) + (vip ? ', VIP' : '') + '"></button>' : '<button class="rib-chip' + (on ? ' on' : '') + mark + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" aria-pressed="' + on + '">' + o + (vip ? ' <em>VIP</em>' : '') + '</button>';
@@ -13554,7 +13548,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }).join('');
     }
     host.hidden = false;
-    host.innerHTML = '<div class="rib-tabs" role="tablist">' + RIB_TABS.filter(function (t) { return t[0] !== 'bonus' || RIB.data.codes.ribbonsDressUp; }).map(function (t) { return '<button role="tab" aria-selected="' + (W.tab === t[0]) + '" class="' + (W.tab === t[0] ? 'on' : '') + '" data-act="ribtab" data-t="' + t[0] + '">' + t[1] + (t[0] === 'saved' && RIB.data.wardrobe.length ? ' (' + RIB.data.wardrobe.length + ')' : '') + '</button>'; }).join('') + '</div>' +
+    host.innerHTML = '<div class="rib-tabs" role="tablist">' + RIB_TABS.filter(function (t) { return t[0] !== 'bonus' || ribBonusOpen('crown') || ribBonusOpen('wand') || ribBonusOpen('wings'); }).map(function (t) { return '<button role="tab" aria-selected="' + (W.tab === t[0]) + '" class="' + (W.tab === t[0] ? 'on' : '') + '" data-act="ribtab" data-t="' + t[0] + '">' + t[1] + (t[0] === 'saved' && RIB.data.wardrobe.length ? ' (' + RIB.data.wardrobe.length + ')' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribdone">Done</button></div>';
     W.shownTab = W.tab; host.querySelector('.rib-wbody').scrollTop = top;
   };
