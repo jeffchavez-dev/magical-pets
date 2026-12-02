@@ -12622,8 +12622,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     } else if (p.id === 'passage') c.innerHTML = head + '<p>A hidden passage that goes under the town.</p>' + btn('ribenter', 'Go in', ' data-to="passage"') + later;
     else if (p.id === 'pool') c.innerHTML = head + '<p>The pool is deep and blue. It goes all the way down to the sea! You can swim there, with legs or with a tail.</p>' + btn('ribenter', 'Dive in', ' data-to="sea"') + later;
     else if (p.id === 'chest') {
-      var S2 = RIB.sea, all = S2 && S2.got >= S2.pearls.length;
-      c.innerHTML = head + (d.secrets.grotto ? '<p>The chest is open. A round shell door is hiding behind it.</p>' + btn('ribenter', 'Go through the shell door', ' data-to="grotto"') : all ? '<p>The chest has six round holes. Your pearls fit them perfectly!</p>' + btn('ribchest', 'Open the chest') : '<p>A treasure chest with six round holes in the lid. Pearls might fit... You have found ' + (S2 ? S2.got : 0) + ' of ' + (S2 ? S2.pearls.length : 6) + ' in this swim.</p>') + later;
+      var S2 = RIB.sea, all = S2 && S2.got >= RIB_PEARLS;
+      c.innerHTML = head + (d.secrets.grotto ? '<p>The chest is open. A round shell door is hiding behind it.</p>' + btn('ribenter', 'Go through the shell door', ' data-to="grotto"') : all ? '<p>The chest has round holes. Your pearls fit them perfectly!</p>' + btn('ribchest', 'Open the chest') : '<p>A treasure chest with round holes in the lid. Collect ' + RIB_PEARLS + ' white pearls from the sand and come back. You have ' + (S2 ? S2.got : 0) + ' of ' + RIB_PEARLS + '.</p>') + later;
     }
     else if (p.id === 'ribbonway') c.innerHTML = head + '<p>A gate made of ribbons, sparkling.</p>' + btn('ribenter', 'Step through', ' data-to="ribbon"') + later;
     else if (p.id === 'tele') {
@@ -12669,7 +12669,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.scene) { RIB.scene.fog.color.set(A.fog); if (RIB.deco) RIB.deco.visible = false; }
     }
     if (el) el.classList.toggle('inroom', id !== 'town');
-    if (id === 'sea') RIB.resetPearls();
+    if (id === 'sea') { RIB.resetPearls(); setTimeout(function () { if (RIB.on && RIB.data.town.area === 'sea') RIB.toast(RIB.data.secrets.grotto ? 'The pink light shows the shell door to the Pearl Grotto.' : 'Collect 3 white pearls, then swim to the glowing gold light!', 4800); }, 1300); }
     if (id === 'room') RIB.applyGifts();
     if (id === 'grotto' && !RIB.data.secrets.grottoGift) { RIB.data.secrets.grottoGift = true; ribSave(); setTimeout(function () { if (RIB.on) RIB.addStars(3, 'Pearl Grotto'); }, 700); }
   };
@@ -12747,16 +12747,19 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         for (i = 0; i < 6; i++) { var pa = i / 6 * 6.283 + 0.4, pr = 90 + (i % 3) * 45, pm = ball(5, '#fff4fb', Math.cos(pa) * pr, 24, Math.sin(pa) * pr); pm.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); S2.pearls.push({ m: pm, x: Math.cos(pa) * pr, z: Math.sin(pa) * pr, on: true }); }
       }
       if (id === 'grotto') { var gs = ball(34, '#ffb3d6', 0, 22, -70); gs.scale.set(1.5, 0.8, 1); ball(14, '#ffffff', 0, 30, -62).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); for (i = 0; i < 10; i++) ball(2.4, '#fff4fb', Math.cos(i * 1.3) * 60, 6 + i * 7, Math.sin(i * 1.3) * 60 - 10).material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); }
-      if (id === 'sea') { var sd = RIB.sea.door = mesh(new TH.SphereGeometry(16, 14, 10), '#ff7eb6', 116, 16, -128); sd.scale.set(1, 1.2, 0.35); ball(5, '#ffffff', 116, 18, -125).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); RIB.sea.door.userData.knob = g.children[g.children.length - 1]; }
+      if (id === 'sea') { var sd = RIB.sea.door = mesh(new TH.SphereGeometry(16, 14, 10), '#ff7eb6', 116, 16, -128); sd.scale.set(1, 1.2, 0.35); ball(5, '#ffffff', 116, 18, -125).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); RIB.sea.door.userData.knob = g.children[g.children.length - 1];
+        function beam(c, x, z) { var bm = new TH.Mesh(new TH.CylinderGeometry(7, 11, 150, 14, 1, true), new TH.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.32, side: TH.DoubleSide, depthWrite: false })); bm.position.set(x, 75, z); g.add(bm); var gl = new TH.Mesh(new TH.SphereGeometry(7, 12, 8), new TH.MeshBasicMaterial({ color: c })); gl.position.set(x, 155, z); g.add(gl); return [bm, gl]; }
+        RIB.sea.chestBeam = beam('#ffe14d', 90, -120); RIB.sea.doorBeam = beam('#ff7eb6', 116, -128); }
       if (id === 'ribbon') { cyl(16, 20, 26, '#ffffff', 0, 13, -90); mesh(new TH.CylinderGeometry(11, 9, 9, 8, 1, true), '#ffd34e', 0, 34, -90).material = new TH.MeshLambertMaterial({ color: '#ffd34e', side: TH.DoubleSide }); for (i = 0; i < 8; i++) ball(2.4, '#ff4f9a', Math.cos(i / 8 * 6.283) * 10.4, 40, -90 + Math.sin(i / 8 * 6.283) * 10.4); }
     });
   };
   /* the Secret Sea: fish swim round, bubbles rise, and pearls on the sand can be picked up (3 pearls = 1 star) */
-  RIB.resetPearls = function () { var S2 = RIB.sea; if (!S2) return; S2.door.visible = S2.door.userData.knob.visible = !!RIB.data.secrets.grotto; S2.got = 0; S2.pearls.forEach(function (q) { q.on = true; q.m.visible = true; }); };
+  var RIB_PEARLS = 3;
+  RIB.resetPearls = function () { var S2 = RIB.sea; if (!S2) return; S2.door.visible = S2.door.userData.knob.visible = !!RIB.data.secrets.grotto; S2.chestBeam.forEach(function (m) { m.visible = !RIB.data.secrets.grotto; }); S2.doorBeam.forEach(function (m) { m.visible = !!RIB.data.secrets.grotto; }); S2.got = 0; S2.pearls.forEach(function (q) { q.on = true; q.m.visible = true; }); };
   RIB.openChest = function () {
-    var S2 = RIB.sea; if (!S2 || S2.got < S2.pearls.length || RIB.data.secrets.grotto) return;
-    RIB.data.secrets.grotto = true; RIB.data.secrets.teleportRooms = Object.keys(RIB_ROOMS).filter(function (id) { return id !== 'town' && ribOpen(id); }); S2.door.visible = S2.door.userData.knob.visible = true; ribSave();
-    RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The chest clicks open. A shell door appears!', 3200); RIB.card(null);
+    var S2 = RIB.sea; if (!S2 || S2.got < RIB_PEARLS || RIB.data.secrets.grotto) return;
+    RIB.data.secrets.grotto = true; RIB.data.secrets.teleportRooms = Object.keys(RIB_ROOMS).filter(function (id) { return id !== 'town' && ribOpen(id); }); S2.door.visible = S2.door.userData.knob.visible = true; S2.chestBeam.forEach(function (m) { m.visible = false; }); S2.doorBeam.forEach(function (m) { m.visible = true; }); ribSave();
+    RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The chest clicks open! Swim to the pink light: the shell door is the way in.', 4200); RIB.card(null);
   };
   /* the three gifts in the Secret Room: a crown, a wand and wings. Opening one adds that kind of thing to the wardrobe (New! tab). */
   var RIB_GIFTS = { crown: ['giftCrown', 'The Crown'], wand: ['giftWand', 'The Wand'], wings: ['giftWings', 'The Wings'] };
@@ -12778,7 +12781,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     S2.bubbles.forEach(function (b) { var p = REDUCE ? b.p : (b.p + RIB.t * 0.12) % 1; b.m.position.set(b.x, 4 + p * 90, b.z); });
     S2.pearls.forEach(function (q) {
       if (!q.on) return; q.m.position.y = 24 + (REDUCE ? 0 : Math.sin(RIB.t * 2 + q.x) * 2);
-      if (Math.hypot(t.x - q.x, t.z - q.z) < 14) { q.on = false; q.m.visible = false; S2.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } if (S2.got % 3 === 0) RIB.addStars(1, 'sea pearls'); else RIB.toast('Pearl ' + (S2.got % 3) + ' of 3', 1200); }
+      if (Math.hypot(t.x - q.x, t.z - q.z) < 14) { q.on = false; q.m.visible = false; S2.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } if (S2.got % 3 === 0) RIB.addStars(1, 'sea pearls'); else RIB.toast('Pearl ' + (S2.got % 3) + ' of 3', 1200); if (S2.got === RIB_PEARLS && !RIB.data.secrets.grotto) setTimeout(function () { if (RIB.on && RIB.data.town.area === 'sea') RIB.toast('Now swim to the glowing gold light and open the chest!', 4200); }, 1900); }
     });
   };
   /* ----- the colour of the town: plaza, paths, fountain and arch ----- */
