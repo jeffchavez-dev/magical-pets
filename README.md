@@ -252,3 +252,5 @@ Random names, other languages and Mira's playtest are still to come.
 
 **Secret doors (Update 2).** In your Magical Pets house, the pink door to Ribbon Town is now hidden behind a picture on the back wall: walk right up to the picture in the 3D walk-inside view and it swings away (a hint line in the walk panel says so until it is found; anyone who has already played Ribbon sees the door at once). In Ribbon's Secret Sea, the treasure chest at the back opens when you have collected all 6 pearls in one swim, and a shell door behind it leads to the **Pearl Grotto** (a small room; first visit gives 3 stars, and it joins the teleport circle). Names and rewards are placeholders for Mira.
 
+**3D everything, step 1: the character.** The classic look (Change my look) is now drawn as the same 3D doll as in Ribbon's Dress Up, in every screen where you appear (look screen, walks, dives, house). Your choices map onto the doll (hair style, colors, dress for the Dress outfit, bow or star clip, tail). The old drawn picture is kept only as a fallback when 3D is not available. The pets, eggs, Dex and menu screens are still drawings; they are the next steps.
+
