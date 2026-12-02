@@ -249,3 +249,6 @@ Phase 2 adds the **wardrobe**: visit the Wardrobe Shop and tap **Dress up**. The
 Random names, other languages and Mira's playtest are still to come.
 
 **Mermaid tail and Secret Sea (Update 2).** In Magical Pets, Change my look now has **Legs or tail** and a **Tail color** for the classic look (saved with the game; the Ribbon doll already had its own tail). In Ribbon's Dress Up, once `mermaid` is unlocked, the pool in the Secret Passage Room has a **Dive in** button that opens the **Secret Sea**: a big underwater room where your doll floats and swims (legs or tail), with fish, bubbles, coral, a treasure chest and 6 pearls to collect (every 3 pearls = 1 star; they come back each visit). All of this is a first guess for Mira to change.
+
+**Secret doors (Update 2).** In your Magical Pets house, the pink door to Ribbon Town is now hidden behind a picture on the back wall: walk right up to the picture in the 3D walk-inside view and it swings away (a hint line in the walk panel says so until it is found; anyone who has already played Ribbon sees the door at once). In Ribbon's Secret Sea, the treasure chest at the back opens when you have collected all 6 pearls in one swim, and a shell door behind it leads to the **Pearl Grotto** (a small room; first visit gives 3 stars, and it joins the teleport circle). Names and rewards are placeholders for Mira.
+

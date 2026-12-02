@@ -2210,7 +2210,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (!S.team.length) return;
       dexSync();
       stashWorld();
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, ws: 2, fairyW: S.fairyW | 0, mzN: S.mzN | 0, rcN: S.rcN | 0, flN: S.flN | 0, deep: S.deep || {}, isl: S.isl || {}, look: S.look, classic: S.classicLook ? 1 : 0, team: S.team.map(savePet), cageLv: S.cageLv, suit: S.suit, ship: S.ship, scrap: S.scrap, o2: S.o2, tank: S.tank, air: S.air, sea: S.sea, dig: S.dig || {}, pits: S.pits || {}, wf: S.wf || {}, carry: S.carry || null, rvDone: !!S.rvDone, rvN: S.rvN | 0, rvFairy: S.rvFairy | 0, rvWins: S.rvWins | 0, lt: S.lt || '', seeds: S.seeds | 0, diveBest: S.diveBest, cage: S.cage.map(savePet), sel: S.sel, friendly: S.friendly, gf: S.gf || {}, lockUntil: S.lockUntil || 0, mats: S.mats || {}, houses: housesSave(), weak: S.weak || {}, homeJ: S.homeJ || [], sleeping: S.sleeping, losses: S.losses || 0, toll: S.toll || {},
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, ws: 2, fairyW: S.fairyW | 0, mzN: S.mzN | 0, rcN: S.rcN | 0, flN: S.flN | 0, deep: S.deep || {}, isl: S.isl || {}, look: S.look, classic: S.classicLook ? 1 : 0, rd: S.ribDoor ? 1 : 0, team: S.team.map(savePet), cageLv: S.cageLv, suit: S.suit, ship: S.ship, scrap: S.scrap, o2: S.o2, tank: S.tank, air: S.air, sea: S.sea, dig: S.dig || {}, pits: S.pits || {}, wf: S.wf || {}, carry: S.carry || null, rvDone: !!S.rvDone, rvN: S.rvN | 0, rvFairy: S.rvFairy | 0, rvWins: S.rvWins | 0, lt: S.lt || '', seeds: S.seeds | 0, diveBest: S.diveBest, cage: S.cage.map(savePet), sel: S.sel, friendly: S.friendly, gf: S.gf || {}, lockUntil: S.lockUntil || 0, mats: S.mats || {}, houses: housesSave(), weak: S.weak || {}, homeJ: S.homeJ || [], sleeping: S.sleeping, losses: S.losses || 0, toll: S.toll || {},
         stones: S.stones.map(function (s) { return s.id; }), caught: S.caught, wilds: S.wilds, freed: S.freed, opened: S.opened, beaten: S.beaten, coins: S.coins, boots: S.boots, bag: S.bag, portals: S.portals, suns: S.suns, food: S.food,
         cur: S.cur, nextPetId: S.nextPetId, tipsSeen: S.tipsSeen, prize: S.prize, tools: S.tools, luck: S.luck, focus: S.focus, finds: S.finds, homeStyle: S.homeStyle, dex: S.dex, uni: S.uni, jump: S.jump == null ? null : Math.round(S.jump), away: S.away.map(function (a) { var q = a.pet; return { t: a.t, w: a.w ? 1 : 0, dur: a.dur | 0, until: a.until, from: a.from, pet: { id: q.id, type: q.type, body: q.body, rid: q.rid, stage: q.stage, happy: q.happy, fav: q.fav, name: q.name, prog: q.prog, hun: Math.round(hunOf(q)), uc: q.uc, px: q.px } }; }) }));
     } catch (x) { /* storage can be unavailable; the game still works */ }
@@ -2223,7 +2223,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     S.sleeping = d.sleeping || 0;
     S.stones = (d.stones || []).map(function (id) { return STONES.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean);
     S.caught = d.caught || {}; S.wilds = d.ws === 2 ? (d.wilds || {}) : {}; S.freed = d.freed || {};
-    S.look = fixLook(d.look); S.classicLook = !!d.classic;
+    S.look = fixLook(d.look); S.classicLook = !!d.classic; S.ribDoor = !!d.rd;
     S.homeStyle = d.homeStyle === undefined ? 'meadow' : (HOMES[d.homeStyle] ? d.homeStyle : null); applyHome();
     S.friendly = d.friendly === undefined ? friendlyPref() : !!d.friendly; S.gf = d.gf && typeof d.gf === 'object' ? d.gf : {};
     S.lockUntil = +d.lockUntil > Date.now() ? +d.lockUntil : 0;
@@ -10332,6 +10332,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     hvOpen(); if (!HV) return;
     hvWalkStart();
   }
+  /* the pink door to Ribbon Town starts hidden behind a picture; walk up to the picture to find it (anyone who has already played Ribbon knows it) */
+  function ribDoorFound() { if (S.ribDoor) return true; try { return !!localStorage.getItem(RIB_KEY); } catch (e) { return false; } }
+  function hvRevealDoor() {
+    if (S.ribDoor) return; S.ribDoor = true; save(); HV3.lock = Date.now() + 1800; HV3.slide = REDUCE ? 1 : 0;
+    if (HV3.dg) HV3.dg.forEach(function (m) { m.visible = true; });
+    var b = document.querySelector('[data-hv="wribbon"]'); if (b) b.hidden = false; var hn = document.querySelector('.hv-secret'); if (hn) hn.remove();
+    flash(); say('Click! The picture swings away. There is a pink door behind it!', 5200); try { auChime(); } catch (e) { /* sound is optional */ }
+  }
   function hvWalkStart() {
     if (!HV || !houseDone(HV.id)) return;
     hvWalkStop();
@@ -10411,13 +10419,18 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     win2(G0, -HWI + 0.4, 60, -30, Math.PI / 2); win2(G0, HWI - 0.4, 60, 30, -Math.PI / 2); win2(G0, 40, 60, -HDI + 0.4, 0);
     if (!u[0]) pl(G0, HW, HD, 0, HH, 0, Math.PI / 2, 0, pc(5, B));
     /* the pink door to Ribbon Town, on the back wall */
-    var dz = -HDI + 0.6;
+    var dz = -HDI + 0.6, dg0 = G0.children.length;
     pl(G0, 40, 72, RIB_DOOR_X, 36, dz, 0, 0, '#ffffff'); pl(G0, 32, 66, RIB_DOOR_X, 33, dz + 0.3, 0, 0, '#ff5fa2', { emissive: '#ff5fa2', emissiveIntensity: 0.25 }); pl(G0, 22, 22, RIB_DOOR_X, 48, dz + 0.6, 0, 0, '#ff9ec4'); pl(G0, 22, 18, RIB_DOOR_X, 18, dz + 0.6, 0, 0, '#ff9ec4'); pl(G0, 4, 4, RIB_DOOR_X + 11, 32, dz + 0.9, 0, 0, '#ffd34e');
     (function () {
       var cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; var c = cv.getContext('2d');
       c.fillStyle = '#2a1a55'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#ffffff'; c.font = '700 32px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Ribbon Town', 128, 34);
       var m = new TH.Mesh(gP, new TH.MeshBasicMaterial({ map: new TH.CanvasTexture(cv) })); m.scale.set(48, 12, 1); m.position.set(RIB_DOOR_X, 80, dz + 0.4); G0.add(m);
     })();
+    HV3.dg = G0.children.slice(dg0); HV3.pic = []; HV3.slide = null; HV3.lock = 0;
+    if (!ribDoorFound()) {
+      HV3.dg.forEach(function (m) { m.visible = false; });
+      HV3.pic = [pl(G0, 46, 58, RIB_DOOR_X, 52, dz + 1.2, 0, 0, '#8a5a2b'), pl(G0, 40, 52, RIB_DOOR_X, 52, dz + 1.5, 0, 0, '#bfe8ff'), pl(G0, 40, 18, RIB_DOOR_X, 38, dz + 1.8, 0, 0, '#7ccf6a'), pl(G0, 10, 10, RIB_DOOR_X + 9, 62, dz + 1.8, 0, 0, '#ffd34e')];
+    }
     /* stairs and the second floor */
     if (u[1]) for (i = 0; i < 6; i++) { var sh = (HH / 6) * (i + 1); box(G0, 40, sh, 28, 88, sh / 2, 70 - i * 28, i % 2 ? B : C); }
     if (u[0]) box(G1, u[1] ? 186 : HW, 6, HD, u[1] ? -27 : 0, HH - 3, 0, pc(1, B));
@@ -10443,6 +10456,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   HV3.render = function (W, moved) {
     if (!HV3.on || !HV || !HV.walk || !HV3.scene) return;
     var r = HV3.r, v = HV3.view, w = v.clientWidth, hh = v.clientHeight, cam = HV3.cam; if (!w || !hh) return;
+    if (HV3.slide != null && HV3.pic.length) { HV3.slide = Math.min(1, HV3.slide + 0.035); HV3.pic.forEach(function (m) { m.position.x = RIB_DOOR_X + 74 * HV3.slide; if (HV3.slide >= 1) m.visible = false; }); if (HV3.slide >= 1) HV3.slide = null; }
     if (HV3.w !== w || HV3.h !== hh) { HV3.w = w; HV3.h = hh; r.setSize(w, hh, false); HV3.cv.style.width = w + 'px'; HV3.cv.style.height = hh + 'px'; cam.aspect = w / hh; cam.updateProjectionMatrix(); }
     var a = HV.a * Math.PI / 180, fx = Math.sin(a), fz = -Math.cos(a), D = Math.max(140, Math.min(300, 560 / (HV.zoom || 2))), pit = 0.62, tt = performance.now() / 1000;
     var tx = W.x - fx * D * Math.cos(pit), ty = W.y + 26 + D * Math.sin(pit), tz = W.z - fz * D * Math.cos(pit);
@@ -10464,7 +10478,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function hvWalkTray() {
     var h = houseOf(HV.id);
     return '<div class="hv-walkpad"><button data-wk="left" aria-label="Walk left">&#9664;</button><button data-wk="up" aria-label="Walk forward">&#9650;</button><button data-wk="down" aria-label="Walk back">&#9660;</button><button data-wk="right" aria-label="Walk right">&#9654;</button></div>' +
-      '<p class="hv-note">Walk with the arrows, WASD or these buttons.' + (h.u[1] ? ' Walk into the stairs to climb to the second floor.' : '') + ' Walk out of the front door to go outside.</p><div class="row"><button class="btn small primary" data-hv="wfurn">Furnish and decorate</button><button class="btn small ribbtn" data-hv="wribbon">Ribbon Town door</button><button class="btn small ghost" data-hv="wleave">Leave house</button></div>';
+      '<p class="hv-note">Walk with the arrows, WASD or these buttons.' + (h.u[1] ? ' Walk into the stairs to climb to the second floor.' : '') + ' Walk out of the front door to go outside.' + (ribDoorFound() ? '' : '<span class="hv-secret"> Pictures sometimes hide secrets. Try walking right up to the one on the back wall.</span>') + '</p><div class="row"><button class="btn small primary" data-hv="wfurn">Furnish and decorate</button><button class="btn small ribbtn" data-hv="wribbon"' + (ribDoorFound() ? '' : ' hidden') + '>Ribbon Town door</button><button class="btn small ghost" data-hv="wleave">Leave house</button></div>';
   }
   function hvRamp(z) { return HH * Math.max(0, Math.min(1, (84 - z) / 168)); }
   /* where may the walker stand? returns the height there, or null when something is in the way */
@@ -10497,7 +10511,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (el) { el.style.transition = 'none'; el.style.transform = hvBuilderAt(HV.ipos); el.classList.toggle('walking', moved); }
     hvCamera(); HV3.render(W, moved);
     if (W.z > HD / 2 - 8 && W.y < 10 && Math.abs(W.x) < 24) hvWalkLeave();
-    else if (HV3.on && moved && ky > 0 && W.z < -70 && W.y < 10 && Math.abs(W.x - RIB_DOOR_X) < 18) ribFromHouse();   /* walk into the pink door */
+    else if (HV3.on && moved && ky > 0 && W.z < -70 && W.y < 10 && Math.abs(W.x - RIB_DOOR_X) < 18 && Date.now() > HV3.lock) { if (ribDoorFound()) ribFromHouse(); else hvRevealDoor(); }   /* walk into the pink door, or into the picture that hides it */
   }
   function hvCollect() {
     var id = HV.id, h = houseOf(id), n = hvGifts(id), tr = worldMats(id), got = {}, i;
@@ -12449,18 +12463,20 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     room: { n: 'Secret Room', cx: 3200, cz: 0, r: 150, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
     passage: { n: 'Secret Passage Room', cx: 0, cz: 3200, r: 150, code: 'mermaid', sky: ['#06304a', '#1f8f9e'], fog: '#17707f', floor: '#7fd0c8', wall: '#1c5a72' },
     sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 260, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
+    grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 120, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
     vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 150, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
     ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 150, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
   /* spaces, capitals and the apostrophe in "Ribbon's" do not matter */
   function ribNorm(t) { return String(t || '').toLowerCase().replace(/['’‘`]/g, '').replace(/\s+/g, ' ').trim(); }
-  function ribOpen(id) { var r = RIB_ROOMS[id]; return id === 'town' || !!(r && (r.vip ? ribVip() : RIB.data.codes[r.code])); }
+  function ribOpen(id) { var r = RIB_ROOMS[id]; return id === 'town' || !!(r && (!r.hidden || RIB.data.secrets[id]) && (r.vip ? ribVip() : RIB.data.codes[r.code])); }
   function ribArea() { return RIB_ROOMS[RIB.data.town.area] || RIB_ROOMS.town; }
   /* the places you can walk up to where you are now */
   function ribPlaces() {
     var a = RIB.data.town.area, c = RIB.data.codes, list;
     if (a === 'vip') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a === 'passage') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'pool', n: 'Sea pool', fx: -62, fz: -50, col: '#4fd8ff' }];
+    if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
@@ -12478,6 +12494,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         (d.codes.flowerCharmed ? btn('ribenter', RIB.doorOpen ? 'Go through the door' : 'Open the door', ' data-to="room"') : '') + '<button class="btn small rib-later" data-act="ribclose">Close</button>';
     } else if (p.id === 'passage') c.innerHTML = head + '<p>A hidden passage that goes under the town.</p>' + btn('ribenter', 'Go in', ' data-to="passage"') + later;
     else if (p.id === 'pool') c.innerHTML = head + '<p>The pool is deep and blue. It goes all the way down to the sea! You can swim there, with legs or with a tail.</p>' + btn('ribenter', 'Dive in', ' data-to="sea"') + later;
+    else if (p.id === 'chest') {
+      var S2 = RIB.sea, all = S2 && S2.got >= S2.pearls.length;
+      c.innerHTML = head + (d.secrets.grotto ? '<p>The chest is open. A round shell door is hiding behind it.</p>' + btn('ribenter', 'Go through the shell door', ' data-to="grotto"') : all ? '<p>The chest has six round holes. Your pearls fit them perfectly!</p>' + btn('ribchest', 'Open the chest') : '<p>A treasure chest with six round holes in the lid. Pearls might fit... You have found ' + (S2 ? S2.got : 0) + ' of ' + (S2 ? S2.pearls.length : 6) + ' in this swim.</p>') + later;
+    }
     else if (p.id === 'ribbonway') c.innerHTML = head + '<p>A gate made of ribbons, sparkling.</p>' + btn('ribenter', 'Step through', ' data-to="ribbon"') + later;
     else if (p.id === 'tele') {
       var here = d.town.area;
@@ -12523,6 +12543,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }
     if (el) el.classList.toggle('inroom', id !== 'town');
     if (id === 'sea') RIB.resetPearls();
+    if (id === 'grotto' && !RIB.data.secrets.grottoGift) { RIB.data.secrets.grottoGift = true; ribSave(); setTimeout(function () { if (RIB.on) RIB.addStars(3, 'Pearl Grotto'); }, 700); }
   };
   /* walk through a door, or teleport: a short swirl, then you are there */
   RIB.travel = function (to) {
@@ -12545,7 +12566,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.buildRooms = function (mat) {
     var TH = THREE, sc = RIB.scene;
     RIB.ring = [];
-    ['room', 'passage', 'sea', 'ribbon', 'vip'].forEach(function (id) {
+    ['room', 'passage', 'sea', 'grotto', 'ribbon', 'vip'].forEach(function (id) {
       var A = RIB_ROOMS[id], g = new TH.Group(), i; g.position.set(A.cx, 0, A.cz); sc.add(g);
       function mesh(geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; }
       function cyl(rt, rb, h, c, x, y, z, seg) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 14), c, x, y, z); }
@@ -12561,6 +12582,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (id === 'room') { if (i % 2) { cyl(3, 4, 34, '#d9a83a', x, 17, z); var fl = ball(5, '#ffd34e', x, 39, z); fl.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); } else { box(30, 52, 12, '#8a5a3a', x, 26, z).rotation.y = -a + Math.PI / 2; ball(6, ['#ff5c7a', '#4fb3ec', '#9be37f'][i % 3], x, 58, z); } }
         else if (id === 'passage') { if (i % 2) { var rk = ball(18 + (i % 3) * 5, '#2f7f8f', x, 10, z); rk.scale.y = 1.4; } else { var sh = ball(11, i % 4 ? '#ff9ec4' : '#ffd9a8', x, 7, z); sh.scale.set(1.2, 0.7, 1); ball(4, '#ffffff', x, 15, z); } mesh(new TH.ConeGeometry(4, 30 + (i % 4) * 8, 6), '#3fbf8a', x * 0.9, 15, z * 0.9); }
         else if (id === 'sea') { var cc = ['#ff7eb6', '#ff9a5c', '#b388ff', '#ffd86b'][i % 4]; if (i % 2) { var rk2 = ball(22 + (i % 3) * 6, '#3a7f9a', x, 12, z); rk2.scale.y = 1.3; } else { for (var k = 0; k < 3; k++) mesh(new TH.ConeGeometry(5, 34 + k * 10, 6), cc, x + (k - 1) * 9, 17 + k * 5, z + (k % 2) * 6); } mesh(new TH.ConeGeometry(3, 46, 5), '#2fbf7a', x * 0.92, 23, z * 0.92); }
+        else if (id === 'grotto') { cyl(5, 6, 40 + (i % 3) * 12, '#ffe0f1', x, 20 + (i % 3) * 6, z); var gp = ball(7, '#ffffff', x, 48 + (i % 3) * 12, z); gp.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); }
         else if (id === 'vip') { cyl(5, 5, 70, '#fff4d8', x, 35, z); cyl(7, 7, 4, '#ffd34e', x, 72, z); if (i % 2) mesh(new TH.OctahedronGeometry(6), '#ffd34e', x, 82, z); else ball(5, '#ff7eb6', x, 79, z); }
         else { cyl(4, 4, 60, '#ffffff', x, 30, z); [-1, 1].forEach(function (q) { var c = mesh(new TH.ConeGeometry(8, 16, 10), '#ff4f9a', x + q * 8, 66, z); c.rotation.z = q * Math.PI / 2; }); ball(4.5, '#ffd34e', x, 66, z); if (i % 3 === 0) { box(20, 18, 20, ['#8a4de0', '#4fb3ec', '#ffd34e', '#ff7eb6'][i / 3], x * 0.8, 9, z * 0.8); box(21, 19, 4, '#ffffff', x * 0.8, 9, z * 0.8); } }
         RIB.ring.push({ room: id, x: x, z: z, m: g.children.slice(first) });
@@ -12589,11 +12611,18 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         for (i = 0; i < 16; i++) { var bb = ball(2 + i % 3, '#dffaff', 0, 0, 0); bb.material = new TH.MeshBasicMaterial({ color: '#dffaff', transparent: true, opacity: 0.6 }); S2.bubbles.push({ m: bb, x: Math.cos(i * 1.9) * (40 + i * 11 % 150), z: Math.sin(i * 1.9) * (40 + i * 11 % 150), p: i / 16 }); }
         for (i = 0; i < 6; i++) { var pa = i / 6 * 6.283 + 0.4, pr = 90 + (i % 3) * 45, pm = ball(5, '#fff4fb', Math.cos(pa) * pr, 24, Math.sin(pa) * pr); pm.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); S2.pearls.push({ m: pm, x: Math.cos(pa) * pr, z: Math.sin(pa) * pr, on: true }); }
       }
+      if (id === 'grotto') { var gs = ball(34, '#ffb3d6', 0, 22, -70); gs.scale.set(1.5, 0.8, 1); ball(14, '#ffffff', 0, 30, -62).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); for (i = 0; i < 10; i++) ball(2.4, '#fff4fb', Math.cos(i * 1.3) * 60, 6 + i * 7, Math.sin(i * 1.3) * 60 - 10).material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); }
+      if (id === 'sea') { var sd = RIB.sea.door = mesh(new TH.SphereGeometry(16, 14, 10), '#ff7eb6', 116, 16, -128); sd.scale.set(1, 1.2, 0.35); ball(5, '#ffffff', 116, 18, -125).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); RIB.sea.door.userData.knob = g.children[g.children.length - 1]; }
       if (id === 'ribbon') { cyl(16, 20, 26, '#ffffff', 0, 13, -90); mesh(new TH.CylinderGeometry(11, 9, 9, 8, 1, true), '#ffd34e', 0, 34, -90).material = new TH.MeshLambertMaterial({ color: '#ffd34e', side: TH.DoubleSide }); for (i = 0; i < 8; i++) ball(2.4, '#ff4f9a', Math.cos(i / 8 * 6.283) * 10.4, 40, -90 + Math.sin(i / 8 * 6.283) * 10.4); }
     });
   };
   /* the Secret Sea: fish swim round, bubbles rise, and pearls on the sand can be picked up (3 pearls = 1 star) */
-  RIB.resetPearls = function () { var S2 = RIB.sea; if (!S2) return; S2.got = 0; S2.pearls.forEach(function (q) { q.on = true; q.m.visible = true; }); };
+  RIB.resetPearls = function () { var S2 = RIB.sea; if (!S2) return; S2.door.visible = S2.door.userData.knob.visible = !!RIB.data.secrets.grotto; S2.got = 0; S2.pearls.forEach(function (q) { q.on = true; q.m.visible = true; }); };
+  RIB.openChest = function () {
+    var S2 = RIB.sea; if (!S2 || S2.got < S2.pearls.length || RIB.data.secrets.grotto) return;
+    RIB.data.secrets.grotto = true; RIB.data.secrets.teleportRooms = Object.keys(RIB_ROOMS).filter(function (id) { return id !== 'town' && ribOpen(id); }); S2.door.visible = S2.door.userData.knob.visible = true; ribSave();
+    RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The chest clicks open. A shell door appears!', 3200); RIB.card(null);
+  };
   RIB.moveSea = function (dt) {
     var S2 = RIB.sea, t = RIB.data.town; if (!S2 || t.area !== 'sea') return;
     S2.fish.forEach(function (f) { if (!REDUCE) f.a += f.dir * f.sp * dt; f.g.position.set(Math.cos(f.a) * f.R, f.y + (REDUCE ? 0 : Math.sin(RIB.t * 1.6 + f.R) * 3), Math.sin(f.a) * f.R); f.g.rotation.y = -(f.a + (f.dir > 0 ? 1 : -1) * Math.PI / 2) + (f.dir > 0 ? 0 : Math.PI); });
@@ -13177,7 +13206,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']];
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
@@ -13680,6 +13709,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribbons = function () { RIB_FROM = null; S.screen = 'ribbons'; render(); };
   handlers.ribback = function () { if (RIB_FROM && ribHouses().indexOf(RIB_FROM) >= 0) { ribGoHouse(RIB_FROM); return; } RIB.stop(); RIB_FROM = null; newGame(); render(); };
   handlers.ribgo = function (b) { RIB.jump(b.dataset.p); };
+  handlers.ribchest = function () { if (RIB.on) RIB.openChest(); };
   handlers.ribclose = function () { RIB.card(null); };
   handlers.ribdress = function () { RIB.openWard(); };
   handlers.ribcontest = function (b) { if (RIB.on) RIB.openContest(b.dataset.id); };
