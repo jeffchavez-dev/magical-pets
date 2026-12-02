@@ -306,6 +306,7 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-shoph { margin: 0; font: 700 20px var(--font-display); text-align: center; }
 .rib-sub { margin: 8px 0 6px; font: 700 13px var(--font-display); color: #8a4de0; }
 .rib-pet, .rib-trade { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #efe6ff; text-align: left; } .rib-pet > div:nth-child(2), .rib-trade > div:first-child { flex: 1; min-width: 0; } .rib-pet b, .rib-trade b { display: block; font-size: 14px; } .rib-pet small, .rib-trade small { display: block; font-size: 11px; line-height: 1.25; color: #6a5a80; }
+.rib-gp { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; } .rib-gp small { display: block; } .rib-gneeds, .rib-gq { margin: 4px 0; font-weight: 700; }
 .rib-face { flex: none; width: 52px; height: 52px; } .rib-face svg { width: 100%; height: 100%; } .rib-face.rainbow { border-radius: 50%; background: conic-gradient(#ff4d6d, #ff9b3d, #ffe14d, #4fd06a, #4fb3ec, #8a4de0, #ff4d6d); padding: 3px; }
 .rib-pet button, .rib-pays button { min-height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: #8a4de0; color: #fff; font: 600 12px var(--font-display); cursor: pointer; } .rib-pet button.del { background: #ffe0e6; color: #b01840; } .rib-pays { display: flex; flex-direction: column; gap: 4px; } .rib-pays button:disabled { background: #e8e2f2; color: #9a90ad; cursor: default; }
 .rib-name { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; } .rib-name input { display: block; width: 100%; box-sizing: border-box; min-height: 36px; margin-top: 3px; padding: 0 12px; border: 2px solid #c9b8e8; border-radius: 999px; background: #fff; color: #3a1450; font: 600 15px var(--font-display); user-select: text; -webkit-user-select: text; }
@@ -12651,6 +12652,58 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (!RIB.scene) return;
     RIB.petSprites = RIB.data.pets.map(function (q) { var sp = ribPetSprite(q); RIB.scene.add(sp); return { sp: sp, x: null, z: 0 }; });
   };
+  /* ----- pets living in the Pet Garden: tap one to see what it needs and adopt it ----- */
+  var RIB_GNAMES = ['Pip', 'Mochi', 'Nova', 'Bean', 'Sunny', 'Cocoa', 'Pebble', 'Twinkle', 'Waffle', 'Bubbles'];
+  RIB.newGardenPet = function (rid) {
+    var r = ribRarity(rid), type = r.types[Math.floor(Math.random() * r.types.length)], bodies = BODY_OPTIONS[type] || ['bear'], G = RIB.garden, taken = G.pets.map(function (c) { return c.q.name; }).concat(RIB.data.pets.map(function (c) { return c.name; })), nm;
+    do { nm = RIB_GNAMES[Math.floor(Math.random() * RIB_GNAMES.length)]; } while (taken.indexOf(nm) >= 0 && taken.length < RIB_GNAMES.length);
+    var q = { id: 'g' + Date.now().toString(36) + Math.floor(Math.random() * 999), type: type, body: bodies[Math.floor(Math.random() * bodies.length)], rarity: rid, name: nm }, sp = ribPetSprite(q); RIB.scene.add(sp);
+    var a = Math.random() * 6.283, d = 30 + Math.random() * 50;
+    return { q: q, sp: sp, x: G.x + Math.cos(a) * d, z: G.z + Math.sin(a) * d, tx: 0, tz: 0, wait: Math.random() * 2 };
+  };
+  RIB.stockGarden = function () {
+    var G = RIB.garden; if (!G || !RIB.scene) return;
+    G.pets.forEach(function (c) { RIB.scene.remove(c.sp); c.sp.material.map.dispose(); c.sp.material.dispose(); });
+    G.pets = ['common', 'common', 'rare', 'superultra', 'rainbow'].map(function (rid) { return RIB.newGardenPet(rid); });
+    G.pets.forEach(function (c) { c.tx = c.x; c.tz = c.z; });
+  };
+  RIB.moveGarden = function (dt) {
+    var G = RIB.garden; if (!G) return; var t = RIB.data.town, show = t.area === 'town' && !RIB.ward && !RIB.spa && !RIB.show && !RIB.contest, hx = G.x - 28 * Math.sin(G.ry), hz = G.z - 28 * Math.cos(G.ry);
+    G.pets.forEach(function (c, i) {
+      c.sp.visible = show; if (!show) return;
+      c.wait -= dt;
+      if (c.wait <= 0) { var a = Math.random() * 6.283, d = 15 + Math.random() * 70, nx = G.x + Math.cos(a) * d, nz = G.z + Math.sin(a) * d; if (Math.hypot(nx - hx, nz - hz) > 42) { c.tx = nx; c.tz = nz; } c.wait = 1.5 + Math.random() * 3.5; }
+      var dx = c.tx - c.x, dz = c.tz - c.z, dd = Math.hypot(dx, dz), going = dd > 2;
+      if (going && !REDUCE) { var st = Math.min(dd, 14 * dt); c.x += dx / dd * st; c.z += dz / dd * st; } else if (going) { c.x = c.tx; c.z = c.tz; }
+      c.sp.position.set(c.x, 1 + (REDUCE || !going ? 0 : Math.abs(Math.sin(RIB.t * 8 + i)) * 2.4), c.z);
+    });
+  };
+  RIB.gardenAt = function (ray, hit) {
+    var G = RIB.garden; if (!G || RIB.data.town.area !== 'town') return null;
+    var sp = G.pets.map(function (c) { return c.sp; }), h = ray.intersectObjects(sp)[0];
+    if (h) return G.pets.filter(function (c) { return c.sp === h.object; })[0];
+    var best = null, bd = 22; if (hit) G.pets.forEach(function (c) { var d = Math.hypot(c.x - hit.x, c.z - hit.z); if (d < bd) { bd = d; best = c; } });
+    return best;
+  };
+  RIB.gardenCard = function (c) {
+    var el = $('#ribCard'); if (!el || !c) return; var q = c.q, r = ribRarity(q.rarity), d = RIB.data, full = d.pets.length >= RIB_MAXPETS;
+    RIB.shown = 'gpet'; RIB.gsel = c.q.id; el.hidden = false; el.classList.remove('high');
+    el.innerHTML = '<div class="rib-gp"><div class="rib-face ' + q.rarity + '">' + ribPetSVG(q) + '</div><div><b>' + esc(q.name) + '</b><small>' + r.n + '. ' + r.powers.map(function (k) { return RIB_POWERS[k]; }).join('. ') + '.</small></div></div>' +
+      '<p class="rib-gneeds">Needs: ' + ribPays(r).map(function (p) { return p.label; }).join(' or ') + '. You have ' + d.inv.flowers + ' flower' + (d.inv.flowers === 1 ? '' : 's') + ' and ' + d.inv.poisons + ' poison' + (d.inv.poisons === 1 ? '' : 's') + '.</p>' +
+      (full ? '<p>You can keep 2 pets. Sell one at the pet shop to make room.</p>' : '<label class="rib-name">Name <input id="ribGName" maxlength="16" autocomplete="off" placeholder="' + esc(q.name) + '"></label><p class="rib-gq">Adopt?</p>' + ribPays(r).map(function (p) { return '<button class="btn small primary" data-act="ribgadopt" data-pay="' + p.k + '"' + (p.ok ? '' : ' disabled') + '>' + p.label + '</button>'; }).join(' ')) +
+      ' <button class="btn small rib-later" data-act="ribclose">Not now</button>';
+  };
+  RIB.gardenAdopt = function (pay) {
+    var G = RIB.garden, d = RIB.data, c = G && G.pets.filter(function (x) { return x.q.id === RIB.gsel; })[0]; if (!c) return;
+    var r = ribRarity(c.q.rarity), way = ribPays(r).filter(function (p) { return p.k === pay; })[0];
+    if (d.pets.length >= RIB_MAXPETS || !way || !way.ok) return RIB.gardenCard(c);
+    if (pay === 'flowers' || pay === 'both') d.inv.flowers -= r.flowers;
+    if (pay === 'poisons' || pay === 'both') d.inv.poisons -= r.poisons;
+    var inp = $('#ribGName'), nm = (inp && inp.value.replace(/\s+/g, ' ').trim().slice(0, 16)) || c.q.name;
+    d.pets.push({ id: 'p' + Date.now().toString(36), type: c.q.type, body: c.q.body, rarity: c.q.rarity, name: nm, power: r.powers.join('+') });
+    var i = G.pets.indexOf(c); RIB.scene.remove(c.sp); c.sp.material.map.dispose(); c.sp.material.dispose(); G.pets[i] = RIB.newGardenPet(c.q.rarity); G.pets[i].tx = G.pets[i].x; G.pets[i].tz = G.pets[i].z;
+    RIB.dressPets(); RIB.bag(); RIB.sparkle(28); RIB.card(null); RIB.toast(nm + ' is your new ' + r.n + ' friend!', 2200); ribSave(); try { auChime(); } catch (e) { /* sound is optional */ }
+  };
   /* pets trot along behind you */
   RIB.movePets = function (dt, moved) {
     var t = RIB.data.town, A = ribArea(), fx = Math.sin(t.face), fz = Math.cos(t.face);
@@ -13327,7 +13380,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (!down) return; var tap = !down.moved; down = null; if (!tap || !RIB.cam3 || RIB.ward || RIB.spa || RIB.contest || RIB.travelling) return;
       var box = view.getBoundingClientRect(), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
       ray.setFromCamera(new THREE.Vector2((e.clientX - box.left) / box.width * 2 - 1, -((e.clientY - box.top) / box.height * 2 - 1)), RIB.cam3);
-      if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit)) { var A = ribArea(); RIB.target = { x: hit.x - A.cx, z: hit.z - A.cz, stuck: 0 }; RIB.mark.position.set(hit.x, 0.8, hit.z); }
+      var onGround = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit), gp = RIB.shop ? null : RIB.gardenAt(ray, onGround ? hit : null);
+      if (gp) { RIB.gardenCard(gp); return; }
+      if (onGround) { var A = ribArea(); RIB.target = { x: hit.x - A.cx, z: hit.z - A.cz, stuck: 0 }; RIB.mark.position.set(hit.x, 0.8, hit.z); }
     });
     view.addEventListener('pointercancel', function () { down = null; });
     RIB.last = performance.now(); RIB.raf = requestAnimationFrame(RIB.frame);
@@ -13395,8 +13450,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         [-23, 23].forEach(function (x) { box(14, 14, 2, '#bfe8ff', x, 29, 17, g); box(16, 2.4, 3, '#8a5a2b', x, 21, 17.5, g); ball(3.4, '#ff5c7a', x - 4, 21, 19.5, g); ball(3.4, '#ffd34e', x + 4, 21, 19.5, g); });
         block(p.x, p.z, 44);
       } else if (p.id === 'pets') {
-        disc(62, '#c7efb2', p.x, 0.6, p.z);
-        for (i = 0; i < 16; i++) { var a = i / 16 * 6.283, px = Math.cos(a) * 60, pz = Math.sin(a) * 60; if (pz > 38 && Math.abs(px) < 36) continue; box(5, 22, 5, '#fff4dc', px, 11, pz, g); var rail = box(24, 4, 3, '#fff4dc', Math.cos(a + 0.196) * 60, 17, Math.sin(a + 0.196) * 60, g); rail.rotation.y = -(a + 0.196) - Math.PI / 2; }
+        disc(112, '#c7efb2', p.x, 0.6, p.z); RIB.garden = { x: p.x, z: p.z, ry: g.rotation.y, pets: [] };
+        for (i = 0; i < 28; i++) { var a = i / 28 * 6.283, px = Math.cos(a) * 110, pz = Math.sin(a) * 110; if (pz > 70 && Math.abs(px) < 44) continue; box(5, 22, 5, '#fff4dc', px, 11, pz, g); var rail = box(25, 4, 3, '#fff4dc', Math.cos(a + 0.112) * 110, 17, Math.sin(a + 0.112) * 110, g); rail.rotation.y = -(a + 0.112) - Math.PI / 2; }
+        [[-84, 20, '#ff9ed8'], [86, -20, '#7ccf6a'], [-70, 60, '#ffd34e']].forEach(function (q, k) { cyl(1.6, 2, 10, '#9a6a44', q[0], 5, q[1], g, 6); ball(7, q[2], q[0], 15, q[1], g); if (k === 1) block(p.x + q[0] * Math.cos(g.rotation.y) + q[1] * Math.sin(g.rotation.y), p.z - q[0] * Math.sin(g.rotation.y) + q[1] * Math.cos(g.rotation.y), 5); });
         box(38, 28, 34, '#ffb36b', 0, 14, -28, g); var roof = mesh(new TH.ConeGeometry(34, 22, 4), '#e0605a', 0, 39, -28, g); roof.rotation.y = Math.PI / 4; box(15, 18, 2, '#5a3b2e', 0, 9, -10.5, g);
         cyl(9, 11, 5, '#4fb3ec', 28, 2.5, 8, g); ball(6, '#ff5c7a', -26, 6, 14, g);
         block(p.x - 0 , p.z, 30);
@@ -13436,7 +13492,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var hole = mesh(new TH.CircleGeometry(21, 28), w[3], 0, 22, -1, g); hole.material = new TH.MeshBasicMaterial({ color: w[3], side: TH.DoubleSide });
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
-    RIB.buildRooms(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = [];
+    RIB.buildRooms(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
     RIB.doll = ribDoll(RIB.data.hero, mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
@@ -13467,7 +13523,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var near = null; ribPlaces().forEach(function (p) { if (Math.hypot(t.x - p.fx, t.z - p.fz) < 38) near = p; });
     if (RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling) { /* no place cards while busy */ }
     else if (near && RIB.shown !== near.id && RIB.quiet !== near.id) { RIB.quiet = near.id; RIB.card(near); }
-    else if (!near && moved) { RIB.quiet = null; if (RIB.shown && !(document.activeElement && /^rib(Code|VipName)$/.test(document.activeElement.id))) RIB.card(null); }
+    else if (!near && moved) { RIB.quiet = null; if (RIB.shown && !(document.activeElement && /^rib(Code|VipName|GName)$/.test(document.activeElement.id))) RIB.card(null); }
     if (RIB.r) {
       var w = view.clientWidth, h = view.clientHeight, cam = RIB.cam3;
       if (w && h && (w !== RIB.w || h !== RIB.h)) { RIB.w = w; RIB.h = h; RIB.r.setSize(w, h, false); RIB.r.domElement.style.width = w + 'px'; RIB.r.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.fov = w < h ? 66 : 50; cam.updateProjectionMatrix(); }
@@ -13512,7 +13568,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (!moved) { var br = Math.sin(RIB.t * 2); RIB.doll.position.y += (br + 1) * 0.25; u.arms[0].rotation.z = -0.05 - br * 0.04; u.arms[1].rotation.z = 0.05 + br * 0.04; } else { u.arms[0].rotation.z = u.arms[1].rotation.z = 0; }
         if (RIB.twirl > 0) { RIB.twirl = Math.max(0, RIB.twirl - dt * 1.7); var e = RIB.twirl * RIB.twirl; RIB.doll.rotation.y += e * Math.PI * 2; }
       }
-      RIB.movePets(dt, moved); RIB.movePicks(); RIB.moveSpa(dt); RIB.moveShow(dt); RIB.moveSparks(dt); RIB.moveSeason(dt);
+      RIB.movePets(dt, moved); RIB.moveGarden(dt); RIB.movePicks(); RIB.moveSpa(dt); RIB.moveShow(dt); RIB.moveSparks(dt); RIB.moveSeason(dt);
       RIB.r.render(RIB.scene, cam);
     }
     RIB.raf = requestAnimationFrame(RIB.frame);
@@ -13561,6 +13617,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribspaend = function () { RIB.endSpa(false); };
   handlers.ribshop = function () { if (RIB.on) RIB.openShop(); };
   handlers.ribshopdone = function () { RIB.closeShop(); };
+  handlers.ribgadopt = function (b) { if (RIB.on && RIB.shown === 'gpet') RIB.gardenAdopt(b.dataset.pay); };
   handlers.ribadopt = function (b) { if (RIB.shop) { var inp = $('#ribPetName'); RIB.shop.name = inp ? inp.value : ''; RIB.adopt(b.dataset.r, b.dataset.pay); } };
   handlers.ribsell = function (b) { RIB.sell(b.dataset.id); };
   RIB.songCard = function () {
