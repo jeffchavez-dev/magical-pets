@@ -265,6 +265,10 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-go i, .rib-card i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .rib-card { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(330px, calc(100% - 20px)); padding: 12px 16px; border-radius: 20px; background: #fff; color: #3a1450; box-shadow: 0 10px 30px rgba(58,20,80,.35); text-align: center; z-index: 3; }
 .rib-card b { display: flex; justify-content: center; align-items: center; gap: 8px; font: 700 20px var(--font-display); } .rib-card p { margin: 6px 0 10px; font-size: 15px; } .rib-card .btn { min-height: 40px; font-size: 16px; }
+.rib-act { position: absolute; right: 10px; bottom: 146px; display: flex; gap: 6px; }
+.rib-act button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(138,77,224,.95); color: #fff; font: 600 13px var(--font-display); cursor: pointer; }
+.rib-act button.on { background: #ffd86b; color: #4a3200; }
+.rib.dressing .rib-act, .rib.shopping .rib-act { display: none; }
 .rib-pad { position: absolute; right: 10px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 5px; }
 .rib-pad button { border: 0; border-radius: 14px; background: rgba(255,95,162,.88); color: #fff; font-size: 19px; touch-action: none; cursor: pointer; }
 .rib-pad [data-rk="up"] { grid-column: 2; grid-row: 1; } .rib-pad [data-rk="left"] { grid-column: 1; grid-row: 2; } .rib-pad [data-rk="down"] { grid-column: 2; grid-row: 2; } .rib-pad [data-rk="right"] { grid-column: 3; grid-row: 2; }
@@ -13431,6 +13435,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribjump">Jump</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
   };
@@ -13564,8 +13569,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (!RIB.scene) return;
     var old = RIB.doll;
     if (old) { RIB.scene.remove(old); old.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); }
-    RIB.doll = ribDoll(RIB.data.hero, RIB.mat); RIB.scene.add(RIB.doll);
+    RIB.doll = ribDoll(RIB.liveHero(), RIB.mat); RIB.scene.add(RIB.doll);
   };
+  /* the saved hero plus the mood picked right now (the mood is not saved) */
+  RIB.liveHero = function () { return RIB.mood && RIB.mood !== 'normal' ? Object.assign({}, RIB.data.hero, { mood: RIB.mood }) : RIB.data.hero; };
   /* ----- the wardrobe ----- */
   RIB.openWard = function () {
     var p = RIB_PLACES[0], t = RIB.data.town, back = RIB.contest ? RIB.contest.c.id : null, inTown = t.area === 'town' && !back;
@@ -13799,7 +13806,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
     RIB.buildRooms(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
-    RIB.doll = ribDoll(RIB.data.hero, mat); sc.add(RIB.doll);
+    RIB.doll = ribDoll(RIB.liveHero(), mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
     RIB.scene = sc; RIB.solid = solid; RIB.cam3 = new TH.PerspectiveCamera(52, 1, 4, 2200); RIB.camPos = new TH.Vector3(); RIB.w = 0; RIB.h = 0;
@@ -13841,6 +13848,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
       RIB.doll.position.set(wx, bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
+      var bg = RIB.big ? 1.6 : 1, hopY = 0;
+      if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg; RIB.doll.position.y += hopY; } }
+      RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
+      RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
       RIB.shadow.position.set(wx, 0.9, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
       var cx = wx - Math.sin(t.cam) * 150, cz = wz + Math.cos(t.cam) * 150, cy = 82, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
@@ -13941,6 +13952,16 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribpeek = function () { if (RIB.on) RIB.peek(); };
   handlers.ribcode = function () { if (RIB.on) RIB.tryCode(); };
   handlers.ribenter = function (b) { if (b.dataset.to === 'room' && RIB.on && RIB.data.town.area === 'town') RIB.doorOpen = true; RIB.travel(b.dataset.to); };
+  var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love']];
+  RIB.hop = -1;
+  handlers.ribjump = function () { if (RIB.on && RIB.doll) RIB.hop = 0; };
+  handlers.ribbig = function () { if (!RIB.on) return; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
+  handlers.ribmood = function () {
+    if (!RIB.on) return;
+    var i = 0; RIB_MOODS.forEach(function (m, k) { if (m[0] === (RIB.mood || 'normal')) i = k; });
+    var nx = RIB_MOODS[(i + 1) % RIB_MOODS.length]; RIB.mood = nx[0]; RIB.dressDoll(); RIB.hop = 0;
+    var b = $('#ribMoodBtn'); if (b) b.textContent = 'Mood: ' + nx[1];
+  };
   handlers.ribseasons = function () { if (RIB.on) RIB.seasonCard(); };
   handlers.ribseason = function (b) { if (!RIB.on || RIB.data.town.area !== 'town') return; RIB.data.season = b.dataset.v; RIB.applySeason(); RIB.seasonCard(); ribSave(); };
   handlers.ribdone = function () { RIB.closeWard(); };

@@ -267,3 +267,6 @@ Two new buttons on the left of the world view: **Jump** makes your doll hop with
 
 ### Doll moods (Magical Pets)
 A **Mood** button next to Jump cycles your doll through Normal, Happy, Sad, Angry, Sleepy, Surprised, Silly and In love. Each mood redraws the 3D face (eyes, eyebrows, mouth, tears, tongue) and the doll gives a little hop when it changes. The mood is not saved, and it only shows on your doll in the world. The mood names and list are placeholders for Mira to change.
+
+### Doll modes in Ribbon's Dress Up
+The same **Jump**, **Mood** and **Big me** buttons now sit above the walking arrows in Ribbon's Dress Up (town and secret rooms). The mood changes the 3D face the same way, Big makes the doll 1.6 times bigger, and neither is saved. They are hidden while dressing or shopping.
