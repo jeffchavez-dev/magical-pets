@@ -265,7 +265,7 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-go i, .rib-card i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .rib-card { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(330px, calc(100% - 20px)); padding: 12px 16px; border-radius: 20px; background: #fff; color: #3a1450; box-shadow: 0 10px 30px rgba(58,20,80,.35); text-align: center; z-index: 3; }
 .rib-card b { display: flex; justify-content: center; align-items: center; gap: 8px; font: 700 20px var(--font-display); } .rib-card p { margin: 6px 0 10px; font-size: 15px; } .rib-card .btn { min-height: 40px; font-size: 16px; }
-.rib-act { position: absolute; right: 10px; bottom: 146px; display: flex; gap: 6px; }
+.rib-act { position: absolute; right: 10px; bottom: 146px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: min(380px, calc(100% - 20px)); }
 .rib-act button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(138,77,224,.95); color: #fff; font: 600 13px var(--font-display); cursor: pointer; }
 .rib-act button.on { background: #ffd86b; color: #4a3200; }
 .rib.dressing .rib-act, .rib.shopping .rib-act { display: none; }
@@ -1468,7 +1468,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
 .sprite.hero.big .pet-svg { scale: 2; }
 .sprite.hero.hop .pet-svg { animation: heroHop .62s cubic-bezier(.3,.7,.4,1); }
 @keyframes heroHop { 0% { translate: 0 0; transform: scale(1,1); } 12% { translate: 0 0; transform: scale(1.12,.86); } 50% { translate: 0 -64px; transform: scale(.94,1.1); } 88% { translate: 0 0; transform: scale(1.1,.88); } 100% { translate: 0 0; transform: scale(1,1); } }
-.portalbtn.bigbtn.on { background: #ffd86b; color: #4a3200; }
+.portalbtn.bigbtn.on, .portalbtn.dflybtn.on { background: #ffd86b; color: #4a3200; }
+.sprite.hero.dfly .pet-svg { translate: 0 -52px; transition: translate .45s ease-out; }
+.sprite.hero.dfly::before, .sprite.hero.dfly::after { content: ''; position: absolute; top: 24%; width: 34%; height: 30%; background: rgba(255,255,255,.88); border: 2px solid #ffb347; z-index: -1; pointer-events: none; translate: 0 -52px; animation: dflap .35s ease-in-out infinite alternate; }
+.sprite.hero.dfly::before { left: 2%; border-radius: 90% 10% 70% 30%; transform-origin: 100% 60%; }
+.sprite.hero.dfly::after { right: 2%; border-radius: 10% 90% 30% 70%; transform-origin: 0 60%; animation-name: dflapR; }
+@keyframes dflap { to { transform: rotate(-24deg) translateY(-6px); } } @keyframes dflapR { to { transform: rotate(24deg) translateY(-6px); } }
 @keyframes heroSwing { 25% { transform: rotate(-20deg) translateY(-10px) scale(1.07); } 55% { transform: rotate(16deg) translateY(5px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .sprite.gh-shake .gh-svg, .sprite.hero.swing .pet-svg { animation: none; } }
 .gh-chip { position: absolute; left: 50%; top: 50%; border-radius: 28%; background: var(--c); border: 1.5px solid rgba(255,255,255,.7); pointer-events: none; z-index: 6; animation: ghChip .8s cubic-bezier(.2,.7,.4,1) forwards; }
@@ -4637,7 +4642,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       (rotateDismissed ? '' : '<div class="rotatehint" id="rotatehint"><span>Turn your phone sideways for the best view</span><button class="btn small" data-act="fullscreen">Full screen</button><button class="rx" data-act="dismissrotate" aria-label="Dismiss">&times;</button></div>') +
       '<button class="minimap" id="minimap" data-act="birds" aria-label="Open the big map" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span class="mm-hint">Map</span></button>' +
       '<button class="viewbtn" id="viewbtn" data-act="birds" aria-pressed="false" hidden>Close map</button>' +
-      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn jumpbtn" id="jumpbtn" data-act="dolljump">Jump</button><button class="portalbtn moodbtn" id="moodbtn" data-act="dollmood">Mood: Normal</button><button class="portalbtn bigbtn" id="bigbtn" data-act="dollbig" aria-pressed="false">Big me</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
+      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn jumpbtn" id="jumpbtn" data-act="dolljump">Jump</button><button class="portalbtn dflybtn" id="dflybtn" data-act="dollfly" aria-pressed="false">Doll fly</button><button class="portalbtn moodbtn" id="moodbtn" data-act="dollmood">Mood: Normal</button><button class="portalbtn bigbtn" id="bigbtn" data-act="dollbig" aria-pressed="false">Big me</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
       '</section>';
   };
 
@@ -12403,6 +12408,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       h.el.classList.remove('hop'); void h.el.offsetWidth; h.el.classList.add('hop');
       clearTimeout(h.hopT); h.hopT = setTimeout(function () { h.el.classList.remove('hop'); }, 680);
     },
+    dollfly: function () {
+      var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
+      var on = !h.el.classList.contains('dfly'); h.el.classList.toggle('dfly', on);
+      var b = $('#dflybtn'); if (b) { b.classList.toggle('on', on); b.textContent = on ? 'Doll land' : 'Doll fly'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    },
     dollbig: function () {
       var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
       var on = !h.el.classList.contains('big'); h.el.classList.toggle('big', on);
@@ -13652,7 +13662,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribjump">Jump</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribjump">Jump</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
   };
@@ -13789,7 +13799,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.doll = ribDoll(RIB.liveHero(), RIB.mat); RIB.scene.add(RIB.doll);
   };
   /* the saved hero plus the mood picked right now (the mood is not saved) */
-  RIB.liveHero = function () { return RIB.mood && RIB.mood !== 'normal' ? Object.assign({}, RIB.data.hero, { mood: RIB.mood }) : RIB.data.hero; };
+  RIB.liveHero = function () { var h = RIB.data.hero, ex = {}; if (RIB.mood && RIB.mood !== 'normal') ex.mood = RIB.mood; if (RIB.fly && !h.wings) ex.wings = 1; return Object.keys(ex).length ? Object.assign({}, h, ex) : h; };
   /* ----- the wardrobe ----- */
   RIB.openWard = function () {
     var p = RIB_PLACES[0], t = RIB.data.town, back = RIB.contest ? RIB.contest.c.id : null, inTown = t.area === 'town' && !back;
@@ -14068,6 +14078,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
+      RIB.flyNow = (RIB.flyNow || 0) + ((RIB.fly ? 1 : 0) - (RIB.flyNow || 0)) * (REDUCE ? 1 : Math.min(1, dt * 4));
+      var flyY = RIB.flyNow * (46 * bg + (REDUCE ? 0 : Math.sin(RIB.t * 3) * 3)); RIB.doll.position.y += flyY; hopY += flyY;
+      if (RIB.fly && !REDUCE && RIB.doll.userData.wingFlap) RIB.doll.userData.wingFlap(RIB.t);
       RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
       RIB.shadow.position.set(wx, 0.9, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
       var cx = wx - Math.sin(t.cam) * 150, cz = wz + Math.cos(t.cam) * 150, cy = 82, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
@@ -14171,6 +14184,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribenter = function (b) { if (b.dataset.to === 'room' && RIB.on && RIB.data.town.area === 'town') RIB.doorOpen = true; RIB.travel(b.dataset.to); };
   var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love']];
   RIB.hop = -1;
+  handlers.ribfly = function () {
+    if (!RIB.on) return; RIB.fly = !RIB.fly; RIB.dressDoll();
+    var b = $('#ribFlyBtn'); if (b) { b.textContent = RIB.fly ? 'Land' : 'Fly'; b.classList.toggle('on', RIB.fly); b.setAttribute('aria-pressed', String(RIB.fly)); }
+    RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
+  };
   handlers.ribjump = function () { if (RIB.on && RIB.doll) RIB.hop = 0; };
   handlers.ribbig = function () { if (!RIB.on) return; RIB.sizeMul = 0; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
   handlers.ribmood = function () {

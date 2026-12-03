@@ -284,3 +284,6 @@ Two more fun codes: `super big` (doll nearly three times bigger) and `super tiny
 
 ### Scary songs (Ribbon's Dress Up)
 Six spooky songs join the Songs list: Haunted Hall, Creepy Creak, Ghost Parade, Spider Dance, Thunder Night and Midnight Spooks. They use minor keys and slow, low notes. They only play when picked, never in "Take turns". Names are placeholders for Mira, and like the other new songs they have been checked for errors but not listened to.
+
+### Doll Fly (both games)
+Magical Pets has a **Doll fly** button (tap **Doll land** to come down): your doll hovers above the ground with flapping wings. Ribbon's Dress Up has a **Fly** button (tap **Land**): your doll rises with fairy wings and floats above the town and rooms; if the doll already wears wings, those are used. It is not saved. This is separate from the pet **Fly** button in Magical Pets, which carries you over cursed ground.
