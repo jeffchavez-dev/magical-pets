@@ -1458,6 +1458,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
 .gh-bar { position: absolute; left: 10%; right: 10%; bottom: -10px; height: 11px; border: 2px solid #fff; box-sizing: border-box; border-radius: 99px; background: rgba(0,0,0,.45); overflow: hidden; pointer-events: none; }
 .gh-bar i { display: block; height: 100%; width: 0; background: #ffd86b; transition: width .2s; }
 .sprite.hero.swing .pet-svg { animation: heroSwing .4s ease-in-out; }
+.sprite.hero .pet-svg { transform-origin: 50% 92%; }
+.sprite.hero.big .pet-svg { scale: 2; }
+.sprite.hero.hop .pet-svg { animation: heroHop .62s cubic-bezier(.3,.7,.4,1); }
+@keyframes heroHop { 0% { translate: 0 0; transform: scale(1,1); } 12% { translate: 0 0; transform: scale(1.12,.86); } 50% { translate: 0 -64px; transform: scale(.94,1.1); } 88% { translate: 0 0; transform: scale(1.1,.88); } 100% { translate: 0 0; transform: scale(1,1); } }
+.portalbtn.bigbtn.on { background: #ffd86b; color: #4a3200; }
 @keyframes heroSwing { 25% { transform: rotate(-20deg) translateY(-10px) scale(1.07); } 55% { transform: rotate(16deg) translateY(5px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .sprite.gh-shake .gh-svg, .sprite.hero.swing .pet-svg { animation: none; } }
 .gh-chip { position: absolute; left: 50%; top: 50%; border-radius: 28%; background: var(--c); border: 1.5px solid rgba(255,255,255,.7); pointer-events: none; z-index: 6; animation: ghChip .8s cubic-bezier(.2,.7,.4,1) forwards; }
@@ -4623,7 +4628,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       (rotateDismissed ? '' : '<div class="rotatehint" id="rotatehint"><span>Turn your phone sideways for the best view</span><button class="btn small" data-act="fullscreen">Full screen</button><button class="rx" data-act="dismissrotate" aria-label="Dismiss">&times;</button></div>') +
       '<button class="minimap" id="minimap" data-act="birds" aria-label="Open the big map" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span class="mm-hint">Map</span></button>' +
       '<button class="viewbtn" id="viewbtn" data-act="birds" aria-pressed="false" hidden>Close map</button>' +
-      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
+      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn jumpbtn" id="jumpbtn" data-act="dolljump">Jump</button><button class="portalbtn bigbtn" id="bigbtn" data-act="dollbig" aria-pressed="false">Big me</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
       '</section>';
   };
 
@@ -12321,6 +12326,16 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var pd = $('#pads'); if (pd) pd.classList.toggle('off', !on);
       var tg = $('#padtog'); if (tg) { tg.classList.toggle('off', !on); tg.setAttribute('aria-pressed', on ? 'true' : 'false'); }
       if (!on) padHeld = { cam: {}, move: {} };
+    },
+    dolljump: function () {
+      var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
+      h.el.classList.remove('hop'); void h.el.offsetWidth; h.el.classList.add('hop');
+      clearTimeout(h.hopT); h.hopT = setTimeout(function () { h.el.classList.remove('hop'); }, 680);
+    },
+    dollbig: function () {
+      var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
+      var on = !h.el.classList.contains('big'); h.el.classList.toggle('big', on);
+      var b = $('#bigbtn'); if (b) { b.classList.toggle('on', on); b.textContent = on ? 'Normal me' : 'Big me'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     },
     fly: function () {
       var w = S.world, fl = flyLeader(); if (!w || !fl) return;

@@ -261,3 +261,6 @@ Random names, other languages and Mira's playtest are still to come.
 Once the `mermaid` code is entered, a **Secret Sea** button joins the place buttons on the left in Ribbon Town and takes you straight to the sea (no need to walk to the passage and pool first). The Secret Sea button also stays on screen inside the secret rooms (next to Back to town), so you can jump to the sea from anywhere in Ribbon.
 
 The secret rooms are bigger: the Secret Room and Passage Room are about 1.7 times wider, and the VIP Room and Ribbon Room about 2.8 times wider than before, the Pearl Grotto 1.7 times and the Secret Sea 1.6 times, with extra decorations so they are not empty.
+
+### Doll modes (Magical Pets)
+Two new buttons on the left of the world view: **Jump** makes your doll hop with a squash-and-stretch bounce, and **Big me** turns the doll twice as big (tap **Normal me** to go back). Big mode is not saved, so it resets when the game reloads. Names are placeholders for Mira.
