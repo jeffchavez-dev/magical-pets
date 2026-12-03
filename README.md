@@ -264,3 +264,6 @@ The secret rooms are bigger: the Secret Room and Passage Room are about 1.7 time
 
 ### Doll modes (Magical Pets)
 Two new buttons on the left of the world view: **Jump** makes your doll hop with a squash-and-stretch bounce, and **Big me** turns the doll twice as big (tap **Normal me** to go back). Big mode is not saved, so it resets when the game reloads. Names are placeholders for Mira.
+
+### Doll moods (Magical Pets)
+A **Mood** button next to Jump cycles your doll through Normal, Happy, Sad, Angry, Sleepy, Surprised, Silly and In love. Each mood redraws the 3D face (eyes, eyebrows, mouth, tears, tongue) and the doll gives a little hop when it changes. The mood is not saved, and it only shows on your doll in the world. The mood names and list are placeholders for Mira to change.

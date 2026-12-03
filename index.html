@@ -2160,7 +2160,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   }
   /* Once you have visited Ribbon's Dress Up, your doll there is your character here too: a picture is taken of
      the 3D doll. This only reads the Ribbon save. "Classic look" in Change my look goes back to the drawn one. */
-  var DOLL = { raw: null, key: null, url: null };
+  var DOLL = { raw: null, key: null, url: null, hero: null };
+  var DOLL_MOOD = 'normal', DOLL_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love']];
   /* a picture of a 3D doll (a Ribbon hero object), kept for next time */
   var DOLL_CACHE = {};
   function dollRender(h) {
@@ -2205,7 +2206,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     DOLL.raw = raw; DOLL.vip = vipOn;
     h = ribCleanHero(d.hero); if (!vipOn) ribStripVip(h);
     var key = JSON.stringify(h); if (key === DOLL.key) return DOLL.url;
-    DOLL.key = key; DOLL.url = dollRender(h);
+    DOLL.key = key; DOLL.url = dollRender(h); DOLL.hero = h;
     return DOLL.url;
   }
   function dollSVG(b, given) {
@@ -2214,9 +2215,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     return '<svg class="pet-svg hero-svg" viewBox="0 0 200 200" role="img" aria-label="You, the pet owner"><ellipse cx="100" cy="180" rx="46" ry="8" fill="#000" opacity=".25"/>' + wing + '<image x="0" y="0" width="200" height="200" href="' + url + '"/></svg>';
   }
   function heroSVG(b, L) {
-    if (!L && !(typeof S !== 'undefined' && S && S.classicLook)) { var dl = dollSVG(b); if (dl) return dl; }
+    var world = !L, md = world && DOLL_MOOD !== 'normal';   /* the mood only shows on the character in the world, not in the look editor */
+    if (!L && !(typeof S !== 'undefined' && S && S.classicLook)) { var dl = dollSVG(b, md && ribPortrait() && DOLL.hero ? dollRender(Object.assign({}, DOLL.hero, { mood: DOLL_MOOD })) : undefined); if (dl) return dl; }
     L = L || (typeof S !== 'undefined' && S && S.look) || defaultLook();
-    var cd = dollSVG(b, dollRender(classicHero(L))); if (cd) return cd;   /* the drawn picture below is only used when 3D is not available */
+    var ch = classicHero(L); if (md) ch.mood = DOLL_MOOD;
+    var cd = dollSVG(b, dollRender(ch)); if (cd) return cd;   /* the drawn picture below is only used when 3D is not available */
     var skin = LOOK.skin[L.skin], hair = LOOK.hairColor[L.hairColor], top = LOOK.top[L.top], bot = LOOK.bottom[L.bottom];
     var dark = '#2a1a55', shoe = b ? '#ffd86b' : '#fff', fit = L.outfit, hs = L.hairStyle, o = [];
     o.push('<svg class="pet-svg hero-svg" viewBox="0 0 200 200" role="img" aria-label="You, the pet owner">');
@@ -4628,7 +4631,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       (rotateDismissed ? '' : '<div class="rotatehint" id="rotatehint"><span>Turn your phone sideways for the best view</span><button class="btn small" data-act="fullscreen">Full screen</button><button class="rx" data-act="dismissrotate" aria-label="Dismiss">&times;</button></div>') +
       '<button class="minimap" id="minimap" data-act="birds" aria-label="Open the big map" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span class="mm-hint">Map</span></button>' +
       '<button class="viewbtn" id="viewbtn" data-act="birds" aria-pressed="false" hidden>Close map</button>' +
-      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn jumpbtn" id="jumpbtn" data-act="dolljump">Jump</button><button class="portalbtn bigbtn" id="bigbtn" data-act="dollbig" aria-pressed="false">Big me</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
+      '<div class="sidebtns"><button class="feedbtn" id="feedbtn" data-act="feedbag">Feed pets</button><button class="portalbtn dexbtn' + (S.dexNew ? ' glow' : '') + '" id="dexbtn" data-act="dex">Petdex</button><button class="portalbtn globebtn" id="globebtn" data-act="globe">Globe</button><button class="portalbtn" id="portalbtn" data-act="portalhome" hidden>Portal home</button><button class="portalbtn jumpbtn" id="jumpbtn" data-act="dolljump">Jump</button><button class="portalbtn moodbtn" id="moodbtn" data-act="dollmood">Mood: Normal</button><button class="portalbtn bigbtn" id="bigbtn" data-act="dollbig" aria-pressed="false">Big me</button><button class="portalbtn flybtn" id="flybtn" data-act="fly" hidden>Fly</button><button class="portalbtn powbtn" id="powbtn" data-act="powers" hidden>Powers</button><button class="portalbtn toolbtn" id="toolbtn" data-act="tools" hidden>Tools</button><button class="portalbtn spacebtn" id="spacebtn" data-act="space" hidden>Space</button><button class="portalbtn divebtn" id="divebtn" data-act="dive" hidden>Dive</button><button class="portalbtn digbtn" id="digbtn" data-act="dig" hidden>Dig</button><button class="portalbtn pitbtn" id="pitbtn" data-act="pitdig" hidden>Dig a pond</button><button class="portalbtn wfbtn" id="wfbtn" data-act="wfind" hidden>Find water</button><button class="portalbtn parkbtn" id="parkbtn" data-act="parkdig" hidden>Plant a park</button><button class="portalbtn sunbtn" id="sunbtn" data-act="usesun" hidden>Use sun</button></div>' + padHTML() + peekHTML() + '</div>' +
       '</section>';
   };
 
@@ -12332,6 +12335,16 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       h.el.classList.remove('hop'); void h.el.offsetWidth; h.el.classList.add('hop');
       clearTimeout(h.hopT); h.hopT = setTimeout(function () { h.el.classList.remove('hop'); }, 680);
     },
+    dollmood: function () {
+      var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
+      var i = 0; DOLL_MOODS.forEach(function (m, k) { if (m[0] === DOLL_MOOD) i = k; });
+      var nx = DOLL_MOODS[(i + 1) % DOLL_MOODS.length]; DOLL_MOOD = nx[0];
+      var t = document.createElement('div'); t.innerHTML = heroSVG(S.boots);
+      var ni = t.querySelector('image'), oi = h.el.querySelector('.hero-svg image'); if (ni && oi) oi.setAttribute('href', ni.getAttribute('href'));
+      var b = $('#moodbtn'); if (b) b.textContent = 'Mood: ' + nx[1];
+      h.el.classList.remove('hop'); void h.el.offsetWidth; h.el.classList.add('hop');
+      clearTimeout(h.hopT); h.hopT = setTimeout(function () { h.el.classList.remove('hop'); }, 680);
+    },
     dollbig: function () {
       var w = S.world, h = w && w.ents && w.ents[0]; if (!h || !h.el || h.kind !== 'hero') return;
       var on = !h.el.classList.contains('big'); h.el.classList.toggle('big', on);
@@ -13473,11 +13486,27 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     ball(g, 1, skin, 0, 35.5, 0).scale.set(2.6, 2, 2.6);
     add(g, new TH.SphereGeometry(9.2, 22, 18), skin, 0, 44, 0);
     var eye = RIB_EYES[h.eyes];
-    [-3.1, 3.1].forEach(function (x) { ball(g, 1.5, eye, x, 44.8, 8.5).scale.set(1, 1.15, 0.6); ball(g, 0.5, '#ffffff', x + 0.5, 45.5, 9.5); });
+    var mood = h.mood || 'normal', brow = '#4a2e1f';
+    [-3.1, 3.1].forEach(function (x, k) {
+      if (mood === 'sleepy' || (mood === 'silly' && k === 1)) { box(g, 3.4, 0.55, 0.8, brow, x, 44.6, 8.9); return; }
+      if (mood === 'love') { ball(g, 1.9, '#ff4d7d', x, 44.8, 8.5).scale.set(1, 1.1, 0.6); ball(g, 0.55, '#ffffff', x + 0.6, 45.6, 9.6); return; }
+      ball(g, mood === 'surprised' ? 1.9 : 1.5, eye, x, 44.8, 8.5).scale.set(1, mood === 'surprised' ? 1.05 : 1.15, 0.6); ball(g, 0.5, '#ffffff', x + 0.5, 45.5, 9.5);
+    });
+    if (mood === 'sad' || mood === 'angry') [-1, 1].forEach(function (q) {
+      var bw = box(g, 3.6, 0.7, 0.8, brow, q * 3.1, mood === 'sad' ? 47.4 : 47.1, 8.7); bw.rotation.z = (mood === 'sad' ? 1 : -1) * -q * 0.42;
+      if (mood === 'sad') ball(g, 0.8, '#7fd4ff', q * 4.6, 42.6, 8.3).scale.set(0.8, 1.4, 0.5);
+    });
+    if (mood === 'surprised') [-1, 1].forEach(function (q) { box(g, 3, 0.6, 0.8, brow, q * 3.1, 48.2, 8.3); });
     var rosy = h.makeup === 1 || h.makeup >= 3;
     [-5.6, 5.6].forEach(function (x) { ball(g, rosy ? 1.9 : 1.1, rosy ? '#ff6f9c' : '#ffb0c0', x, 41.6, 7.2).scale.set(1, 0.7, 0.45); });
     var lips = h.makeup === 2 ? '#e0245e' : h.makeup >= 3 ? '#ff5fa2' : '#b5415a';
-    if (h.braces) {
+    if (mood !== 'normal') {
+      if (mood === 'sad') ring(g, 1.8, 0.42, lips, 0, 38.9, 8.9, Math.PI);
+      else if (mood === 'angry') { ring(g, 1.5, 0.42, lips, 0, 39.3, 8.9, Math.PI); }
+      else if (mood === 'surprised') ball(g, 1.3, '#7a2a3a', 0, 40, 8.6).scale.set(1, 1.3, 0.5);
+      else if (mood === 'sleepy') ball(g, 0.8, lips, 0, 40.2, 8.8).scale.set(1.3, 1, 0.5);
+      else { var sm = ring(g, mood === 'love' ? 2.4 : 2.1, 0.42, lips, 0, 41.9, 8.9, Math.PI); sm.rotation.z = Math.PI; if (mood === 'silly') ball(g, 1.1, '#ff6f9c', 0.8, 39.3, 8.9).scale.set(0.9, 1.5, 0.4); }
+    } else if (h.braces) {
       box(g, 4.8, 2.2, 0.8, lips, 0, 40.2, 8.75); box(g, 4, 1.2, 0.6, '#ffffff', 0, 40.5, 9.1);
       for (i = 0; i < 5; i++) box(g, 0.55, 0.55, 0.4, h.braces === 1 ? '#aab4c4' : h.braces === 3 ? '#ffc21f' : ['#ff5c7a', '#ff9b3d', '#ffd34e', '#2fbf71', '#4a6cf0'][i], -1.5 + i * 0.75, 40.5, 9.45);
     } else box(g, h.makeup === 2 ? 3.6 : 3.2, h.makeup === 2 ? 1.5 : 0.9, 0.8, lips, 0, 40.4, 8.85);
