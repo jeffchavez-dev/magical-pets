@@ -284,7 +284,8 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-medals { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; } .rib-medals span { padding: 4px 10px; border-radius: 999px; font: 700 12px var(--font-display); }
 .rib-medals .gold, .rib-table li.gold { background: #ffe27a; } .rib-medals .silver, .rib-table li.silver { background: #e4e7f2; } .rib-medals .bronze, .rib-table li.bronze { background: #f2c394; }
 .rib-place { margin: 4px 0 8px; font: 700 18px var(--font-display); text-align: center; }
-.rib-judges { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; } .rib-judges span { flex: 1; padding: 6px 4px; border-radius: 12px; background: #f3e6ff; font-size: 11px; font-weight: 700; text-align: center; } .rib-judges b { display: block; font: 700 24px var(--font-display); color: #8a4de0; }
+.rib-judges { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; } .rib-judges span { flex: 1; padding: 6px 4px; border-radius: 12px; background: #f3e6ff; font-size: 11px; font-weight: 700; text-align: center; } .rib-judges b.rstars { font-size: 14px !important; letter-spacing: 1px; color: #e8a400 !important; }
+.rib-judges b { display: block; font: 700 24px var(--font-display); color: #8a4de0; }
 .rib-table { list-style: none; margin: 0; padding: 0; } .rib-table li { display: flex; justify-content: space-between; padding: 5px 10px; margin-bottom: 3px; border-radius: 10px; font-size: 13px; background: #f6f2fc; } .rib-table li.me { outline: 2px solid #ff4f9a; font-weight: 800; }
 .rib-checks { list-style: none; margin: 0; padding: 0; text-align: left; } .rib-checks li { font-size: 12px; padding: 2px 0; } .rib-checks li.ok { color: #1f7a3a; } .rib-checks li.no { color: #8a4a5a; } .rib-checks small { font-weight: 800; }
 .rib-vipcard { margin: 8px auto; max-width: 240px; padding: 10px 14px; border-radius: 14px; background: linear-gradient(120deg, #fff0a8, #ffc933 45%, #fff0a8 70%, #e8a400); color: #3a1450; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(58,20,80,.3); text-align: left; }
@@ -13328,8 +13329,75 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['Everyday clothes (top and bottom, or a short dress)', 20, function (h) { return h.body !== 'mermaid' && (h.dress === 0 || h.dress === 1); }],
       ['Comfy shoes (sneakers or flats)', 20, function (h) { return h.body !== 'mermaid' && (h.shoes === 0 || h.shoes === 1); }],
       ['A ribbon bow or headband', 10, function (h) { return h.headband === 0 || h.headband === 1; }],
-      ['No crown, wings or wand today', 10, function (h) { return !h.crown && !h.wings && !h.wand; }]] }
+      ['No crown, wings or wand today', 10, function (h) { return !h.crown && !h.wings && !h.wand; }]] },
+    { id: 'princessBall', n: 'Princess Ball', blurb: 'Dress like a princess at the royal ball.', checks: [
+      ['A ball gown or royal gown', 30, function (h) { return h.dress === 3 || h.dress === 5; }],
+      ['A crown or tiara', 20, function (h) { return h.crown > 0; }],
+      ['Heels or glass slippers', 15, function (h) { return h.shoes === 3 || h.shoes === 4; }],
+      ['A necklace', 15, function (h) { return h.necklace > 0; }],
+      ['Earrings', 10, function (h) { return h.earrings > 0; }]] },
+    { id: 'fairyGarden', n: 'Fairy Garden', blurb: 'Dress like a fairy who lives in a flower garden.', checks: [
+      ['Fairy or ribbon wings', 30, function (h) { return h.wings > 0; }],
+      ['A flower crown', 20, function (h) { return h.headband === 2; }],
+      ['Pink, green or white on the dress or tail', 20, function (h) { return ribHasColor(h, [1, 5, 9]); }],
+      ['A wand', 10, function (h) { return h.wand > 0; }],
+      ['A bouquet', 10, function (h) { return h.hold === 2; }]] },
+    { id: 'beachParty', n: 'Beach Party', blurb: 'Sunny colors and fun for a day by the sea.', checks: [
+      ['A mermaid tail or a short dress', 20, function (h) { return h.body === 'mermaid' || h.dress === 1; }],
+      ['Sunny colors (yellow, orange or sky blue)', 20, function (h) { return ribHasColor(h, [3, 4, 6]); }],
+      ['A parasol', 20, function (h) { return h.hold === 1; }],
+      ['A basket bag', 15, function (h) { return h.bag === 3; }],
+      ['A flower crown or a bow', 15, function (h) { return h.headband === 0 || h.headband === 2; }]] },
+    { id: 'spookyNight', n: 'Spooky Night', blurb: 'Dress up for a fun, spooky party.', checks: [
+      ['Orange, purple or black on the dress or tail', 25, function (h) { return ribHasColor(h, [3, 8, 10]); }],
+      ['A wand', 20, function (h) { return h.wand > 0; }],
+      ['Boots', 15, function (h) { return h.body !== 'mermaid' && h.shoes === 2; }],
+      ['Sparkly or rainbow makeup', 15, function (h) { return h.makeup >= 3; }],
+      ['Wings', 15, function (h) { return h.wings > 0; }]] },
+    { id: 'rainbowParty', n: 'Rainbow Party', blurb: 'Bright, happy and full of color.', checks: [
+      ['The rainbow gown', 30, function (h) { return h.dress === 6; }],
+      ['Rainbow makeup', 20, function (h) { return h.makeup === 4; }],
+      ['A balloon', 20, function (h) { return h.hold === 3; }],
+      ['Rainbow braces', 10, function (h) { return h.braces === 2; }],
+      ['Something on your head', 10, function (h) { return h.headband !== 3 || h.crown > 0; }]] },
+    { id: 'teaParty', n: 'Tea Party', blurb: 'Dress neatly for a fancy tea party.', checks: [
+      ['A long dress or ball gown', 25, function (h) { return h.dress === 2 || h.dress === 3; }],
+      ['A parasol', 20, function (h) { return h.hold === 1; }],
+      ['A pearl necklace', 15, function (h) { return h.necklace === 3; }],
+      ['A pearl band on your head', 15, function (h) { return h.headband === 4; }],
+      ['Flats or heels', 15, function (h) { return h.shoes === 1 || h.shoes === 3; }]] },
+    { id: 'rockStar', n: 'Rock Star', blurb: 'Dress loud and cool for the big concert.', checks: [
+      ['Boots', 25, function (h) { return h.body !== 'mermaid' && h.shoes === 2; }],
+      ['Dark, rose or blue on the dress or tail', 20, function (h) { return ribHasColor(h, [2, 7, 10]); }],
+      ['Sparkly or rainbow makeup', 20, function (h) { return h.makeup >= 3; }],
+      ['Earrings', 15, function (h) { return h.earrings > 0; }],
+      ['A necklace', 10, function (h) { return h.necklace > 0; }]] },
+    { id: 'snowDay', n: 'Snow Day', blurb: 'Stay warm and pretty on a snowy day.', checks: [
+      ['White or blue on the dress or tail', 25, function (h) { return ribHasColor(h, [6, 7, 9]); }],
+      ['Boots', 20, function (h) { return h.body !== 'mermaid' && h.shoes === 2; }],
+      ['Something on your head', 15, function (h) { return h.headband !== 3; }],
+      ['A necklace', 15, function (h) { return h.necklace > 0; }],
+      ['Legs, not a tail', 15, function (h) { return h.body !== 'mermaid'; }]] },
+    { id: 'birthdayParty', n: 'Birthday Party', blurb: 'Dress up for a big birthday party.', checks: [
+      ['A balloon', 25, function (h) { return h.hold === 3; }],
+      ['A short dress or ball gown', 20, function (h) { return h.dress === 1 || h.dress === 3; }],
+      ['A bow or headband', 15, function (h) { return h.headband === 0 || h.headband === 1; }],
+      ['A necklace', 15, function (h) { return h.necklace > 0; }],
+      ['Makeup', 15, function (h) { return h.makeup > 0; }]] },
+    { id: 'sportsDay', n: 'Sports Day', blurb: 'Dress to run and play.', checks: [
+      ['Sneakers', 30, function (h) { return h.body !== 'mermaid' && h.shoes === 0; }],
+      ['Top and bottom', 20, function (h) { return h.body !== 'mermaid' && h.dress === 0; }],
+      ['A ponytail or short hair', 20, function (h) { return h.hairStyle === 2 || h.hairStyle === 5; }],
+      ['A headband', 10, function (h) { return h.headband === 1; }],
+      ['No necklace or earrings', 10, function (h) { return !h.necklace && !h.earrings; }]] },
+    { id: 'mermaidLagoon', n: 'Mermaid Lagoon', blurb: 'Dress like a mermaid from a hidden lagoon.', checks: [
+      ['A mermaid tail', 30, function (h) { return h.body === 'mermaid'; }],
+      ['A green, blue or purple tail', 20, function (h) { return h.body === 'mermaid' && [5, 6, 7, 8].indexOf(h.tailColor) >= 0; }],
+      ['A pearl necklace', 15, function (h) { return h.necklace === 3; }],
+      ['A flower crown or pearl band', 15, function (h) { return h.headband === 2 || h.headband === 4; }],
+      ['Sparkly makeup', 10, function (h) { return h.makeup >= 3; }]] }
   ];
+  var RIB_RANDOM_THEME = 'random';
   var RIB_MEDALS = ['gold', 'silver', 'bronze'], RIB_PLACE = ['1st', '2nd', '3rd', '4th'];
   function ribPartner(id) { return RIB.data.pets.filter(function (q) { return q.id === id; })[0] || null; }
   /* what the judges give: points for the outfit, plus a bonus for the pet partner (more for a Rare or Rainbow pet) */
@@ -13354,8 +13422,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     /* the podium: 1st in the middle, 2nd on the left, 3rd on the right */
     [[0, 22, '#ffd34e'], [-34, 14, '#d8dbe8'], [34, 9, '#d9955a']].forEach(function (q) { add(new TH.BoxGeometry(30, q[1], 24), q[2], q[0], q[1] / 2, -6); });
     for (i = 0; i < 7; i++) add(new TH.OctahedronGeometry(5), '#fff3a8', -90 + i * 30, 128 + (i % 2) * 12, -56).scale.z = 0.35;
+    /* the runway: a long pink catwalk from the stage toward the audience, with little lights down both sides */
+    add(new TH.BoxGeometry(34, 3, 96), '#ff7eb6', 0, 1.5, 54);
+    add(new TH.BoxGeometry(44, 3, 12), '#ffd34e', 0, 1.5, 108);
+    for (i = 0; i < 8; i++) [-18, 18].forEach(function (x) { add(new TH.SphereGeometry(1.6, 8, 6), i % 2 ? '#fff3a8' : '#ffffff', x, 3.6, 12 + i * 14); });
   };
   RIB.openContest = function (id) {
+    if (id === RIB_RANDOM_THEME) id = RIB_CONTESTS[Math.floor(Math.random() * RIB_CONTESTS.length)].id;
     var c = RIB_CONTESTS.filter(function (q) { return q.id === id; })[0]; if (!c || RIB.data.town.area !== 'town') return;
     RIB.closeShop(); RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.quiet = 'contest';
     var pets = RIB.data.pets, best = pets.filter(function (q) { return ribRarity(q.rarity).powers.indexOf('contest') >= 0; })[0] || pets[0];
@@ -13367,15 +13440,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var host = $('#ribWard'), C = RIB.contest; if (!host || !C) return;
     var h = '<h3 class="rib-shoph">' + C.c.n + '</h3><div class="rib-wbody">';
     if (C.phase === 'ready') {
-      h += '<p class="rib-blurb">' + C.c.blurb + ' Three judges will look at your outfit.</p><p class="rib-sub">Your partner</p><div class="rib-seasons">' +
+      h += '<p class="rib-blurb">' + C.c.blurb + ' Walk the runway. Three judges and the other players give stars from 1 to 5, and you give stars to the players too.</p><p class="rib-sub">Your partner</p><div class="rib-seasons">' +
         (RIB.data.pets.length ? RIB.data.pets.map(function (q) { var on = C.pet === q.id; return '<button class="rib-chip' + (on ? ' on' : '') + '" data-act="ribpartner" data-id="' + esc(q.id) + '" aria-pressed="' + on + '">' + esc(q.name) + ' (' + ribRarity(q.rarity).n + ')</button>'; }).join('') : '<span class="rib-empty">No pet yet. You can still enter; a partner adds points.</span>') +
         '</div><button class="btn small rib-change" data-act="ribchange">Change my outfit</button>';
-    } else if (C.phase === 'judging') h += '<p class="rib-blurb">The judges are looking...</p>';
+    } else if (C.phase === 'judging') h += RIB.showPanel();
     else {
       var r = C.result;
       h += '<p class="rib-place">' + (r.rank < 3 ? 'You came ' + RIB_PLACE[r.rank] + '! A ' + RIB_MEDALS[r.rank] + ' medal.' : 'You came 4th. Try again!') + '</p>' +
-        '<div class="rib-judges">' + r.judges.map(function (j, i) { return '<span>Judge ' + (i + 1) + '<b>' + j + '</b></span>'; }).join('') + '</div>' +
-        '<ol class="rib-table">' + r.table.map(function (q, i) { return '<li class="' + (q.me ? 'me ' : '') + (RIB_MEDALS[i] || '') + '"><span>' + RIB_PLACE[i] + ' ' + (q.me ? 'You' : q.n) + '</span><b>' + q.total + '</b></li>'; }).join('') + '</ol>' +
+        '<p class="rib-sub">Stars the judges gave you</p><div class="rib-judges">' + r.judges.map(function (j, i) { return '<span>Judge ' + (i + 1) + ribStars(j) + '</span>'; }).join('') + '</div><p class="rib-sub">Stars you gave the players</p><div class="rib-judges">' + r.players.map(function (q) { return '<span>' + q.n + ribStars(q.s) + '</span>'; }).join('') + '</div>' +
+        '<ol class="rib-table">' + r.table.map(function (q, i) { return '<li class="' + (q.me ? 'me ' : '') + (RIB_MEDALS[i] || '') + '"><span>' + RIB_PLACE[i] + ' ' + (q.me ? 'You' : q.n) + ' <small>judges ' + q.judges + ' + players ' + q.players + '</small></span><b>' + q.total + ' ★</b></li>'; }).join('') + '</ol>' +
         '<p class="rib-sub">What the judges looked for</p><ul class="rib-checks">' + r.checks.map(function (k) { return '<li class="' + (k.ok ? 'ok' : 'no') + '">' + (k.ok ? '✓ ' : '✗ ') + esc(k.label) + ' <small>' + (k.ok ? '+' : '') + (k.ok ? k.pts : 'missing') + '</small></li>'; }).join('') + '</ul>';
     }
     h += '</div><div class="rib-wfoot">' + (C.phase === 'ready' ? '<button class="btn small primary" data-act="ribstage">Go on stage!</button><button class="btn small" data-act="ribcontestend">Not now</button>' : C.phase === 'result' ? '<button class="btn small primary" data-act="ribagain">Try again</button><button class="btn small" data-act="ribcontestend">Back to town</button>' : '<button class="btn small" data-act="ribcontestend">Leave</button>') + '</div>';
@@ -13383,10 +13456,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   function ribDisposeShow() {
     var sh = RIB.show; if (!sh) return; RIB.show = null;
+    (sh.judges || []).forEach(function (j) { RIB.scene.remove(j.doll); j.doll.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); });
     sh.actors.forEach(function (a) { if (a.doll) { RIB.scene.remove(a.doll); a.doll.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); } });
     if (sh.pet) { RIB.scene.remove(sh.pet); sh.pet.material.map.dispose(); sh.pet.material.dispose(); }
     RIB.doll.visible = true; RIB.snap = true;
   }
+  var RIB_HOME_Z = -40, RIB_RUN_START = 12, RIB_RUN_END = 96;
+  function ribStars(n) { return '<b class="rstars" aria-label="' + n + ' stars">' + '★'.repeat(n) + '☆'.repeat(5 - n) + '</b>'; }
+  function ribClampStars(x) { return Math.max(1, Math.min(5, Math.round(x))); }
   RIB.goOnStage = function () {
     var C = RIB.contest; if (!C || C.phase !== 'ready' || !RIB.scene) return;
     var pet = ribPartner(C.pet), mine = ribScore(C.c, RIB.data.hero, pet), TH = THREE;
@@ -13394,35 +13471,103 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     ['Contestant A', 'Contestant B', 'Contestant C'].forEach(function (n) { list.push({ me: false, n: n, hero: ribRandomHero(), total: 35 + Math.floor(Math.random() * 12) * 5 }); });
     ribDisposeShow();
     var xs = [-16, -48, 16, 48], actors = list.map(function (a, i) {
-      var doll = ribDoll(a.hero, RIB.mat); doll.position.set(RIB_SHOW.x + xs[i], a.hero.body === 'mermaid' ? 3 : 0, RIB_SHOW.z + 24); RIB.scene.add(doll);
-      return { me: a.me, n: a.n, total: a.total, doll: doll, mermaid: a.hero.body === 'mermaid', tx: xs[i], ty: 0, tz: 24 };
+      var doll = ribDoll(a.hero, RIB.mat); doll.position.set(RIB_SHOW.x + xs[i], a.hero.body === 'mermaid' ? 3 : 0, RIB_SHOW.z + RIB_HOME_Z); RIB.scene.add(doll);
+      return { me: a.me, n: a.n, total: a.total, doll: doll, mermaid: a.hero.body === 'mermaid', tx: xs[i], ty: 0, tz: RIB_HOME_Z, hx: xs[i] };
     });
-    var sp = null; if (pet) { sp = ribPetSprite(pet); sp.position.set(RIB_SHOW.x + xs[0] - 13, 1, RIB_SHOW.z + 34); RIB.scene.add(sp); }
-    /* the player wins a tie */
-    var table = actors.slice().sort(function (a, b) { return b.total - a.total || (a.me ? -1 : b.me ? 1 : 0); }), rank = table.map(function (a) { return a.me; }).indexOf(true), base = mine.total / 11;
-    C.result = { rank: rank, checks: mine.checks, table: table.map(function (a) { return { me: a.me, n: a.n, total: a.total }; }), judges: [0, 1, 2].map(function (i) { return Math.max(1, Math.min(10, Math.round(base + [0, 0.6, -0.4][i]))); }) };
-    RIB.show = { actors: actors, table: table, pet: sp, t: 0 }; C.phase = 'judging'; C.t = 0; RIB.doll.visible = false; RIB.snap = true;
+    var sp = null; if (pet) { sp = ribPetSprite(pet); sp.position.set(RIB_SHOW.x + xs[0] - 13, 1, RIB_SHOW.z + RIB_HOME_Z + 10); RIB.scene.add(sp); }
+    /* three judges sit on the left side of the runway; each holds up stars after every walk */
+    var judges = [[-62, 36, Math.PI / 2], [-62, 66, Math.PI / 2], [-62, 96, Math.PI / 2]].map(function (q) {
+      var h = ribRandomHero(); h.body = 'normal'; h.wings = 0; h.wand = 0; h.crown = 0;
+      var d = ribDoll(h, RIB.mat); d.position.set(RIB_SHOW.x + q[0], 0, RIB_SHOW.z + q[1]); d.rotation.y = q[2];
+      var st = []; for (var k = 0; k < 5; k++) { var m = new TH.Mesh(new TH.OctahedronGeometry(2.4), RIB.mat('#ffd34e')); m.position.set((k - 2) * 5.2, 70, 0); m.scale.z = 0.4; m.visible = false; d.add(m); st.push(m); }
+      RIB.scene.add(d); return { doll: d, stars: st };
+    });
+    /* everyone's stars are decided now, except the ones you give. Judges and players like a better outfit. */
+    var votes = actors.map(function (a, t) {
+      var base = a.total / 20;
+      return { j: [0, 0.4, -0.3].map(function (o) { return ribClampStars(base + o + (Math.random() - 0.5) * 1.2); }),
+        p: actors.map(function (b, v) { return v === t || v === 0 ? null : ribClampStars(base + (Math.random() - 0.5) * 2.2); }) };
+    });
+    C.result = { checks: mine.checks, outfit: mine.total };
+    RIB.show = { actors: actors, judges: judges, votes: votes, order: [1, 0, 2, 3], i: 0, sub: 'start', wait: 1.2, path: null, pi: 0, pet: sp, t: 0 }; C.phase = 'judging'; C.t = 0; RIB.doll.visible = false; RIB.snap = true;
     var el = $('.rib'); if (el) el.style.background = 'linear-gradient(#1b0f3a, #5a2a6e)';
     RIB.scene.fog.color.set('#3a1d5c'); if (RIB.deco) RIB.deco.visible = false;
     RIB.renderContest(); try { auChime(); } catch (e) { /* sound is optional */ }
   };
+  /* the right-hand panel while the show runs */
+  RIB.showPanel = function () {
+    var sh = RIB.show, ai = sh.order[sh.i], a = sh.actors[ai], v = sh.votes[ai], h = '';
+    h += '<p class="rib-sub">Walk ' + (sh.i + 1) + ' of 4: ' + (a.me ? 'You' : a.n.replace('Contestant ', 'Player ')) + '</p>';
+    if (['judge', 'vote', 'players', 'back'].indexOf(sh.sub) >= 0) h += '<p class="rib-sub">The judges give</p><div class="rib-judges">' + v.j.map(function (n, i) { return '<span>Judge ' + (i + 1) + ribStars(n) + '</span>'; }).join('') + '</div>';
+    if (sh.sub === 'vote') h += '<p class="rib-blurb">Your turn! How many stars for ' + a.n.replace('Contestant ', 'Player ') + '?</p><div class="rib-seasons">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="rib-chip" data-act="ribvote" data-n="' + n + '" aria-label="' + n + ' stars">' + n + ' ★</button>'; }).join('') + '</div>';
+    if (sh.sub === 'players' || sh.sub === 'back') h += '<p class="rib-sub">The players give</p><div class="rib-judges">' + sh.actors.map(function (b, k) { return k === ai ? '' : '<span>' + (b.me ? 'You' : b.n.replace('Contestant ', 'Player ')) + ribStars(v.p[k] || 3) + '</span>'; }).join('') + '</div>';
+    if (sh.sub === 'start' || sh.sub === 'walk' || sh.sub === 'pose') h += '<p class="rib-blurb">' + (a.me ? 'Here you come! Walk the runway in your outfit.' : a.n.replace('Contestant ', 'Player ') + ' walks the runway...') + '</p>';
+    return h;
+  };
+  RIB.setSub = function (sub, wait) { var sh = RIB.show; if (!sh) return; sh.sub = sub; sh.wait = wait || 0; RIB.renderContest(); };
+  handlers.ribvote = function (b) {
+    var sh = RIB.show; if (!sh || sh.sub !== 'vote') return;
+    sh.votes[sh.order[sh.i]].p[0] = Math.max(1, Math.min(5, +b.dataset.n || 3)); RIB.setSub('players', REDUCE ? 0.3 : 1.8);
+  };
   RIB.finishContest = function () {
     var C = RIB.contest, sh = RIB.show; if (!C || !sh || C.phase !== 'judging') return;
-    var d = RIB.data, r = C.result, spots = [[0, 22, -6], [-34, 14, -6], [34, 9, -6], [-66, 0, 8]];
+    var d = RIB.data, r = C.result;
+    var rows = sh.actors.map(function (a, i) { var v = sh.votes[i], js = v.j.reduce(function (n, x) { return n + x; }, 0), ps = v.p.reduce(function (n, x) { return n + (x || 0); }, 0); return { a: a, me: a.me, n: a.n, judges: js, players: ps, total: js + ps }; });
+    /* the player wins a tie */
+    var table = rows.slice().sort(function (x, y) { return y.total - x.total || (x.me ? -1 : y.me ? 1 : 0); }), rank = table.map(function (q) { return q.me; }).indexOf(true);
+    sh.table = table.map(function (q) { return q.a; });
+    r.rank = rank; r.table = table.map(function (q) { return { me: q.me, n: q.n, total: q.total, judges: q.judges, players: q.players }; });
+    r.judges = sh.votes[0].j.slice(); r.players = sh.actors.map(function (b, k) { return k ? { n: b.n.replace('Contestant ', 'Player '), s: sh.votes[0].p[k] } : null; }).filter(Boolean);
+    var spots = [[0, 22, -6], [-34, 14, -6], [34, 9, -6], [-66, 0, 8]];
     sh.table.forEach(function (a, i) { a.tx = spots[i][0]; a.ty = spots[i][1]; a.tz = spots[i][2]; });
     if (r.rank < 3) d.medals[RIB_MEDALS[r.rank]] = Math.min(999, (d.medals[RIB_MEDALS[r.rank]] | 0) + 1);
-    var mine = r.table[r.rank].total; if (mine > (d.contests[C.c.id] | 0)) d.contests[C.c.id] = mine;
+    if (r.outfit > (d.contests[C.c.id] | 0)) d.contests[C.c.id] = r.outfit;
+    sh.judges.forEach(function (j) { j.stars.forEach(function (m) { m.visible = false; }); });
     C.phase = 'result'; RIB.addStars(1 + (r.rank < 3 ? 3 - r.rank : 0), 'contest'); ribSave(); RIB.renderContest(); try { auArrive(); } catch (e) { /* sound is optional */ }
   };
+  /* walks an actor toward a spot at a steady speed; true when it gets there */
+  function ribWalkTo(sh, a, tx, tz, dt) {
+    var p = a.doll.position, X = RIB_SHOW.x + tx, Z = RIB_SHOW.z + tz, dx = X - p.x, dz = Z - p.z, dd = Math.hypot(dx, dz), stp = 62 * dt, u = a.doll.userData, sw = Math.sin(sh.t * 11) * 0.6;
+    if (REDUCE || dd <= stp) { p.x = X; p.z = Z; return true; }
+    p.x += dx / dd * stp; p.z += dz / dd * stp; a.doll.rotation.y = Math.atan2(dx, dz);
+    if (u.legs && u.legs.length) { u.legs[0].rotation.x = sw; u.legs[1].rotation.x = -sw; } if (u.arms) { u.arms[0].rotation.x = -sw * 0.8; u.arms[1].rotation.x = sw * 0.8; }
+    return false;
+  }
+  function ribStand(a) { var u = a.doll.userData; if (u.legs && u.legs.length) { u.legs[0].rotation.x = 0; u.legs[1].rotation.x = 0; } if (u.arms) { u.arms[0].rotation.x = 0; u.arms[1].rotation.x = 0; } }
   RIB.moveShow = function (dt) {
     var sh = RIB.show, C = RIB.contest; if (!sh || !C) return;
     sh.t += dt;
-    if (C.phase === 'judging' && sh.t > (REDUCE ? 0.4 : 2.8)) RIB.finishContest();
     var k = REDUCE ? 1 : Math.min(1, dt * 3.5);
+    if (C.phase === 'judging') {
+      var ai = sh.order[sh.i], a = sh.actors[ai], v = sh.votes[ai], by = a.mermaid ? 3 : 0;
+      if (sh.wait > 0) sh.wait -= dt;
+      if (sh.sub === 'start') { if (sh.wait <= 0) { sh.path = [[0, RIB_RUN_START], [0, RIB_RUN_END]]; sh.pi = 0; RIB.setSub('walk'); } }
+      else if (sh.sub === 'walk' || sh.sub === 'back') {
+        var tgt = sh.path[sh.pi];
+        if (ribWalkTo(sh, a, tgt[0], tgt[1], dt)) {
+          sh.pi++;
+          if (sh.pi >= sh.path.length) {
+            ribStand(a);
+            if (sh.sub === 'walk') { a.doll.rotation.y = 0; RIB.setSub('pose', REDUCE ? 0.2 : 1.3); }
+            else { a.tx = a.hx; a.tz = RIB_HOME_Z; a.doll.rotation.y = 0; sh.i++; if (sh.i >= 4) { RIB.finishContest(); return; } RIB.setSub('start', REDUCE ? 0.2 : 0.8); }
+          }
+        }
+      } else if (sh.sub === 'pose') {
+        a.doll.rotation.y = REDUCE ? 0 : Math.sin(sh.t * 3) * 0.6;
+        if (sh.wait <= 0) { a.doll.rotation.y = 0; sh.judges.forEach(function (j, ji) { j.stars.forEach(function (m, mi) { m.visible = mi < v.j[ji]; }); }); try { auChime(); } catch (e) { /* sound is optional */ } RIB.setSub('judge', REDUCE ? 0.3 : 1.6); }
+      } else if (sh.sub === 'judge') { if (sh.wait <= 0) RIB.setSub(a.me ? 'players' : 'vote', a.me ? (REDUCE ? 0.3 : 1.8) : 0); }
+      else if (sh.sub === 'players') {
+        if (sh.wait <= 0) { sh.judges.forEach(function (j) { j.stars.forEach(function (m) { m.visible = false; }); }); sh.path = [[0, RIB_RUN_START], [a.hx, RIB_RUN_START - 6], [a.hx, RIB_HOME_Z]]; sh.pi = 0; RIB.setSub('back'); }
+      }
+      if (a.me && sh.pet) sh.pet.position.set(a.doll.position.x - 13, a.doll.position.y + 1, a.doll.position.z + 10);
+      sh.actors.forEach(function (b) { if (b !== a) { var q = b.doll.position; q.y += ((b.mermaid ? 3 : 0) - q.y) * k; } });
+      a.doll.position.y += (by - a.doll.position.y) * k;
+      return;
+    }
     sh.actors.forEach(function (a, i) {
       var p = a.doll.position, ty = a.ty + (a.mermaid ? 3 : 0);
       p.x += (RIB_SHOW.x + a.tx - p.x) * k; p.z += (RIB_SHOW.z + a.tz - p.z) * k; p.y += (ty - p.y) * k;
-      a.doll.rotation.y = C.phase === 'judging' && !REDUCE ? Math.sin(sh.t * 2 + i) * 0.5 : 0;
+      a.doll.rotation.y = 0;
       if (a.me && sh.pet) sh.pet.position.set(p.x - 13, p.y + 1, p.z + 10);
     });
     if (C.phase === 'result' && !sh.cheered) { sh.cheered = true; if (!REDUCE && C.result.rank < 3) { var me = sh.table[C.result.rank]; var keep = RIB.doll.position.clone(); RIB.doll.position.set(RIB_SHOW.x + me.tx, 0, RIB_SHOW.z + me.tz); RIB.sparkle(me.ty + 40); RIB.doll.position.copy(keep); } }
@@ -13436,8 +13581,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   RIB.stageCard = function (p, c, head) {
     var m = RIB.data.medals;
-    c.innerHTML = head + '<p>Enter with your doll and a pet partner. Dress for the theme!</p><div class="rib-medals"><span class="gold">Gold ' + (m.gold | 0) + '</span><span class="silver">Silver ' + (m.silver | 0) + '</span><span class="bronze">Bronze ' + (m.bronze | 0) + '</span></div><div class="rib-seasons">' +
-      RIB_CONTESTS.map(function (q) { var best = RIB.data.contests[q.id] | 0; return '<button class="rib-chip" data-act="ribcontest" data-id="' + q.id + '">' + q.n + (best ? ' (best ' + best + ')' : '') + '</button>'; }).join('') + '</div><button class="btn small rib-later" data-act="ribclose">Not now</button>';
+    c.innerHTML = head + '<p>Enter with your doll and a pet partner. Walk the runway in the theme, then the judges and the other players give you stars!</p><div class="rib-medals"><span class="gold">Gold ' + (m.gold | 0) + '</span><span class="silver">Silver ' + (m.silver | 0) + '</span><span class="bronze">Bronze ' + (m.bronze | 0) + '</span></div><div class="rib-seasons">' +
+      '<button class="rib-chip on" data-act="ribcontest" data-id="random">Surprise theme!</button>' + RIB_CONTESTS.map(function (q) { var best = RIB.data.contests[q.id] | 0; return '<button class="rib-chip" data-act="ribcontest" data-id="' + q.id + '">' + q.n + (best ? ' (best ' + best + ')' : '') + '</button>'; }).join('') + '</div><button class="btn small rib-later" data-act="ribclose">Not now</button>';
   };
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
@@ -13916,8 +14061,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         var sp2 = RIB.shop && $('#ribWard'); if (sp2) cam.setViewOffset(w, h, w < 700 ? 0 : sp2.offsetWidth / 2, w < 700 ? sp2.offsetHeight / 2 - 10 : 0, w, h); else cam.clearViewOffset();   /* keep the doll clear of the shop panel */
       }
       if (RIB.show) {   /* the show: a steady view of the stage */
-        var narrow2 = w < 700, panel = $('#ribWard'), far = narrow2 ? 285 : 170;
-        cam.position.set(RIB_SHOW.x + (narrow2 ? 8 : 10), narrow2 ? 78 : 58, RIB_SHOW.z + far); lx = RIB_SHOW.x + (narrow2 ? 8 : 10); ly = 30; lz = RIB_SHOW.z;
+        var narrow2 = w < 700, panel = $('#ribWard'), far = narrow2 ? 400 : 300;
+        cam.position.set(RIB_SHOW.x + (narrow2 ? 8 : 10), narrow2 ? 130 : 105, RIB_SHOW.z + far); lx = RIB_SHOW.x + (narrow2 ? 8 : 10); ly = 14; lz = RIB_SHOW.z + 34;
         if (panel) cam.setViewOffset(w, h, narrow2 ? 0 : panel.offsetWidth / 2, narrow2 ? panel.offsetHeight / 2 - 10 : 0, w, h);
       }
       cam.lookAt(lx, ly, lz);
