@@ -12674,7 +12674,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     'golden ticket': function () { return ribGift('goldenTicket', 10, 'A golden ticket! 10 stars for you.'); },
     rainbow: function () { ribSetMood('love'); return 'Rainbow joy! Your doll is in love with the day.'; },
     giant: function () { if (!RIB.big) handlers.ribbig(); return 'Whoa, you are a giant now! (Tiny turns it off.)'; },
-    tiny: function () { if (RIB.big) handlers.ribbig(); return 'Back to your normal size.'; },
+    tiny: function () { RIB.sizeMul = 0; if (RIB.big) handlers.ribbig(); return 'Back to your normal size.'; },
+    'super big': function () { if (RIB.big) handlers.ribbig(); RIB.sizeMul = 2.8; return 'SUPER BIG! You are huge. (Tiny puts you back to normal.)'; },
+    'super tiny': function () { if (RIB.big) handlers.ribbig(); RIB.sizeMul = 0.4; return 'Super tiny! You are teeny. (Tiny puts you back to normal.)'; },
     'super jump': function () { RIB.jumpMul = RIB.jumpMul > 1 ? 1 : 2.2; handlers.ribjump(); return RIB.jumpMul > 1 ? 'Super jump on! Press Jump. (Say it again to turn it off.)' : 'Super jump off.'; },
     twirl: function () { RIB.twirl = 1; return 'Twirl, twirl, twirl!'; },
     'let it snow': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Snow is falling in the town.'; },
@@ -14056,7 +14058,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
       RIB.doll.position.set(wx, bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
-      var bg = RIB.big ? 1.6 : 1, hopY = 0;
+      var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
       RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
@@ -14163,7 +14165,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love']];
   RIB.hop = -1;
   handlers.ribjump = function () { if (RIB.on && RIB.doll) RIB.hop = 0; };
-  handlers.ribbig = function () { if (!RIB.on) return; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
+  handlers.ribbig = function () { if (!RIB.on) return; RIB.sizeMul = 0; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
   handlers.ribmood = function () {
     if (!RIB.on) return;
     var i = 0; RIB_MOODS.forEach(function (m, k) { if (m[0] === (RIB.mood || 'normal')) i = k; });

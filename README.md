@@ -279,3 +279,5 @@ The Contest Stage now has 13 themes (the two old ones plus Princess Ball, Fairy 
 
 ### More secret codes (Ribbon's Dress Up)
 Type them in the same code box behind The Big Painting (needs a pet with the codes power). One-time star gifts: `sparkle` (2 stars), `star shower` (5), `golden ticket` (10). Fun ones that work every time: `rainbow` (doll feels in love), `giant` / `tiny` (big or normal size), `super jump` (a much higher Jump; say it again to turn off), `twirl`, `let it snow` (winter), `summer time` (summer), and `surprise` (a random mood). The word list and star amounts are placeholders for Mira. Contest bests are now saved for all 13 themes.
+
+Two more fun codes: `super big` (doll nearly three times bigger) and `super tiny` (doll less than half size). `tiny` or the Big me button puts the size back to normal.
