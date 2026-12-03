@@ -12665,6 +12665,22 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_CODES = { mermaid: { key: 'mermaid', room: 'passage', msg: 'A secret passage has opened beside the painting!' },
     'flower charmed': { key: 'flowerCharmed', room: 'room', msg: 'The secret door swings open!' },
     'ribbons dress up': { key: 'ribbonsDressUp', room: 'ribbon', msg: 'Brand-new things! A ribbon gate has appeared, and new items are in your wardrobe.' } };
+  /* fun codes: some give stars once, some do something every time. Typed in the same code box as the secret door words. */
+  function ribGift(key, n, msg) { var d = RIB.data; if (d.codes[key]) return 'You already used that one. It gave its stars.'; d.codes[key] = true; RIB.addStars(n, 'secret code'); return msg; }
+  function ribSetMood(m) { RIB.mood = m; RIB.dressDoll(); var b = $('#ribMoodBtn'); if (b) b.textContent = 'Mood: ' + (RIB_MOODS.filter(function (q) { return q[0] === m; })[0] || [0, 'Normal'])[1]; }
+  var RIB_FUN = {
+    sparkle: function () { return ribGift('sparkle', 2, 'Sparkles! 2 stars for you.'); },
+    'star shower': function () { return ribGift('starShower', 5, 'A shower of stars! 5 stars for you.'); },
+    'golden ticket': function () { return ribGift('goldenTicket', 10, 'A golden ticket! 10 stars for you.'); },
+    rainbow: function () { ribSetMood('love'); return 'Rainbow joy! Your doll is in love with the day.'; },
+    giant: function () { if (!RIB.big) handlers.ribbig(); return 'Whoa, you are a giant now! (Tiny turns it off.)'; },
+    tiny: function () { if (RIB.big) handlers.ribbig(); return 'Back to your normal size.'; },
+    'super jump': function () { RIB.jumpMul = RIB.jumpMul > 1 ? 1 : 2.2; handlers.ribjump(); return RIB.jumpMul > 1 ? 'Super jump on! Press Jump. (Say it again to turn it off.)' : 'Super jump off.'; },
+    twirl: function () { RIB.twirl = 1; return 'Twirl, twirl, twirl!'; },
+    'let it snow': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Snow is falling in the town.'; },
+    'summer time': function () { RIB.data.season = 'summer'; RIB.applySeason(); return 'Sunshine in the town.'; },
+    surprise: function () { var m = RIB_MOODS[1 + Math.floor(Math.random() * (RIB_MOODS.length - 1))]; ribSetMood(m[0]); return 'Surprise! Your doll feels ' + m[1].toLowerCase() + '.'; }
+  };
   var RIB_ROOMS = {
     town: { n: 'Ribbon Town', cx: 0, cz: 0, r: 370 },
     room: { n: 'Secret Room', cx: 3200, cz: 0, r: 260, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
@@ -12724,6 +12740,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var inp = $('#ribCode'), d = RIB.data; if (!inp || !ribPower('codes')) return;
     var word = ribNorm(inp.value), hit = Object.prototype.hasOwnProperty.call(RIB_CODES, word) ? RIB_CODES[word] : null, out;
     if (!word) out = 'Type a magic word first.';
+    else if (Object.prototype.hasOwnProperty.call(RIB_FUN, word)) { out = RIB_FUN[word](); ribSave(); RIB.sparkle(34); try { auChime(); } catch (e) { /* sound is optional */ } }
     else if (!hit) out = 'Hmm, nothing happens. Try another magic word.';
     else if (d.codes[hit.key]) out = 'That one is already open.';
     else {
@@ -13587,8 +13604,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: { mermaidChristmas: 0, firstDayAtSchool: 0 }, town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -13602,7 +13619,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       else if (typeof v === typeof d[k]) d[k] = v;
     });
     d.hero = ribCleanHero(raw.hero);
-    ['gold', 'silver', 'bronze'].forEach(function (k) { var v = d.medals[k]; d.medals[k] = v >= 0 ? Math.min(999, v | 0) : 0; }); ['mermaidChristmas', 'firstDayAtSchool'].forEach(function (k) { var v = d.contests[k]; d.contests[k] = v >= 0 ? Math.min(999, v | 0) : 0; });
+    ['gold', 'silver', 'bronze'].forEach(function (k) { var v = d.medals[k]; d.medals[k] = v >= 0 ? Math.min(999, v | 0) : 0; }); RIB_CONTESTS.map(function (q) { return q.id; }).forEach(function (k) { var v = d.contests[k]; d.contests[k] = v >= 0 ? Math.min(999, v | 0) : 0; });
     d.vip.cardOwnerName = String(d.vip.cardOwnerName || '').slice(0, 16); d.vip.expiresAt = typeof raw.vip === 'object' && raw.vip && typeof raw.vip.expiresAt === 'string' && !isNaN(Date.parse(raw.vip.expiresAt)) ? raw.vip.expiresAt : null;
     d.stars = d.stars >= 0 ? Math.min(9999, d.stars | 0) : 0; d.bits = d.bits >= 0 ? d.bits % 4 : 0; RIB_ROOMS.town.r = [0, RIB_R1, RIB_R2, RIB_R3][ribLevelOf(d.stars)];
     d.hall.coins = d.hall.coins >= 0 ? Math.min(RIB_HALL_COINS, d.hall.coins | 0) : 0; d.hall.bank = d.hall.bank >= 0 ? Math.min(RIB_HALL_STARS - 1, d.hall.bank | 0) : 0; d.hall.secs = d.hall.secs >= 0 ? Math.min(RIB_HALL_SECS, +d.hall.secs) : 0;
@@ -14040,7 +14057,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
       RIB.doll.position.set(wx, bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
       var bg = RIB.big ? 1.6 : 1, hopY = 0;
-      if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg; RIB.doll.position.y += hopY; } }
+      if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
       RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
       RIB.shadow.position.set(wx, 0.9, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
