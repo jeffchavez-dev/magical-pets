@@ -270,3 +270,6 @@ A **Mood** button next to Jump cycles your doll through Normal, Happy, Sad, Angr
 
 ### Doll modes in Ribbon's Dress Up
 The same **Jump**, **Mood** and **Big me** buttons now sit above the walking arrows in Ribbon's Dress Up (town and secret rooms). The mood changes the 3D face the same way, Big makes the doll 1.6 times bigger, and neither is saved. They are hidden while dressing or shopping.
+
+### More songs in Ribbon's Dress Up
+The Songs list now has 15 choices: Take turns, Dress to Chill, Dream, plus 12 new ones (Sunny Day, Twirl Twirl, Pink Cloud, Runway Walk, Starlight, Cupcake Parade, Moonlit Garden, Sparkle Shop, Rainy Dress-Up, Ribbon Dance, Sleepy Bunny, Fashion Show). "Take turns" now plays all of them one after another. The new tunes are built by the game from a key, a chord pattern and a rhythm, in a few styles (bouncy, slow beat, waltz). Song names are placeholders for Mira, and the tunes have only been checked for errors, not listened to.
