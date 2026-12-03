@@ -12588,12 +12588,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     'ribbons dress up': { key: 'ribbonsDressUp', room: 'ribbon', msg: 'Brand-new things! A ribbon gate has appeared, and new items are in your wardrobe.' } };
   var RIB_ROOMS = {
     town: { n: 'Ribbon Town', cx: 0, cz: 0, r: 370 },
-    room: { n: 'Secret Room', cx: 3200, cz: 0, r: 150, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
-    passage: { n: 'Secret Passage Room', cx: 0, cz: 3200, r: 150, code: 'mermaid', sky: ['#06304a', '#1f8f9e'], fog: '#17707f', floor: '#7fd0c8', wall: '#1c5a72' },
-    sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 260, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
-    grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 120, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
-    vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 150, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
-    ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 150, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
+    room: { n: 'Secret Room', cx: 3200, cz: 0, r: 260, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
+    passage: { n: 'Secret Passage Room', cx: 0, cz: 3200, r: 260, code: 'mermaid', sky: ['#06304a', '#1f8f9e'], fog: '#17707f', floor: '#7fd0c8', wall: '#1c5a72' },
+    sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 420, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
+    grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 200, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
+    vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 260, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
+    ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 260, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
   /* spaces, capitals and the apostrophe in "Ribbon's" do not matter */
   function ribNorm(t) { return String(t || '').toLowerCase().replace(/['’‘`]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -12708,14 +12708,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var wall = new TH.Mesh(new TH.CylinderGeometry(A.r + 14, A.r + 14, 110, 40, 1, true), new TH.MeshLambertMaterial({ color: A.wall, side: TH.BackSide })); wall.position.y = 55; g.add(wall);
       var pad = mesh(new TH.RingGeometry(20, 28, 36), '#7fe8ff', 0, 0.6, 0); pad.rotation.x = -Math.PI / 2; pad.material = new TH.MeshBasicMaterial({ color: '#7fe8ff' });
       var pad2 = mesh(new TH.CircleGeometry(18, 28), '#dffaff', 0, 0.5, 0); pad2.rotation.x = -Math.PI / 2;
-      for (i = 0; i < 12; i++) {
-        var a = i / 12 * 6.283, x = Math.cos(a) * (A.r - 8), z = Math.sin(a) * (A.r - 8), first = g.children.length;
+      var NR = Math.round(12 * A.r / 150), ringPts = [];
+      for (i = 0; i < NR; i++) ringPts.push([i / NR * 6.283, A.r - 8]);
+      if (id !== 'sea') for (i = 0; i < NR / 2; i++) ringPts.push([(i + 0.5) / (NR / 2) * 6.283, (A.r - 8) * 0.6]);   /* a second, inner ring so the bigger room is not empty */
+      for (i = 0; i < ringPts.length; i++) {
+        var a = ringPts[i][0], x = Math.cos(a) * ringPts[i][1], z = Math.sin(a) * ringPts[i][1], first = g.children.length;
         if (id === 'room') { if (i % 2) { cyl(3, 4, 34, '#d9a83a', x, 17, z); var fl = ball(5, '#ffd34e', x, 39, z); fl.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); } else { box(30, 52, 12, '#8a5a3a', x, 26, z).rotation.y = -a + Math.PI / 2; ball(6, ['#ff5c7a', '#4fb3ec', '#9be37f'][i % 3], x, 58, z); } }
         else if (id === 'passage') { if (i % 2) { var rk = ball(18 + (i % 3) * 5, '#2f7f8f', x, 10, z); rk.scale.y = 1.4; } else { var sh = ball(11, i % 4 ? '#ff9ec4' : '#ffd9a8', x, 7, z); sh.scale.set(1.2, 0.7, 1); ball(4, '#ffffff', x, 15, z); } mesh(new TH.ConeGeometry(4, 30 + (i % 4) * 8, 6), '#3fbf8a', x * 0.9, 15, z * 0.9); }
         else if (id === 'sea') { var cc = ['#ff7eb6', '#ff9a5c', '#b388ff', '#ffd86b'][i % 4]; if (i % 2) { var rk2 = ball(22 + (i % 3) * 6, '#3a7f9a', x, 12, z); rk2.scale.y = 1.3; } else { for (var k = 0; k < 3; k++) mesh(new TH.ConeGeometry(5, 34 + k * 10, 6), cc, x + (k - 1) * 9, 17 + k * 5, z + (k % 2) * 6); } mesh(new TH.ConeGeometry(3, 46, 5), '#2fbf7a', x * 0.92, 23, z * 0.92); }
         else if (id === 'grotto') { cyl(5, 6, 40 + (i % 3) * 12, '#ffe0f1', x, 20 + (i % 3) * 6, z); var gp = ball(7, '#ffffff', x, 48 + (i % 3) * 12, z); gp.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); }
         else if (id === 'vip') { cyl(5, 5, 70, '#fff4d8', x, 35, z); cyl(7, 7, 4, '#ffd34e', x, 72, z); if (i % 2) mesh(new TH.OctahedronGeometry(6), '#ffd34e', x, 82, z); else ball(5, '#ff7eb6', x, 79, z); }
-        else { cyl(4, 4, 60, '#ffffff', x, 30, z); [-1, 1].forEach(function (q) { var c = mesh(new TH.ConeGeometry(8, 16, 10), '#ff4f9a', x + q * 8, 66, z); c.rotation.z = q * Math.PI / 2; }); ball(4.5, '#ffd34e', x, 66, z); if (i % 3 === 0) { box(20, 18, 20, ['#8a4de0', '#4fb3ec', '#ffd34e', '#ff7eb6'][i / 3], x * 0.8, 9, z * 0.8); box(21, 19, 4, '#ffffff', x * 0.8, 9, z * 0.8); } }
+        else { cyl(4, 4, 60, '#ffffff', x, 30, z); [-1, 1].forEach(function (q) { var c = mesh(new TH.ConeGeometry(8, 16, 10), '#ff4f9a', x + q * 8, 66, z); c.rotation.z = q * Math.PI / 2; }); ball(4.5, '#ffd34e', x, 66, z); if (i % 3 === 0) { box(20, 18, 20, ['#8a4de0', '#4fb3ec', '#ffd34e', '#ff7eb6'][(i / 3) % 4], x * 0.8, 9, z * 0.8); box(21, 19, 4, '#ffffff', x * 0.8, 9, z * 0.8); } }
         RIB.ring.push({ room: id, x: x, z: z, m: g.children.slice(first) });
       }
       if (id === 'vip') {
@@ -12739,15 +12742,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id === 'passage') { var pool = mesh(new TH.CircleGeometry(40, 32), '#4fd8ff', -62, 0.4, -50); pool.rotation.x = -Math.PI / 2; for (i = 0; i < 14; i++) ball(2 + (i % 3), '#dffaff', -62 + Math.sin(i * 2.1) * 30, 8 + i * 6, -50 + Math.cos(i * 1.7) * 30); }
       if (id === 'sea') {
         var S2 = RIB.sea = { fish: [], bubbles: [], pearls: [], got: 0 };
-        for (i = 0; i < 26; i++) { var aa = i * 2.4, rr = 50 + (i * 53 % 170), px = Math.cos(aa) * rr, pz = Math.sin(aa) * rr; if (i % 3) mesh(new TH.ConeGeometry(2.6, 18 + (i % 4) * 6, 5), '#2fbf7a', px, 9 + (i % 4) * 3, pz); else ball(5 + i % 3, ['#ff7eb6', '#b388ff', '#ff9a5c'][i % 3], px, 4, pz); }
+        for (i = 0; i < 44; i++) { var aa = i * 2.4, rr = 50 + (i * 53 % 330), px = Math.cos(aa) * rr, pz = Math.sin(aa) * rr; if (i % 3) mesh(new TH.ConeGeometry(2.6, 18 + (i % 4) * 6, 5), '#2fbf7a', px, 9 + (i % 4) * 3, pz); else ball(5 + i % 3, ['#ff7eb6', '#b388ff', '#ff9a5c'][i % 3], px, 4, pz); }
         box(34, 18, 22, '#8a5a3a', 90, 9, -120); box(36, 6, 24, '#d9a83a', 90, 20, -120); for (i = 0; i < 5; i++) ball(3, '#ffd34e', 82 + i * 4, 24 + i % 2, -120 + (i % 3) * 3);
         for (i = 0; i < 14; i++) {
           var fg = new TH.Group(), fc = ['#ffb347', '#ff6b8a', '#7fe8ff', '#ffe14d', '#b388ff'][i % 5], bd = new TH.Mesh(new TH.IcosahedronGeometry(6, 1), mat(fc)); bd.scale.set(1.6, 1, 0.6); fg.add(bd);
           var tl = new TH.Mesh(new TH.ConeGeometry(5, 9, 4), mat(fc)); tl.rotation.z = Math.PI / 2; tl.position.x = -11; fg.add(tl); g.add(fg);
-          S2.fish.push({ g: fg, a: i * 0.9, R: 60 + (i * 41 % 160), y: 18 + (i * 17 % 60), sp: 0.25 + (i % 4) * 0.07, dir: i % 2 ? 1 : -1 });
+          S2.fish.push({ g: fg, a: i * 0.9, R: 60 + (i * 41 % 300), y: 18 + (i * 17 % 60), sp: 0.25 + (i % 4) * 0.07, dir: i % 2 ? 1 : -1 });
         }
-        for (i = 0; i < 16; i++) { var bb = ball(2 + i % 3, '#dffaff', 0, 0, 0); bb.material = new TH.MeshBasicMaterial({ color: '#dffaff', transparent: true, opacity: 0.6 }); S2.bubbles.push({ m: bb, x: Math.cos(i * 1.9) * (40 + i * 11 % 150), z: Math.sin(i * 1.9) * (40 + i * 11 % 150), p: i / 16 }); }
-        for (i = 0; i < 6; i++) { var pa = i / 6 * 6.283 + 0.4, pr = 90 + (i % 3) * 45, pm = ball(5, '#fff4fb', Math.cos(pa) * pr, 24, Math.sin(pa) * pr); pm.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); S2.pearls.push({ m: pm, x: Math.cos(pa) * pr, z: Math.sin(pa) * pr, on: true }); }
+        for (i = 0; i < 16; i++) { var bb = ball(2 + i % 3, '#dffaff', 0, 0, 0); bb.material = new TH.MeshBasicMaterial({ color: '#dffaff', transparent: true, opacity: 0.6 }); S2.bubbles.push({ m: bb, x: Math.cos(i * 1.9) * (40 + i * 11 % 300), z: Math.sin(i * 1.9) * (40 + i * 11 % 300), p: i / 16 }); }
+        for (i = 0; i < 6; i++) { var pa = i / 6 * 6.283 + 0.4, pr = 110 + (i % 3) * 95, pm = ball(5, '#fff4fb', Math.cos(pa) * pr, 24, Math.sin(pa) * pr); pm.material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); S2.pearls.push({ m: pm, x: Math.cos(pa) * pr, z: Math.sin(pa) * pr, on: true }); }
       }
       if (id === 'grotto') { var gs = ball(34, '#ffb3d6', 0, 22, -70); gs.scale.set(1.5, 0.8, 1); ball(14, '#ffffff', 0, 30, -62).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); for (i = 0; i < 10; i++) ball(2.4, '#fff4fb', Math.cos(i * 1.3) * 60, 6 + i * 7, Math.sin(i * 1.3) * 60 - 10).material = new TH.MeshBasicMaterial({ color: '#fff4fb' }); }
       if (id === 'sea') { var sd = RIB.sea.door = mesh(new TH.SphereGeometry(16, 14, 10), '#ff7eb6', 116, 16, -128); sd.scale.set(1, 1.2, 0.35); ball(5, '#ffffff', 116, 18, -125).material = new TH.MeshBasicMaterial({ color: '#ffffff' }); RIB.sea.door.userData.knob = g.children[g.children.length - 1];

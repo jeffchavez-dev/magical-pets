@@ -259,3 +259,5 @@ Random names, other languages and Mira's playtest are still to come.
 **Gifts in the Secret Room.** Three wrapped gifts sit in Ribbon's Secret Room (the one the `flower charmed` code opens): a gold one with a **crown**, a pink one with a **wand** and a blue one with **wings**. Walk up to a gift to open it; that kind of item then shows in the wardrobe's **New!** tab (one gift = one kind; the crown gift shows Crown only, and so on). The `ribbons dress up` code still unlocks all three kinds at once. Opened gifts stay opened.
 
 Once the `mermaid` code is entered, a **Secret Sea** button joins the place buttons on the left in Ribbon Town and takes you straight to the sea (no need to walk to the passage and pool first). The Secret Sea button also stays on screen inside the secret rooms (next to Back to town), so you can jump to the sea from anywhere in Ribbon.
+
+The secret rooms are bigger: the Secret Room, Passage Room, VIP Room and Ribbon Room are about 1.7 times wider, the Pearl Grotto 1.7 times and the Secret Sea 1.6 times, with extra decorations so they are not empty.
