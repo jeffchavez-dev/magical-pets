@@ -309,3 +309,9 @@ The Wardrobe Shop in Ribbon Town is now much bigger. Walk up to the door and thr
 - You can only go up and down by the stairs: the edges of the deck and the sides of the stairs stop you, like a railing.
 
 In Magical Pets, your house already has stairs and a second floor: build the Stairs and Upper floor pieces and walk into the stairs inside your house.
+
+### What is on the secret Sky Deck
+
+- **Deck closet:** every dress and fancy thing to try on, VIP ones too. VIP things only stay on while you are up there.
+- **Music box:** pick any song and see the words.
+- **Gift box:** one free gift a day: 3 stars, 3 flowers, 3 poisons and 5 coins.

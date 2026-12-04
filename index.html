@@ -12770,7 +12770,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
-    if (c.skyDeck) list.push({ id: 'deck', n: 'Sky Deck', fx: 0, fz: 290, col: '#ff5fa2' });
+    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Deck closet', fx: -48, fz: 296, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 0, fz: 296, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 48, fz: 296, col: '#ffd34e' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12797,7 +12797,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     } else if (p.id === 'contest') { if (!RIB.r) return false; RIB.stageCard(p, c, head); }
     else if (p.id === 'vip') RIB.vipCard(p, c, head);
     else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
-    else if (p.id === 'deck') c.innerHTML = head + '<p>The secret Sky Deck! You can see the whole town from here.</p>' + btn('ribclose', 'Okay');
+    else if (p.id === 'deckcloset') c.innerHTML = head + '<p>The secret Sky Deck closet: every dress and fancy thing is here to try on, VIP ones too! VIP things only stay on while you are up here.</p>' + btn('ribdeckdress', 'Try everything on') + later;
+    else if (p.id === 'decksongs') c.innerHTML = head + '<p>A music box for the whole town. Pick any song and sing along with the words.</p>' + btn('ribsongs', 'Pick a song') + later;
+    else if (p.id === 'deckgift') c.innerHTML = head + (d.deckDay === ribToday() ? '<p>The gift box is empty. A new gift comes every day: come back tomorrow!</p>' + btn('ribclose', 'Okay') : '<p>A gift for you from the sky! A new one comes every day.</p>' + btn('ribdeckgift', 'Open the gift') + later);
     else if (p.id === 'wardmirror') c.innerHTML = head + '<p>Upstairs, the best dresses and a big mirror. Try on anything you like!</p>' + btn('ribdress', 'Dress up') + later;
     else if (p.id === 'wardexit') c.innerHTML = head + '<p>Ready to go back out into town?</p>' + btn('ribenter', 'Leave the shop', ' data-to="town"') + later;
     else if (p.id === 'vipcloset') c.innerHTML = head + '<p>All the VIP things are yours to try.</p>' + btn('ribdress', 'Dress up') + later;
@@ -12883,6 +12885,19 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (k % 3 === 0) [-1, 1].forEach(function (sd) { var ox = q.sx + dx * t0 + nx * sd * (q.w / 2 + 2), oz = q.sz + dz * t0 + nz * sd * (q.w / 2 + 2); add(new TH.CylinderGeometry(1.4, 1.4, 16, 6), '#d9a83a', ox, hh + 8, oz); add(new TH.SphereGeometry(2.6, 8, 6), '#ffd34e', ox, hh + 17, oz); });
       }
     });
+  };
+  function ribToday() { return new Date().toISOString().slice(0, 10); }
+  /* things standing on the secret Sky Deck: a closet, a music box and a gift box */
+  RIB.buildDeckProps = function (mat) {
+    var TH = THREE, g = RIB.deckG; if (!g) return;
+    function add(geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; }
+    var Y = 64;
+    add(new TH.BoxGeometry(40, 46, 10), '#ff9ec9', -48, Y + 23, 318); add(new TH.BoxGeometry(34, 40, 2), '#fff0f7', -48, Y + 23, 313);
+    ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { add(new TH.ConeGeometry(5, 22, 10), c, -60 + k * 8, Y + 22, 311); add(new TH.SphereGeometry(2.2, 8, 6), '#ffd9c2', -60 + k * 8, Y + 35, 311); });
+    add(new TH.CylinderGeometry(12, 14, 14, 16), '#b388ff', 0, Y + 7, 316); add(new TH.CylinderGeometry(10, 10, 3, 16), '#ffd34e', 0, Y + 15, 316); add(new TH.SphereGeometry(6, 10, 8), '#ffffff', 0, Y + 24, 316);
+    [-1, 1].forEach(function (q) { add(new TH.SphereGeometry(3, 8, 6), '#ff5fa2', q * 12, Y + 32, 316); add(new TH.CylinderGeometry(0.8, 0.8, 12, 5), '#ffd34e', q * 14, Y + 26, 316); });
+    add(new TH.BoxGeometry(24, 16, 24), '#ffd34e', 48, Y + 8, 316); add(new TH.BoxGeometry(26, 4, 26), '#ffffff', 48, Y + 17, 316); add(new TH.BoxGeometry(5, 16.5, 24.5), '#ff5fa2', 48, Y + 8, 316); add(new TH.BoxGeometry(24.5, 16.5, 5), '#ff5fa2', 48, Y + 8, 316);
+    [-1, 1].forEach(function (q) { var b = add(new TH.SphereGeometry(5, 10, 8), '#ff5fa2', 48 + q * 5, Y + 22, 316); b.scale.set(1, 0.6, 0.6); });
   };
   /* the three secret rooms, built far from town */
   RIB.buildRooms = function (mat) {
@@ -13714,7 +13729,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -13902,7 +13917,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.renderWard(); var wp = $('#ribWard'); if (wp) { wp.classList.add('fresh'); setTimeout(function () { wp.classList.remove('fresh'); }, 400); } ribSave();
   };
   RIB.closeWard = function () {
-    if (!RIB.ward) return;
+    if (!RIB.ward) return; RIB.deckVip = false;
     var back = RIB.ward.back;
     RIB.ward = null; RIB.w = 0; RIB.snap = true;
     var el = $('.rib'); if (el) el.classList.remove('dressing');
@@ -13920,7 +13935,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     } else {
       html = RIB_FIELDS.filter(function (f) { return f.tab === W.tab && (!f.mermaid || h.body === 'mermaid') && (f.tab !== 'bonus' || ribBonusOpen(f.k)); }).map(function (f) {
         return '<div class="rib-row"><span>' + f.t + '</span><div>' + (f.cols || f.names).map(function (o, i) {
-          var v = f.vals ? f.vals[i] : i, on = h[f.k] === v, vip = ribIsVipPick(f, i), mark = vip ? ' vip' + (ribVip() ? '' : ' locked') : '';
+          var v = f.vals ? f.vals[i] : i, on = h[f.k] === v, vip = ribIsVipPick(f, i), mark = vip ? ' vip' + (ribVip() || RIB.deckVip ? '' : ' locked') : '';
           return f.cols ? '<button class="rib-sw' + (on ? ' on' : '') + mark + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" style="background:' + o + '" aria-pressed="' + on + '" aria-label="' + f.t + ' ' + (i + 1) + (vip ? ', VIP' : '') + '"></button>' : '<button class="rib-chip' + (on ? ' on' : '') + mark + '" data-act="ribpick" data-k="' + f.k + '" data-v="' + i + '" aria-pressed="' + on + '">' + o + (vip ? ' <em>VIP</em>' : '') + '</button>';
         }).join('') + '</div></div>';
       }).join('');
@@ -13932,7 +13947,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   RIB.pick = function (k, i) {
     var f = RIB_FIELDS.filter(function (q) { return q.k === k; })[0]; if (!f || !RIB.ward) return;
-    if (ribIsVipPick(f, i) && !ribVip()) { RIB.ward.msg = 'That one is VIP. Get a free card at the VIP Desk.'; return RIB.renderWard(); }
+    if (ribIsVipPick(f, i) && !ribVip() && !RIB.deckVip) { RIB.ward.msg = 'That one is VIP. Get a free card at the VIP Desk.'; return RIB.renderWard(); }
     RIB.data.hero[k] = f.vals ? f.vals[i] : i; RIB.ward.msg = ''; RIB.ward.sure = null;
     RIB.dressDoll(); if (!REDUCE) RIB.twirl = 1; RIB.renderWard(); ribSave();
   };
@@ -14126,7 +14141,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var hole = mesh(new TH.CircleGeometry(21, 28), w[3], 0, 22, -1, g); hole.material = new TH.MeshBasicMaterial({ color: w[3], side: TH.DoubleSide });
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
-    RIB.buildRooms(mat); RIB.deckG = null; RIB.buildLifts(mat); if (RIB.deckG) RIB.deckG.visible = !!RIB.data.codes.skyDeck; RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
+    RIB.buildRooms(mat); RIB.deckG = null; RIB.buildLifts(mat); RIB.buildDeckProps(mat); if (RIB.deckG) RIB.deckG.visible = !!RIB.data.codes.skyDeck; RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
     RIB.doll = ribDoll(RIB.liveHero(), mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
@@ -14183,7 +14198,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var cx = wx - Math.sin(t.cam) * 150, cz = wz + Math.cos(t.cam) * 150, cy = 82 + gy, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
       var lx = wx + Math.sin(t.cam) * 40, ly = 36 + gy, lz = wz - Math.cos(t.cam) * 40;
-      RIB.vipTick += dt; if (RIB.vipTick > 2) { RIB.vipTick = 0; if (!ribVip()) RIB.checkVip(); }
+      RIB.vipTick += dt; if (RIB.vipTick > 2) { RIB.vipTick = 0; if (!ribVip() && !RIB.deckVip) RIB.checkVip(); }
       if (RIB.ward) {
         /* the camera comes round to face the doll; closer for hair, jewels and face. The doll sits clear of the wardrobe panel. */
         var close = RIB.ward.tab === 'face' || RIB.ward.tab === 'jewels' || RIB.ward.tab === 'hair', narrow = w < 700, dist = close ? 62 : narrow ? 128 : 105;
@@ -14251,7 +14266,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribgo = function (b) { RIB.jump(b.dataset.p); };
   handlers.ribchest = function () { if (RIB.on) RIB.openChest(); };
   handlers.ribclose = function () { RIB.card(null); };
-  handlers.ribdress = function () { RIB.openWard(); };
+  handlers.ribdress = function () { RIB.deckVip = false; RIB.openWard(); };
+  handlers.ribdeckdress = function () { RIB.openWard(); RIB.deckVip = true; RIB.renderWard(); };
+  handlers.ribdeckgift = function () {
+    var d = RIB.data; if (!RIB.on || d.deckDay === ribToday()) return;
+    d.deckDay = ribToday(); d.inv.flowers = Math.min(99, d.inv.flowers + 3); d.inv.poisons = Math.min(99, d.inv.poisons + 3); d.coins = Math.min(99999, d.coins + 5); RIB.addStars(3, 'Sky Deck gift');
+    RIB.sparkle(34); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('A gift! 3 stars, 3 flowers, 3 poisons and 5 coins.', 3600); ribSave(); RIB.quiet = null; RIB.card(null);
+  };
   handlers.ribcontest = function (b) { if (RIB.on) RIB.openContest(b.dataset.id); };
   handlers.ribpartner = function (b) { if (!RIB.contest) return; RIB.contest.pet = RIB.contest.pet === b.dataset.id ? null : b.dataset.id; RIB.renderContest(); };
   handlers.ribchange = function () { if (RIB.contest) RIB.openWard(); };
