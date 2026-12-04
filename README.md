@@ -315,3 +315,7 @@ In Magical Pets, your house already has stairs and a second floor: build the Sta
 - **Deck closet:** every dress and fancy thing to try on, VIP ones too. VIP things only stay on while you are up there.
 - **Music box:** pick any song and see the words.
 - **Gift box:** one free gift a day: 3 stars, 3 flowers, 3 poisons and 5 coins.
+
+### Sky Deck is back, outside and higher
+
+The magic word **sky deck** now opens two secret places: the purple stairs up to the balcony inside the Wardrobe Shop (200 high), and a very tall pink staircase outside in town, behind your starting spot, up to the **Sky Deck** (380 high, higher than the balcony). Both have the closet, music box and gift box. There is only one free gift a day, shared between them.
