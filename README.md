@@ -335,3 +335,7 @@ The magic word **sky deck** now opens two secret places: the purple stairs up to
 ## Map
 
 Press **Map** (the first button above the walk pad) to see a map from above. It shows the place you are in, where you stand (the pink arrow points the way you face), and every place you can go to. Tap a place on the map to go straight there. The top of the map is north. When the Sky Deck is open, the town map has two views: **On the ground** and **Up in the sky** (the deck, Cloud Garden, Star Roof and Rainbow Top, with their heights). The Wardrobe Shop and the secret rooms have maps too.
+
+### Bigger high places, and the Star Hall
+
+All the high places are bigger now: the Sky Deck is 260 by 200, the Cloud Garden 320 by 300, the Star Roof 200 by 200, the Rainbow Top 160 by 180, and the balcony and the Wardrobe Shop upstairs are bigger too (the shop room itself is bigger). The Sky Deck had been built on the same spot as the Star Hall, which appears when the town reaches level 3. The whole Sky Deck complex is now moved to the south-east, well clear of the Star Hall: its tall stairs start about 285 steps south of the fountain, next to the Contest Stage side. Use the Map to find the stairs.
