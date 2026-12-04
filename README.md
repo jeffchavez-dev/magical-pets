@@ -331,3 +331,7 @@ The magic word **sky deck** now opens two secret places: the purple stairs up to
 
 - **Star Roof:** stairs on the left side of the Sky Deck climb to the Star Roof (560 high, the highest place in the game), with a big spinning golden star.
 - **Rainbow Top:** stairs at the far end of the Cloud Garden climb to the Rainbow Top (520 high), with a little bird house.
+
+## Map
+
+Press **Map** (the first button above the walk pad) to see a map from above. It shows the place you are in, where you stand (the pink arrow points the way you face), and every place you can go to. Tap a place on the map to go straight there. The top of the map is north. When the Sky Deck is open, the town map has two views: **On the ground** and **Up in the sky** (the deck, Cloud Garden, Star Roof and Rainbow Top, with their heights). The Wardrobe Shop and the secret rooms have maps too.

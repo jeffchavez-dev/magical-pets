@@ -313,6 +313,12 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 @keyframes lyricPop { from { transform: translateX(-50%) scale(.85); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
 .rib-words { max-height: 150px; overflow: auto; text-align: left; margin: 8px 0; font-size: 14px; line-height: 1.4; }
 .rib-words p { margin: 6px 0; }
+.rib-map { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: rgba(58,20,80,.55); }
+.rib-map > div { background: #fff; border-radius: 22px; padding: 12px 14px 14px; text-align: center; box-shadow: 0 10px 30px rgba(58,20,80,.4); max-width: calc(100% - 16px); }
+.rib-map b { display: block; font: 800 18px var(--font-display); color: #3a1450; margin-bottom: 4px; }
+.rib-map svg { width: min(86vw, 66vh); height: min(86vw, 66vh); display: block; margin: 0 auto 8px; background: #fff7fb; border-radius: 14px; }
+.rib-map svg [data-act] { cursor: pointer; }
+.rib-map p { margin: 0 0 8px; font-size: 13px; color: #6b4a80; }
 .rib-toast { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); z-index: 6; padding: 8px 16px; border-radius: 999px; background: #fff; color: #3a1450; font: 700 18px var(--font-display); box-shadow: 0 6px 18px rgba(58,20,80,.3); pointer-events: none; }
 .rib-shoph { margin: 0; font: 700 20px var(--font-display); text-align: center; }
 .rib-sub { margin: 8px 0 6px; font: 700 13px var(--font-display); color: #8a4de0; }
@@ -12743,22 +12749,22 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
      Where you stand is lifted to match. You can only change height a little at a time, so the only way up is the stairs. */
   var RIB_LIFTS = [
     { a: 'wardrobe', k: 'ramp', sx: 0, sz: -25, ex: 0, ez: -100, w: 56, h0: 0, h1: 60, c: ['#ffffff', '#ff9ec9'] },
-    { a: 'wardrobe', k: 'box', x0: -115, x1: 115, z0: -185, z1: -100, h: 60, c: ['#fff0f7', '#ff5fa2'] },
+    { a: 'wardrobe', n: 'Upstairs', k: 'box', x0: -115, x1: 115, z0: -185, z1: -100, h: 60, c: ['#fff0f7', '#ff5fa2'] },
     /* the Sky Deck outside, even higher than the balcony. Also opened by the magic word. */
     { a: 'town', s: 'skyDeck', k: 'ramp', sx: 0, sz: 170, ex: 0, ez: 570, w: 70, h0: 0, h1: 380, c: ['#ffffff', '#ffc2dd'] },
-    { a: 'town', s: 'skyDeck', k: 'box', x0: -100, x1: 100, z0: 570, z1: 680, h: 380, c: ['#ffe9a8', '#ff5fa2'] },
+    { a: 'town', n: 'Sky Deck', s: 'skyDeck', k: 'box', x0: -100, x1: 100, z0: 570, z1: 680, h: 380, c: ['#ffe9a8', '#ff5fa2'] },
     /* more on the Sky Deck: a slide down, a bridge to the Cloud Garden, and the garden */
     { a: 'town', s: 'skyDeck', k: 'ramp', slide: true, sx: 140, sz: 600, ex: 140, ez: 170, w: 40, h0: 380, h1: 0, c: ['#b388ff', '#b388ff'] },
     { a: 'town', s: 'skyDeck', k: 'box', x0: 100, x1: 250, z0: 615, z1: 655, h: 380, c: ['#fff0f7', '#ff9ec9'] },
-    { a: 'town', s: 'skyDeck', k: 'box', x0: 250, x1: 420, z0: 560, z1: 720, h: 380, c: ['#dff6ff', '#7ccf6a'] },
+    { a: 'town', n: 'Cloud Garden', s: 'skyDeck', k: 'box', x0: 250, x1: 420, z0: 560, z1: 720, h: 380, c: ['#dff6ff', '#7ccf6a'] },
     /* more stairs: from the deck up to the Star Roof, and from the Cloud Garden up to the Rainbow Top */
     { a: 'town', s: 'skyDeck', k: 'ramp', sx: -100, sz: 625, ex: -300, ez: 625, w: 50, h0: 380, h1: 560, c: ['#ffffff', '#ffd34e'] },
-    { a: 'town', s: 'skyDeck', k: 'box', x0: -400, x1: -300, z0: 575, z1: 675, h: 560, c: ['#fff4c2', '#ffd34e'] },
+    { a: 'town', n: 'Star Roof', s: 'skyDeck', k: 'box', x0: -400, x1: -300, z0: 575, z1: 675, h: 560, c: ['#fff4c2', '#ffd34e'] },
     { a: 'town', s: 'skyDeck', k: 'ramp', sx: 420, sz: 640, ex: 560, ez: 640, w: 50, h0: 380, h1: 520, c: ['#ffffff', '#4fb3ec'] },
-    { a: 'town', s: 'skyDeck', k: 'box', x0: 560, x1: 650, z0: 595, z1: 685, h: 520, c: ['#dff6ff', '#4fb3ec'] },
+    { a: 'town', n: 'Rainbow Top', s: 'skyDeck', k: 'box', x0: 560, x1: 650, z0: 595, z1: 685, h: 520, c: ['#dff6ff', '#4fb3ec'] },
     /* the secret stairs in the Wardrobe Shop, up to the secret balcony. They only appear after the magic word. */
     { a: 'wardrobe', s: 'skyDeck', k: 'ramp', sx: -220, sz: 110, ex: -220, ez: -140, w: 70, h0: 0, h1: 200, c: ['#ffffff', '#b388ff'] },
-    { a: 'wardrobe', s: 'skyDeck', k: 'box', x0: -290, x1: -150, z0: -210, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
+    { a: 'wardrobe', n: 'Secret balcony', s: 'skyDeck', k: 'box', x0: -290, x1: -150, z0: -210, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
   ];
   function ribGround(a, x, z) {
     var h = 0;
@@ -13809,7 +13815,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-lyric" id="ribLyric" aria-live="off"></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribjump">Jump</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribjump">Jump</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
   };
@@ -14311,6 +14317,41 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribgo = function (b) { RIB.jump(b.dataset.p); };
   handlers.ribchest = function () { if (RIB.on) RIB.openChest(); };
   handlers.ribclose = function () { RIB.card(null); };
+  /* the map: a view from above of where you are, with the places you can go to. Tap a place to go there. */
+  RIB.mapOpen = function () {
+    var el = $('.rib'); if (!el || !RIB.on || RIB.travelling) return; handlers.ribmapclose();
+    var t = RIB.data.town, ar = ribArea(), a = t.area, c = RIB.data.codes, places = ribPlaces(), lifts = RIB_LIFTS.filter(function (q) { return q.a === a && (!q.s || c[q.s]); }), r = ar.r;
+    var split = a === 'town' && !!c.skyDeck, sky = split && (RIB.mapView === 'sky' || (RIB.mapView == null && RIB.gy > 20)), onSky = RIB.gy > 20;
+    if (split) { places = places.filter(function (q) { return (q.id.indexOf('deck') === 0) === sky; }); if (!sky) { lifts = []; places.push({ id: '_stairs', n: 'Stairs to the Sky Deck', fx: 0, fz: 235, col: '#ff9ec9' }); } }
+    var x0 = sky ? 1e9 : -r, x1 = sky ? -1e9 : r, z0 = sky ? 1e9 : -r, z1 = sky ? -1e9 : r;
+    if (sky) lifts = lifts.filter(function (q) { return !(q.k === 'ramp' && (q.slide || q.h0 === 0)); });   /* the long climb and the slide are not drawn up here */
+    lifts.forEach(function (q) { var xs = q.k === 'box' ? [q.x0, q.x1] : [q.sx, q.ex], zs = q.k === 'box' ? [q.z0, q.z1] : [q.sz, q.ez]; x0 = Math.min(x0, xs[0], xs[1]); x1 = Math.max(x1, xs[0], xs[1]); z0 = Math.min(z0, zs[0], zs[1]); z1 = Math.max(z1, zs[0], zs[1]); });
+    var pad = 50, w = x1 - x0 + pad * 2, h = z1 - z0 + pad * 2, side = Math.max(w, h), vb = [x0 - pad, z0 - pad, w, h], fs = side / 30, o = '';
+    if (!sky) o += '<circle cx="0" cy="0" r="' + r + '" fill="#ffe3ef" stroke="#ff9ec4" stroke-width="' + fs / 5 + '"/>';
+    if (a === 'town' && !sky) o += '<circle cx="0" cy="0" r="' + fs * 1.6 + '" fill="#bfeaff" stroke="#7fd8ff" stroke-width="' + fs / 6 + '"/>';
+    lifts.forEach(function (q) {
+      if (q.k === 'box') o += '<rect x="' + q.x0 + '" y="' + q.z0 + '" width="' + (q.x1 - q.x0) + '" height="' + (q.z1 - q.z0) + '" rx="' + fs / 3 + '" fill="' + q.c[1] + '" opacity=".85"/><text x="' + (q.x0 + q.x1) / 2 + '" y="' + (q.z0 - fs * 0.5) + '" text-anchor="middle" font-size="' + fs * 0.62 + '" font-weight="800" fill="#3a1450">' + esc(q.n || '') + ' ' + q.h + '</text>';
+      else if (!q.slide) o += '<line x1="' + q.sx + '" y1="' + q.sz + '" x2="' + q.ex + '" y2="' + q.ez + '" stroke="' + q.c[1] + '" stroke-width="' + q.w * 0.8 + '" stroke-linecap="butt" opacity=".6"/><line x1="' + q.sx + '" y1="' + q.sz + '" x2="' + q.ex + '" y2="' + q.ez + '" stroke="#fff" stroke-width="' + fs / 4 + '" stroke-dasharray="' + fs / 2 + ' ' + fs / 2 + '"/>';
+      else o += '<line x1="' + q.sx + '" y1="' + q.sz + '" x2="' + q.ex + '" y2="' + q.ez + '" stroke="#b388ff" stroke-width="' + q.w * 0.5 + '" opacity=".7"/>';
+    });
+    places.forEach(function (p, pi) {
+      var lab = esc(p.n), big = fs * 0.95, ly = sky && pi % 2 ? p.fz + fs * 2.3 : p.fz - fs * 1.0;
+      o += '<g data-act="ribmapgo" data-id="' + p.id + '" tabindex="0" role="button" aria-label="Go to ' + lab + '"><circle cx="' + p.fx + '" cy="' + p.fz + '" r="' + fs * 0.75 + '" fill="' + p.col + '" stroke="#fff" stroke-width="' + fs / 6 + '"/><text x="' + p.fx + '" y="' + ly + '" text-anchor="middle" font-size="' + big * 0.8 + '" font-weight="800" fill="#3a1450" stroke="#fff" stroke-width="' + fs / 5 + '" paint-order="stroke">' + lab + '</text></g>';
+    });
+    if (!split || sky === onSky) o += '<g transform="translate(' + t.x + ' ' + t.z + ') rotate(' + (-t.face * 180 / Math.PI) + ')"><circle r="' + fs * 0.9 + '" fill="#ff4f9a" stroke="#fff" stroke-width="' + fs / 5 + '"/><path d="M0 ' + fs * 1.5 + ' L' + fs * 0.7 + ' ' + fs * 0.3 + ' L-' + fs * 0.7 + ' ' + fs * 0.3 + ' Z" fill="#fff"/></g><text x="' + t.x + '" y="' + (t.z - fs * 1.4) + '" text-anchor="middle" font-size="' + fs * 0.8 + '" font-weight="800" fill="#c01562" stroke="#fff" stroke-width="' + fs / 5 + '" paint-order="stroke">You</text>';
+    var d = document.createElement('div'); d.className = 'rib-map'; d.id = 'ribMap';
+    d.innerHTML = '<div role="dialog" aria-label="Map"><b>Map of ' + esc(ar.n) + '</b>' + (split ? '<div class="rib-seasons"><button class="rib-chip' + (sky ? '' : ' on') + '" data-act="ribmapview" data-v="ground">On the ground</button><button class="rib-chip' + (sky ? ' on' : '') + '" data-act="ribmapview" data-v="sky">Up in the sky</button></div>' : '') + '<svg style="aspect-ratio: ' + Math.round(w) + ' / ' + Math.round(h) + '; height: auto; width: min(86vw, ' + Math.round(62 * w / h) + 'vh);" viewBox="' + vb.join(' ') + '" role="img" aria-label="Map from above. North is at the top.">' + o + '</svg><p>Tap a place to go there. The top of the map is north.</p><button class="btn small primary" data-act="ribmapclose">Close map</button></div>';
+    el.appendChild(d); RIB.keys = {};
+  };
+  handlers.ribmap = function () { if (RIB.on) { RIB.mapView = null; RIB.mapOpen(); } };
+  handlers.ribmapview = function (b) { RIB.mapView = b.dataset.v; RIB.mapOpen(); };
+  handlers.ribmapclose = function () { var m = $('#ribMap'); if (m && m.parentNode) m.parentNode.removeChild(m); };
+  handlers.ribmapgo = function (b) {
+    if (!RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling) { handlers.ribmapclose(); return; }
+    var p = b.dataset.id === '_stairs' ? { id: 'deckstairs', n: 'Stairs to the Sky Deck', fx: 0, fz: 235, col: '#ff9ec9' } : ribPlaces().filter(function (q) { return q.id === b.dataset.id; })[0]; handlers.ribmapclose(); if (!p) return;
+    var t = RIB.data.town; RIB.closeShop(); RIB.slide = null; t.x = p.fx; t.z = p.fz; t.face = Math.atan2(-p.fx, -p.fz); t.cam = Math.atan2(-p.fx, p.fz); if (t.area !== 'town') { t.face = Math.PI; t.cam = 0; }
+    RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p.id === 'deckstairs' ? null : p); ribSave();
+  };
   handlers.ribdress = function () { RIB.deckVip = false; RIB.openWard(); };
   handlers.ribdeckdress = function () { RIB.openWard(); RIB.deckVip = true; RIB.renderWard(); };
   handlers.ribwave = function () { if (!RIB.on) return; RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast(RIB.shown === 'deckbird' ? 'Tweet tweet!' : 'The stars twinkle back at you!', 2200); };
