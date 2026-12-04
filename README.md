@@ -359,3 +359,11 @@ All on the secret Sky Deck (magic word **sky deck**):
 - **Trampolines:** in the town square, on the Sky Deck and in the Wardrobe Shop. Walk on and bounce; keep bouncing to go higher.
 - **Cloud Hop Course:** hop the floating clouds from Flower Island to the golden finish (3 stars a day). Falling puts you back on the last cloud.
 - **Dress Dash:** hop the low blocks in the Wardrobe Shop to the finish (2 stars a day).
+
+## More zip lines, more courses, and zoom (Ribbon's Dress Up)
+- **Zoom:** pinch on the trackpad or with two fingers on a touch screen to zoom in and out (the mouse wheel works too). Spread to zoom in, pinch to zoom out.
+- **6 more zip lines:** Star Roof, Star Peak (long, across to Moon Top), Rainbow Top, Sun Top (long, across to Cloud Nest), Cloud Garden (down to Flower Island) and the Hat Loft in the Wardrobe Shop (no magic word needed). That makes 11 in all.
+- **Hat Hurdles** (Wardrobe Shop, 2 stars a day): hop up taller and taller blocks.
+- **Moon Steps** (Sky Deck, 4 stars a day): clouds that climb higher with every hop.
+- **Balance Beam** (Sky Deck, 3 stars a day): long thin beams with a turn.
+- **Fix:** the Cloud Hop course could not be crossed (the hop did not reach the next cloud). A hop over a gap now counts from the cloud you left, and the clouds overlap a little more.
