@@ -12742,8 +12742,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
      Where you stand is lifted to match. You can only change height a little at a time, so the only way up is the stairs. */
   var RIB_LIFTS = [
-    { a: 'town', s: 'skyDeck', k: 'ramp', sx: 0, sz: 165, ex: 0, ez: 245, w: 60, h0: 0, h1: 64, c: ['#ffffff', '#ffc2dd'] },
-    { a: 'town', s: 'skyDeck', k: 'box', x0: -70, x1: 70, z0: 245, z1: 325, h: 64, c: ['#ffe9a8', '#ff5fa2'] },
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: 0, sz: 170, ex: 0, ez: 420, w: 70, h0: 0, h1: 220, c: ['#ffffff', '#ffc2dd'] },
+    { a: 'town', s: 'skyDeck', k: 'box', x0: -100, x1: 100, z0: 420, z1: 530, h: 220, c: ['#ffe9a8', '#ff5fa2'] },
     { a: 'wardrobe', k: 'ramp', sx: 0, sz: -25, ex: 0, ez: -100, w: 56, h0: 0, h1: 60, c: ['#ffffff', '#ff9ec9'] },
     { a: 'wardrobe', k: 'box', x0: -115, x1: 115, z0: -185, z1: -100, h: 60, c: ['#fff0f7', '#ff5fa2'] }
   ];
@@ -12770,7 +12770,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
-    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Deck closet', fx: -48, fz: 296, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 0, fz: 296, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 48, fz: 296, col: '#ffd34e' });
+    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Deck closet', fx: -48, fz: 501, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 0, fz: 501, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 48, fz: 501, col: '#ffd34e' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12891,13 +12891,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.buildDeckProps = function (mat) {
     var TH = THREE, g = RIB.deckG; if (!g) return;
     function add(geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; }
-    var Y = 64;
-    add(new TH.BoxGeometry(40, 46, 10), '#ff9ec9', -48, Y + 23, 318); add(new TH.BoxGeometry(34, 40, 2), '#fff0f7', -48, Y + 23, 313);
-    ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { add(new TH.ConeGeometry(5, 22, 10), c, -60 + k * 8, Y + 22, 311); add(new TH.SphereGeometry(2.2, 8, 6), '#ffd9c2', -60 + k * 8, Y + 35, 311); });
-    add(new TH.CylinderGeometry(12, 14, 14, 16), '#b388ff', 0, Y + 7, 316); add(new TH.CylinderGeometry(10, 10, 3, 16), '#ffd34e', 0, Y + 15, 316); add(new TH.SphereGeometry(6, 10, 8), '#ffffff', 0, Y + 24, 316);
-    [-1, 1].forEach(function (q) { add(new TH.SphereGeometry(3, 8, 6), '#ff5fa2', q * 12, Y + 32, 316); add(new TH.CylinderGeometry(0.8, 0.8, 12, 5), '#ffd34e', q * 14, Y + 26, 316); });
-    add(new TH.BoxGeometry(24, 16, 24), '#ffd34e', 48, Y + 8, 316); add(new TH.BoxGeometry(26, 4, 26), '#ffffff', 48, Y + 17, 316); add(new TH.BoxGeometry(5, 16.5, 24.5), '#ff5fa2', 48, Y + 8, 316); add(new TH.BoxGeometry(24.5, 16.5, 5), '#ff5fa2', 48, Y + 8, 316);
-    [-1, 1].forEach(function (q) { var b = add(new TH.SphereGeometry(5, 10, 8), '#ff5fa2', 48 + q * 5, Y + 22, 316); b.scale.set(1, 0.6, 0.6); });
+    var Y = 220;
+    add(new TH.BoxGeometry(40, 46, 10), '#ff9ec9', -48, Y + 23, 523); add(new TH.BoxGeometry(34, 40, 2), '#fff0f7', -48, Y + 23, 518);
+    ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { add(new TH.ConeGeometry(5, 22, 10), c, -60 + k * 8, Y + 22, 516); add(new TH.SphereGeometry(2.2, 8, 6), '#ffd9c2', -60 + k * 8, Y + 35, 516); });
+    add(new TH.CylinderGeometry(12, 14, 14, 16), '#b388ff', 0, Y + 7, 521); add(new TH.CylinderGeometry(10, 10, 3, 16), '#ffd34e', 0, Y + 15, 521); add(new TH.SphereGeometry(6, 10, 8), '#ffffff', 0, Y + 24, 521);
+    [-1, 1].forEach(function (q) { add(new TH.SphereGeometry(3, 8, 6), '#ff5fa2', q * 12, Y + 32, 521); add(new TH.CylinderGeometry(0.8, 0.8, 12, 5), '#ffd34e', q * 14, Y + 26, 521); });
+    add(new TH.BoxGeometry(24, 16, 24), '#ffd34e', 48, Y + 8, 521); add(new TH.BoxGeometry(26, 4, 26), '#ffffff', 48, Y + 17, 521); add(new TH.BoxGeometry(5, 16.5, 24.5), '#ff5fa2', 48, Y + 8, 521); add(new TH.BoxGeometry(24.5, 16.5, 5), '#ff5fa2', 48, Y + 8, 521);
+    [-1, 1].forEach(function (q) { var b = add(new TH.SphereGeometry(5, 10, 8), '#ff5fa2', 48 + q * 5, Y + 22, 521); b.scale.set(1, 0.6, 0.6); });
   };
   /* the three secret rooms, built far from town */
   RIB.buildRooms = function (mat) {
@@ -14158,7 +14158,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var step = 105 * dt, nx = t.x + mx * step, nz = t.z + mz * step;
       var area = ribArea(), inTown = t.area === 'town';
       if (inTown) RIB.solid.forEach(function (o) { var ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz), min = o.r + 7; if (od < min && od > 0.01) { nx = o.x + ox / od * min; nz = o.z + oz / od * min; } });
-      var out = Math.hypot(nx, nz), lim = inTown ? area.r : area.r - 22; if (out > lim) { nx *= lim / out; nz *= lim / out; }
+      var out = Math.hypot(nx, nz), lim = inTown ? area.r : area.r - 22; if (out > lim && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
       if (Math.abs(ribGround(t.area, nx, nz) - ribGround(t.area, t.x, t.z)) > 9) { nx = t.x; nz = t.z; }   /* stairs only: you cannot step up or off a ledge */
       var gone = Math.hypot(nx - t.x, nz - t.z); moved = gone > step * 0.15;
       if (RIB.target) { RIB.target.stuck = gone < step * 0.4 ? RIB.target.stuck + dt : 0; if (RIB.target.stuck > 0.6) RIB.target = null; }
