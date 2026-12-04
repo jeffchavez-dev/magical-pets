@@ -12762,6 +12762,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', n: 'Star Roof', s: 'skyDeck', k: 'box', x0: -330, x1: -130, z0: 690, z1: 890, h: 560, c: ['#fff4c2', '#ffd34e'] },
     { a: 'town', s: 'skyDeck', k: 'ramp', sx: 780, sz: 790, ex: 920, ez: 790, w: 60, h0: 380, h1: 520, c: ['#ffffff', '#4fb3ec'] },
     { a: 'town', n: 'Rainbow Top', s: 'skyDeck', k: 'box', x0: 920, x1: 1080, z0: 700, z1: 880, h: 520, c: ['#dff6ff', '#4fb3ec'] },
+    /* even more stairs: the Hat Loft in the Wardrobe Shop, the Moon Top above the Star Roof, and the Cloud Nest above the Rainbow Top */
+    { a: 'wardrobe', k: 'ramp', sx: 290, sz: 60, ex: 290, ez: -130, w: 70, h0: 0, h1: 120, c: ['#ffffff', '#ffd34e'] },
+    { a: 'wardrobe', n: 'Hat Loft', k: 'box', x0: 190, x1: 380, z0: -280, z1: -130, h: 120, c: ['#fff0f7', '#b388ff'] },
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: -330, sz: 790, ex: -500, ez: 790, w: 60, h0: 560, h1: 760, c: ['#ffffff', '#fff2a8'] },
+    { a: 'town', n: 'Moon Top', s: 'skyDeck', k: 'box', x0: -700, x1: -500, z0: 690, z1: 890, h: 760, c: ['#fff6c8', '#b7c4ff'] },
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: 1000, sz: 700, ex: 1000, ez: 540, w: 60, h0: 520, h1: 680, c: ['#ffffff', '#ff9ec9'] },
+    { a: 'town', n: 'Cloud Nest', s: 'skyDeck', k: 'box', x0: 920, x1: 1080, z0: 360, z1: 540, h: 680, c: ['#ffffff', '#ffb27a'] },
     /* the secret stairs in the Wardrobe Shop, up to the secret balcony. They only appear after the magic word. */
     { a: 'wardrobe', s: 'skyDeck', k: 'ramp', sx: -220, sz: 110, ex: -220, ez: -140, w: 70, h0: 0, h1: 200, c: ['#ffffff', '#b388ff'] },
     { a: 'wardrobe', n: 'Secret balcony', s: 'skyDeck', k: 'box', x0: -380, x1: -130, z0: -290, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
@@ -12783,13 +12790,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* the places you can walk up to where you are now */
   function ribPlaces() {
     var a = RIB.data.town.area, c = RIB.data.codes, list;
-    if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -140, col: '#ff7eb6' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }].concat(c.skyDeck ? [{ id: 'deckcloset', n: 'Balcony closet', fx: -212, fz: -248, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: -260, fz: -248, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: -308, fz: -248, col: '#ffd34e' }] : []);
+    if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -140, col: '#ff7eb6' }, { id: 'wardloft', n: 'Hat loft', fx: 290, fz: -215, col: '#b388ff' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }].concat(c.skyDeck ? [{ id: 'deckcloset', n: 'Balcony closet', fx: -212, fz: -248, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: -260, fz: -248, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: -308, fz: -248, col: '#ffd34e' }] : []);
     if (a === 'vip') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a === 'passage') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'pool', n: 'Sea pool', fx: -62, fz: -50, col: '#4fd8ff' }];
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
-    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Sky Deck closet', fx: 182, fz: 856, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 230, fz: 856, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 278, fz: 856, col: '#ffd34e' }, { id: 'deckslide', n: 'Slide', fx: 160, fz: 725, col: '#b388ff' }, { id: 'decktele', n: 'Telescope', fx: 320, fz: 765, col: '#4fb3ec' }, { id: 'deckwell', n: 'Wishing well', fx: 620, fz: 758, col: '#7fd8ff' }, { id: 'deckroof', n: 'Star Roof', fx: -230, fz: 790, col: '#ffd34e' }, { id: 'deckbird', n: 'Bird house', fx: 1000, fz: 790, col: '#4fb3ec' });
+    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Sky Deck closet', fx: 182, fz: 856, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 230, fz: 856, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 278, fz: 856, col: '#ffd34e' }, { id: 'deckslide', n: 'Slide', fx: 160, fz: 725, col: '#b388ff' }, { id: 'decktele', n: 'Telescope', fx: 320, fz: 765, col: '#4fb3ec' }, { id: 'deckwell', n: 'Wishing well', fx: 620, fz: 758, col: '#7fd8ff' }, { id: 'deckroof', n: 'Star Roof', fx: -230, fz: 790, col: '#ffd34e' }, { id: 'deckbird', n: 'Bird house', fx: 1000, fz: 790, col: '#4fb3ec' }, { id: 'deckmoon', n: 'Moon Top', fx: -600, fz: 790, col: '#b7c4ff' }, { id: 'decknest', n: 'Cloud Nest', fx: 1000, fz: 450, col: '#ffb27a' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12818,6 +12825,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
     else if (p.id === 'deckcloset') c.innerHTML = head + '<p>The secret balcony closet: every dress and fancy thing is here to try on, VIP ones too! VIP things only stay on while you are up here.</p>' + btn('ribdeckdress', 'Try everything on') + later;
     else if (p.id === 'deckroof') c.innerHTML = head + '<p>The Star Roof, the very top of the sky! The big star is right here.</p>' + btn('ribwave', 'Wave to the stars') + later;
+    else if (p.id === 'wardloft') c.innerHTML = head + '<p>The Hat Loft, up the stairs on the right. More dresses and hats to try on!</p>' + btn('ribdress', 'Dress up') + later;
+    else if (p.id === 'deckmoon') c.innerHTML = head + '<p>The Moon Top, higher than anything! The moon is so close you can almost touch it.</p>' + btn('ribwave', 'Wave to the moon') + later;
+    else if (p.id === 'decknest') c.innerHTML = head + '<p>A big cosy nest in the clouds with three eggs. Shh, do not wake them!</p>' + btn('ribwave', 'Say shh') + later;
     else if (p.id === 'deckbird') c.innerHTML = head + '<p>A little house for cloud birds. Tweet, tweet! They like it up here on the Rainbow Top.</p>' + btn('ribwave', 'Say hello') + later;
     else if (p.id === 'deckslide') c.innerHTML = head + '<p>A very long slide all the way down to town! Wheee!</p>' + btn('ribslide', 'Slide down') + later;
     else if (p.id === 'decktele') c.innerHTML = head + '<p>' + (RIB.teleMsg || 'A telescope. You can see the whole town far below, and sometimes a shooting star!') + '</p>' + btn('ribtele', 'Look through it') + later;
@@ -12943,6 +12953,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     add(new TH.CylinderGeometry(2, 2.6, 60, 8), '#d9a83a', -230, 560 + 30, 790); var star = add(new TH.OctahedronGeometry(26), '#ffd34e', -230, 560 + 88, 790); star.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); RIB.roofStar = star;
     add(new TH.BoxGeometry(30, 22, 26), '#ff9ec9', 1000, 520 + 11, 850); add(new TH.ConeGeometry(22, 14, 4), '#ff5fa2', 1000, 520 + 29, 850).rotation.y = Math.PI / 4; add(new TH.CylinderGeometry(4, 4, 1, 10), '#3a1450', 1000, 520 + 13, 836.5).rotation.x = Math.PI / 2;
     [-1, 0, 1].forEach(function (q) { add(new TH.SphereGeometry(5, 8, 6), ['#ffd34e', '#ff5fa2', '#4fb3ec'][q + 1], 980 + (q + 1) * 14, 520 + 5, 800 + q * 3); });
+    var moon = add(new TH.SphereGeometry(46, 20, 14), '#fff6c8', -600, 760 + 90, 790); moon.material = new TH.MeshBasicMaterial({ color: '#fff6c8' }); [[-14, 8, 40], [16, -14, 38], [6, 22, 40]].forEach(function (cr) { add(new TH.SphereGeometry(7, 10, 8), '#e6dca0', -600 + cr[0], 760 + 90 + cr[1], 790 + cr[2] * 0.8).material = new TH.MeshBasicMaterial({ color: '#e6dca0' }); });
+    add(new TH.TorusGeometry(26, 7, 8, 18), '#b07a3a', 1000, 680 + 7, 450).rotation.x = Math.PI / 2; add(new TH.CylinderGeometry(24, 24, 3, 14), '#d9b070', 1000, 680 + 2, 450);
+    [-1, 0, 1].forEach(function (q) { var egg = add(new TH.SphereGeometry(7, 10, 8), ['#ffffff', '#ffe0f1', '#dff6ff'][q + 1], 1000 + q * 15, 680 + 11, 450); egg.scale.y = 1.3; });
     for (i = 0; i < 34; i++) { var ca = i * 0.95, cr = 170 + (i * 37 % 200), cx = 420 + Math.cos(ca) * cr * 1.3, cz = 760 + Math.sin(ca) * cr * 0.9; if ((cx > 80 && cx < 390 && cz > 280 && cz < 910) || (cx > 360 && cx < 800 && cz > 620 && cz < 960) || (cx > -340 && cx < -110 && cz > 680 && cz < 900) || (cx > 900 && cx < 1100 && cz > 690 && cz < 890)) continue; var cb = add(new TH.IcosahedronGeometry(34 + i % 4 * 10, 1), '#ffffff', cx, 320 + (i % 5) * 6, cz); cb.scale.y = 0.55; }
   };
   /* the three secret rooms, built far from town */
@@ -12965,7 +12978,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id !== 'sea') for (i = 0; i < NR / 2; i++) ringPts.push([(i + 0.5) / (NR / 2) * 6.283, (A.r - 8) * 0.6]);   /* a second, inner ring so the bigger room is not empty */
       for (i = 0; i < ringPts.length; i++) {
         var a = ringPts[i][0], x = Math.cos(a) * ringPts[i][1], z = Math.sin(a) * ringPts[i][1], first = g.children.length;
-        if (id === 'wardrobe' && ((Math.abs(x + 220) < 60 && z > -300 && z < 130) || (x < -110 && x > -420 && z > -310 && z < -120))) continue;   /* leave room for the secret stairs */
+        if (id === 'wardrobe' && ((Math.abs(x + 220) < 60 && z > -300 && z < 130) || (x < -110 && x > -420 && z > -310 && z < -120) || (x > 170 && x < 420 && z > -310 && z < 80))) continue;   /* leave room for the secret stairs */
         if (id === 'room') { if (i % 2) { cyl(3, 4, 34, '#d9a83a', x, 17, z); var fl = ball(5, '#ffd34e', x, 39, z); fl.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); } else { box(30, 52, 12, '#8a5a3a', x, 26, z).rotation.y = -a + Math.PI / 2; ball(6, ['#ff5c7a', '#4fb3ec', '#9be37f'][i % 3], x, 58, z); } }
         else if (id === 'passage') { if (i % 2) { var rk = ball(18 + (i % 3) * 5, '#2f7f8f', x, 10, z); rk.scale.y = 1.4; } else { var sh = ball(11, i % 4 ? '#ff9ec4' : '#ffd9a8', x, 7, z); sh.scale.set(1.2, 0.7, 1); ball(4, '#ffffff', x, 15, z); } mesh(new TH.ConeGeometry(4, 30 + (i % 4) * 8, 6), '#3fbf8a', x * 0.9, 15, z * 0.9); }
         else if (id === 'sea') { var cc = ['#ff7eb6', '#ff9a5c', '#b388ff', '#ffd86b'][i % 4]; if (i % 2) { var rk2 = ball(22 + (i % 3) * 6, '#3a7f9a', x, 12, z); rk2.scale.y = 1.3; } else { for (var k = 0; k < 3; k++) mesh(new TH.ConeGeometry(5, 34 + k * 10, 6), cc, x + (k - 1) * 9, 17 + k * 5, z + (k % 2) * 6); } mesh(new TH.ConeGeometry(3, 46, 5), '#2fbf7a', x * 0.92, 23, z * 0.92); }
@@ -12986,6 +12999,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         /* a big mirror in a gold frame, and a row of dress stands in front of it */
         box(110, 100, 5, '#ffd34e', 0, 110, -236); box(98, 88, 2, '#dff6ff', 0, 110, -233);
         ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e', '#7ccf6a'].forEach(function (c0, k) { var mx = -120 + k * 60, mz = -180 + (k % 2) * 16; cyl(1.4, 1.4, 22, '#d9a83a', mx, 71, mz, 8); mesh(new TH.ConeGeometry(11, 36, 14), c0, mx, 100, mz); ball(4, '#ffd9c2', mx, 122, mz); cyl(5, 5, 2, '#d9a83a', mx, 61, mz, 12); });
+        [220, 260, 300, 340].forEach(function (hx, k) { var hc = ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'][k]; cyl(1.4, 1.4, 20, '#d9a83a', hx, 130, -260, 8); mesh(new TH.ConeGeometry(10, 30, 12), hc, hx, 155, -260); ball(4, '#ffd9c2', hx, 175, -260); mesh(new TH.ConeGeometry(7, 14, 10), '#ffd34e', hx, 187, -260); });
         for (i = 0; i < 6; i++) { var ba = i / 6 * 6.283; mesh(new TH.OctahedronGeometry(4), '#ffd34e', Math.cos(ba) * 120, 6, Math.sin(ba) * 120); }
       }
       if (id === 'vip') {
@@ -14354,7 +14368,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   handlers.ribdress = function () { RIB.deckVip = false; RIB.openWard(); };
   handlers.ribdeckdress = function () { RIB.openWard(); RIB.deckVip = true; RIB.renderWard(); };
-  handlers.ribwave = function () { if (!RIB.on) return; RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast(RIB.shown === 'deckbird' ? 'Tweet tweet!' : 'The stars twinkle back at you!', 2200); };
+  handlers.ribwave = function () { if (!RIB.on) return; RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast({ deckbird: 'Tweet tweet!', deckmoon: 'The moon smiles at you!', decknest: 'Shh... the eggs wiggle a little.' }[RIB.shown] || 'The stars twinkle back at you!', 2200); };
   handlers.ribslide = function () {
     var t = RIB.data.town; if (!RIB.on || t.area !== 'town' || RIB.slide || RIB.travelling) return;
     t.x = 130; t.z = 683; t.face = Math.PI; t.cam = 0; RIB.slide = true; RIB.target = null; RIB.keys = {}; RIB.card(null); RIB.quiet = null; RIB.snap = false;
