@@ -319,3 +319,10 @@ In Magical Pets, your house already has stairs and a second floor: build the Sta
 ### Sky Deck is back, outside and higher
 
 The magic word **sky deck** now opens two secret places: the purple stairs up to the balcony inside the Wardrobe Shop (200 high), and a very tall pink staircase outside in town, behind your starting spot, up to the **Sky Deck** (380 high, higher than the balcony). Both have the closet, music box and gift box. There is only one free gift a day, shared between them.
+
+### More on the Sky Deck
+
+- **Slide:** walk to the slide spot on the deck and press **Slide down** for a very long ride all the way to town.
+- **Telescope:** look through it. The first look each day catches a shooting star (1 star); after that you see tiny places far below.
+- **Bridge and Cloud Garden:** a bridge on the right side of the deck leads to a green garden in the clouds, with a big rainbow and flowers.
+- **Wishing well:** in the Cloud Garden. Toss in 5 coins for 2 stars, one wish a day.
