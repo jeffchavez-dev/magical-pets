@@ -289,3 +289,7 @@ Six spooky songs join the Songs list: Haunted Hall, Creepy Creak, Ghost Parade, 
 Magical Pets has a **Doll fly** button (tap **Doll land** to come down): your doll hovers above the ground with flapping wings. Ribbon's Dress Up has a **Fly** button (tap **Land**): your doll rises with fairy wings and floats above the town and rooms; if the doll already wears wings, those are used. It is not saved. This is separate from the pet **Fly** button in Magical Pets, which carries you over cursed ground.
 
 The six scary songs are now much spookier but still gentle for children: lower notes, a slow organ or a wobbly ghost whistle, eerie minor and "diminished" scales, a deep hum and soft wind under the music, and now and then a drip, a creak, a clink or far-away thunder. Nothing sudden or loud (no jump scares). Not listened to yet, so tell Mira to check the sound.
+
+## Always Best Friends (a song with words)
+
+A new song in Ribbon's Dress Up: **Always Best Friends**. Pick it in **Songs** and the words show on screen, one line for each bar, in time with the music. It has two verses, and the full words are in the Songs card. The tune and words are new and written for the game. Sound must be on to see the lines move.
