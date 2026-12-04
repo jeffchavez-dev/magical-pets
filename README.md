@@ -293,3 +293,7 @@ The six scary songs are now much spookier but still gentle for children: lower n
 ## Always Best Friends (a song with words)
 
 A new song in Ribbon's Dress Up: **Always Best Friends**. Pick it in **Songs** and the words show on screen, one line for each bar, in time with the music. It has two verses, and the full words are in the Songs card. The tune and words are new and written for the game. Sound must be on to see the lines move.
+
+## Words for every song
+
+Every song in Ribbon's Dress Up now has words (two verses each, scary songs included, all child friendly). Pick a song in **Songs** and the lines show on screen in time with the music; the full words are in the Songs card.
