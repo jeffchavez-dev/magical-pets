@@ -304,7 +304,7 @@ The Wardrobe Shop in Ribbon Town is now much bigger. Walk up to the door and thr
 
 ## Stairs in Ribbon's Dress Up
 
-- **Sky Deck:** a flight of pink stairs south of the town fountain leads up to a raised deck. You can see the whole town from the top.
+- **Secret Sky Deck:** type the magic word **sky deck** in the code box (needs a pet with the codes power). A flight of pink stairs appears south of the town fountain and leads up to a raised deck, where you can see the whole town.
 - **Wardrobe Shop upstairs:** inside the shop, walk up the stairs in the middle to the second floor, where the best dresses and the big mirror are.
 - You can only go up and down by the stairs: the edges of the deck and the sides of the stairs stop you, like a railing.
 

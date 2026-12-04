@@ -12709,7 +12709,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* ----- secret codes and secret areas. Room names and the bonus items are placeholders for Mira to change. ----- */
   var RIB_CODES = { mermaid: { key: 'mermaid', room: 'passage', msg: 'A secret passage has opened beside the painting!' },
     'flower charmed': { key: 'flowerCharmed', room: 'room', msg: 'The secret door swings open!' },
-    'ribbons dress up': { key: 'ribbonsDressUp', room: 'ribbon', msg: 'Brand-new things! A ribbon gate has appeared, and new items are in your wardrobe.' } };
+    'ribbons dress up': { key: 'ribbonsDressUp', room: 'ribbon', msg: 'Brand-new things! A ribbon gate has appeared, and new items are in your wardrobe.' },
+    'sky deck': { key: 'skyDeck', msg: 'A pink staircase has appeared south of the fountain! Climb it to the secret Sky Deck.' } };
   /* fun codes: some give stars once, some do something every time. Typed in the same code box as the secret door words. */
   function ribGift(key, n, msg) { var d = RIB.data; if (d.codes[key]) return 'You already used that one. It gave its stars.'; d.codes[key] = true; RIB.addStars(n, 'secret code'); return msg; }
   function ribSetMood(m) { RIB.mood = m; RIB.dressDoll(); var b = $('#ribMoodBtn'); if (b) b.textContent = 'Mood: ' + (RIB_MOODS.filter(function (q) { return q[0] === m; })[0] || [0, 'Normal'])[1]; }
@@ -12741,15 +12742,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
      Where you stand is lifted to match. You can only change height a little at a time, so the only way up is the stairs. */
   var RIB_LIFTS = [
-    { a: 'town', k: 'ramp', sx: 0, sz: 165, ex: 0, ez: 245, w: 60, h0: 0, h1: 64, c: ['#ffffff', '#ffc2dd'] },
-    { a: 'town', k: 'box', x0: -70, x1: 70, z0: 245, z1: 325, h: 64, c: ['#ffe9a8', '#ff5fa2'] },
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: 0, sz: 165, ex: 0, ez: 245, w: 60, h0: 0, h1: 64, c: ['#ffffff', '#ffc2dd'] },
+    { a: 'town', s: 'skyDeck', k: 'box', x0: -70, x1: 70, z0: 245, z1: 325, h: 64, c: ['#ffe9a8', '#ff5fa2'] },
     { a: 'wardrobe', k: 'ramp', sx: 0, sz: -25, ex: 0, ez: -100, w: 56, h0: 0, h1: 60, c: ['#ffffff', '#ff9ec9'] },
     { a: 'wardrobe', k: 'box', x0: -115, x1: 115, z0: -185, z1: -100, h: 60, c: ['#fff0f7', '#ff5fa2'] }
   ];
   function ribGround(a, x, z) {
     var h = 0;
     RIB_LIFTS.forEach(function (q) {
-      if (q.a !== a) return;
+      if (q.a !== a || (q.s && !(RIB.data && RIB.data.codes[q.s]))) return;
       if (q.k === 'box') { if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1 && q.h > h) h = q.h; return; }
       var dx = q.ex - q.sx, dz = q.ez - q.sz, len = Math.hypot(dx, dz), u = ((x - q.sx) * dx + (z - q.sz) * dz) / (len * len), v = Math.abs((x - q.sx) * dz - (z - q.sz) * dx) / len;
       if (u >= 0 && u <= 1 && v < q.w / 2) { var y = q.h0 + (q.h1 - q.h0) * u; if (y > h) h = y; }
@@ -12769,7 +12770,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
-    list.push({ id: 'deck', n: 'Sky Deck', fx: 0, fz: 290, col: '#ff5fa2' });
+    if (c.skyDeck) list.push({ id: 'deck', n: 'Sky Deck', fx: 0, fz: 290, col: '#ff5fa2' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12796,7 +12797,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     } else if (p.id === 'contest') { if (!RIB.r) return false; RIB.stageCard(p, c, head); }
     else if (p.id === 'vip') RIB.vipCard(p, c, head);
     else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
-    else if (p.id === 'deck') c.innerHTML = head + '<p>You are up high! You can see the whole town from here.</p>' + btn('ribclose', 'Okay');
+    else if (p.id === 'deck') c.innerHTML = head + '<p>The secret Sky Deck! You can see the whole town from here.</p>' + btn('ribclose', 'Okay');
     else if (p.id === 'wardmirror') c.innerHTML = head + '<p>Upstairs, the best dresses and a big mirror. Try on anything you like!</p>' + btn('ribdress', 'Dress up') + later;
     else if (p.id === 'wardexit') c.innerHTML = head + '<p>Ready to go back out into town?</p>' + btn('ribenter', 'Leave the shop', ' data-to="town"') + later;
     else if (p.id === 'vipcloset') c.innerHTML = head + '<p>All the VIP things are yours to try.</p>' + btn('ribdress', 'Dress up') + later;
@@ -12827,6 +12828,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.showSecrets = function () {
     var sb = document.querySelector('[data-sea]'); if (sb) sb.hidden = !RIB.data.codes.mermaid;
     var c = RIB.data.codes; if (!RIB.scene) return;
+    if (RIB.deckG) RIB.deckG.visible = !!c.skyDeck;
     if (RIB.way) { RIB.way.passage.visible = c.mermaid; RIB.way.ribbon.visible = c.ribbonsDressUp; }
   };
   /* paint the sky and fog for wherever you are */
@@ -12865,6 +12867,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var TH = THREE;
     RIB_LIFTS.forEach(function (q) {
       var par = q.a === 'town' ? RIB.scene : RIB.roomG[q.a]; if (!par) return;
+      if (q.s) { if (!RIB.deckG) { RIB.deckG = new TH.Group(); RIB.scene.add(RIB.deckG); } par = RIB.deckG; }
       function add(geo, c, x, y, z, ry) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; par.add(m); return m; }
       if (q.k === 'box') {
         var w = q.x1 - q.x0, d = q.z1 - q.z0, cx = (q.x0 + q.x1) / 2, cz = (q.z0 + q.z1) / 2;
@@ -13710,7 +13713,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['friends', 'Always Best Friends'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.filter(function (q) { return q[0] !== 'friends'; }).map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
@@ -14123,7 +14126,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var hole = mesh(new TH.CircleGeometry(21, 28), w[3], 0, 22, -1, g); hole.material = new TH.MeshBasicMaterial({ color: w[3], side: TH.DoubleSide });
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
-    RIB.buildRooms(mat); RIB.buildLifts(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
+    RIB.buildRooms(mat); RIB.deckG = null; RIB.buildLifts(mat); if (RIB.deckG) RIB.deckG.visible = !!RIB.data.codes.skyDeck; RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
     RIB.doll = ribDoll(RIB.liveHero(), mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
