@@ -304,13 +304,13 @@ The Wardrobe Shop in Ribbon Town is now much bigger. Walk up to the door and thr
 
 ## Stairs in Ribbon's Dress Up
 
-- **Secret Sky Deck:** type the magic word **sky deck** in the code box (needs a pet with the codes power). A long flight of pink stairs appears behind your starting spot (south of the town fountain) and climbs a long way up to a deck high in the sky, where you can see the whole town far below.
+- **Secret balcony:** inside the Wardrobe Shop, type the magic word **sky deck** in the code box (needs a pet with the codes power). A second, purple staircase appears on the left side of the shop and climbs high up to a secret balcony.
 - **Wardrobe Shop upstairs:** inside the shop, walk up the stairs in the middle to the second floor, where the best dresses and the big mirror are.
 - You can only go up and down by the stairs: the edges of the deck and the sides of the stairs stop you, like a railing.
 
 In Magical Pets, your house already has stairs and a second floor: build the Stairs and Upper floor pieces and walk into the stairs inside your house.
 
-### What is on the secret Sky Deck
+### What is on the secret balcony
 
 - **Deck closet:** every dress and fancy thing to try on, VIP ones too. VIP things only stay on while you are up there.
 - **Music box:** pick any song and see the words.
