@@ -297,3 +297,7 @@ A new song in Ribbon's Dress Up: **Always Best Friends**. Pick it in **Songs** a
 ## Words for every song
 
 Every song in Ribbon's Dress Up now has words (two verses each, scary songs included, all child friendly). Pick a song in **Songs** and the lines show on screen in time with the music; the full words are in the Songs card.
+
+## Wardrobe Shop: a big shop you walk into
+
+The Wardrobe Shop in Ribbon Town is now much bigger. Walk up to the door and through to the middle of the shop (or press **Go inside**) and you step into the shop: a round pink room with racks and racks of dresses and a big mirror. Walk to the mirror to **Dress up**, and walk to the shop door to go back out. Anyone can go in, you do not need a VIP card. The VIP closet is still the VIP-only place.
