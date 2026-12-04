@@ -352,3 +352,10 @@ All on the secret Sky Deck (magic word **sky deck**):
 - **Flower Island:** stairs go down from the Cloud Garden to a floating garden (250 high).
 - **Star Peak:** stairs climb on from the Moon Top to the Star Peak (940 high), with a giant spinning star.
 - **Sun Top:** stairs climb on from the Cloud Nest to the Sun Top (860 high), with a big sun.
+
+## Higher view, zip lines, trampolines and courses (Ribbon's Dress Up)
+- **High view:** the higher you climb, the higher the camera rises and the fog clears, so you can look down and oversee the whole town.
+- **Zip lines:** from the top of Star Peak, Sun Top, Moon Top and Cloud Nest (secret Sky Deck, magic word `sky deck`), tap the zip line spot to ride a cable down.
+- **Trampolines:** in the town square, on the Sky Deck and in the Wardrobe Shop. Walk on and bounce; keep bouncing to go higher.
+- **Cloud Hop Course:** hop the floating clouds from Flower Island to the golden finish (3 stars a day). Falling puts you back on the last cloud.
+- **Dress Dash:** hop the low blocks in the Wardrobe Shop to the finish (2 stars a day).
