@@ -12738,6 +12738,24 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 420, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
     ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 420, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
+  /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
+     Where you stand is lifted to match. You can only change height a little at a time, so the only way up is the stairs. */
+  var RIB_LIFTS = [
+    { a: 'town', k: 'ramp', sx: 0, sz: 165, ex: 0, ez: 245, w: 60, h0: 0, h1: 64, c: ['#ffffff', '#ffc2dd'] },
+    { a: 'town', k: 'box', x0: -70, x1: 70, z0: 245, z1: 325, h: 64, c: ['#ffe9a8', '#ff5fa2'] },
+    { a: 'wardrobe', k: 'ramp', sx: 0, sz: -25, ex: 0, ez: -100, w: 56, h0: 0, h1: 60, c: ['#ffffff', '#ff9ec9'] },
+    { a: 'wardrobe', k: 'box', x0: -115, x1: 115, z0: -185, z1: -100, h: 60, c: ['#fff0f7', '#ff5fa2'] }
+  ];
+  function ribGround(a, x, z) {
+    var h = 0;
+    RIB_LIFTS.forEach(function (q) {
+      if (q.a !== a) return;
+      if (q.k === 'box') { if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1 && q.h > h) h = q.h; return; }
+      var dx = q.ex - q.sx, dz = q.ez - q.sz, len = Math.hypot(dx, dz), u = ((x - q.sx) * dx + (z - q.sz) * dz) / (len * len), v = Math.abs((x - q.sx) * dz - (z - q.sz) * dx) / len;
+      if (u >= 0 && u <= 1 && v < q.w / 2) { var y = q.h0 + (q.h1 - q.h0) * u; if (y > h) h = y; }
+    });
+    return h;
+  }
   /* spaces, capitals and the apostrophe in "Ribbon's" do not matter */
   function ribNorm(t) { return String(t || '').toLowerCase().replace(/['’‘`]/g, '').replace(/\s+/g, ' ').trim(); }
   function ribOpen(id) { var r = RIB_ROOMS[id]; return id === 'town' || !!(r && (r.open || ((!r.hidden || RIB.data.secrets[id]) && (r.vip ? ribVip() : RIB.data.codes[r.code])))); }
@@ -12745,12 +12763,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* the places you can walk up to where you are now */
   function ribPlaces() {
     var a = RIB.data.town.area, c = RIB.data.codes, list;
-    if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -95, col: '#ff7eb6' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }];
+    if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -140, col: '#ff7eb6' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }];
     if (a === 'vip') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a === 'passage') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'pool', n: 'Sea pool', fx: -62, fz: -50, col: '#4fd8ff' }];
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
+    list.push({ id: 'deck', n: 'Sky Deck', fx: 0, fz: 290, col: '#ff5fa2' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12777,7 +12796,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     } else if (p.id === 'contest') { if (!RIB.r) return false; RIB.stageCard(p, c, head); }
     else if (p.id === 'vip') RIB.vipCard(p, c, head);
     else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
-    else if (p.id === 'wardmirror') c.innerHTML = head + '<p>Racks and racks of dresses! Try on anything you like in the big mirror.</p>' + btn('ribdress', 'Dress up') + later;
+    else if (p.id === 'deck') c.innerHTML = head + '<p>You are up high! You can see the whole town from here.</p>' + btn('ribclose', 'Okay');
+    else if (p.id === 'wardmirror') c.innerHTML = head + '<p>Upstairs, the best dresses and a big mirror. Try on anything you like!</p>' + btn('ribdress', 'Dress up') + later;
     else if (p.id === 'wardexit') c.innerHTML = head + '<p>Ready to go back out into town?</p>' + btn('ribenter', 'Leave the shop', ' data-to="town"') + later;
     else if (p.id === 'vipcloset') c.innerHTML = head + '<p>All the VIP things are yours to try.</p>' + btn('ribdress', 'Dress up') + later;
     else return false;
@@ -12840,12 +12860,33 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }, REDUCE ? 120 : 480);
     setTimeout(function () { RIB.travelling = false; if (sw.parentNode) sw.parentNode.removeChild(sw); }, REDUCE ? 300 : 1100);
   };
+  /* draws every flight of stairs and raised floor, in town and in the rooms */
+  RIB.buildLifts = function (mat) {
+    var TH = THREE;
+    RIB_LIFTS.forEach(function (q) {
+      var par = q.a === 'town' ? RIB.scene : RIB.roomG[q.a]; if (!par) return;
+      function add(geo, c, x, y, z, ry) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; par.add(m); return m; }
+      if (q.k === 'box') {
+        var w = q.x1 - q.x0, d = q.z1 - q.z0, cx = (q.x0 + q.x1) / 2, cz = (q.z0 + q.z1) / 2;
+        add(new TH.BoxGeometry(w, q.h, d), q.c[0], cx, q.h / 2, cz); add(new TH.BoxGeometry(w + 6, 5, d + 6), q.c[1], cx, q.h - 2, cz);
+        [[q.x0, q.z0], [q.x1, q.z0], [q.x0, q.z1], [q.x1, q.z1]].forEach(function (c) { add(new TH.CylinderGeometry(2.4, 2.4, 22, 8), '#d9a83a', c[0], q.h + 11, c[1]); add(new TH.SphereGeometry(4, 10, 8), '#ffd34e', c[0], q.h + 24, c[1]); });
+        for (var i = 1; i < 6; i++) { var px = q.x0 + w * i / 6; add(new TH.CylinderGeometry(1.2, 1.2, 14, 6), '#d9a83a', px, q.h + 7, q.z0); }
+        return;
+      }
+      var dx = q.ex - q.sx, dz = q.ez - q.sz, len = Math.hypot(dx, dz), n = Math.max(4, Math.round(len / 8)), ry = Math.atan2(dx, dz), nx = Math.cos(ry), nz = -Math.sin(ry);
+      for (var k = 0; k < n; k++) {
+        var hh = Math.max(1, q.h0 + (q.h1 - q.h0) * (k + 1) / n), t0 = (k + 0.5) / n;
+        add(new TH.BoxGeometry(q.w, hh, len / n + 0.4), q.c[k % 2], q.sx + dx * t0, hh / 2, q.sz + dz * t0, ry);
+        if (k % 3 === 0) [-1, 1].forEach(function (sd) { var ox = q.sx + dx * t0 + nx * sd * (q.w / 2 + 2), oz = q.sz + dz * t0 + nz * sd * (q.w / 2 + 2); add(new TH.CylinderGeometry(1.4, 1.4, 16, 6), '#d9a83a', ox, hh + 8, oz); add(new TH.SphereGeometry(2.6, 8, 6), '#ffd34e', ox, hh + 17, oz); });
+      }
+    });
+  };
   /* the three secret rooms, built far from town */
   RIB.buildRooms = function (mat) {
     var TH = THREE, sc = RIB.scene;
-    RIB.ring = [];
+    RIB.ring = []; RIB.roomG = {};
     ['room', 'passage', 'sea', 'grotto', 'ribbon', 'vip', 'wardrobe'].forEach(function (id) {
-      var A = RIB_ROOMS[id], g = new TH.Group(), i; g.position.set(A.cx, 0, A.cz); sc.add(g);
+      var A = RIB_ROOMS[id], g = new TH.Group(), i; g.position.set(A.cx, 0, A.cz); sc.add(g); RIB.roomG[id] = g;
       function mesh(geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; }
       function cyl(rt, rb, h, c, x, y, z, seg) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 14), c, x, y, z); }
       function ball(r, c, x, y, z) { return mesh(new TH.IcosahedronGeometry(r, 1), c, x, y, z); }
@@ -12878,8 +12919,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id === 'wardrobe') {
         var wc = mesh(new TH.CircleGeometry(120, 44), '#ff9ec9', 0, 0.25, 0); wc.rotation.x = -Math.PI / 2; var wc2 = mesh(new TH.CircleGeometry(84, 40), '#ffd0e8', 0, 0.3, 0); wc2.rotation.x = -Math.PI / 2;
         /* a big mirror in a gold frame, and a row of dress stands in front of it */
-        box(86, 84, 5, '#ffd34e', 0, 48, -A.r + 40); box(76, 74, 2, '#dff6ff', 0, 48, -A.r + 43);
-        ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e', '#7ccf6a'].forEach(function (c0, k) { var mx = -80 + k * 40, mz = -A.r + 80 + (k % 2) * 16; cyl(1.4, 1.4, 22, '#d9a83a', mx, 11, mz, 8); mesh(new TH.ConeGeometry(11, 36, 14), c0, mx, 40, mz); ball(4, '#ffd9c2', mx, 62, mz); cyl(5, 5, 2, '#d9a83a', mx, 1, mz, 12); });
+        box(86, 84, 5, '#ffd34e', 0, 102, -178); box(76, 74, 2, '#dff6ff', 0, 102, -175);
+        ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e', '#7ccf6a'].forEach(function (c0, k) { var mx = -80 + k * 40, mz = -146 + (k % 2) * 14; cyl(1.4, 1.4, 22, '#d9a83a', mx, 71, mz, 8); mesh(new TH.ConeGeometry(11, 36, 14), c0, mx, 100, mz); ball(4, '#ffd9c2', mx, 122, mz); cyl(5, 5, 2, '#d9a83a', mx, 61, mz, 12); });
         for (i = 0; i < 6; i++) { var ba = i / 6 * 6.283; mesh(new TH.OctahedronGeometry(4), '#ffd34e', Math.cos(ba) * 120, 6, Math.sin(ba) * 120); }
       }
       if (id === 'vip') {
@@ -13938,7 +13979,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p); ribSave();
   };
   RIB.start = function () {
-    RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.doorOpen = false; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
+    RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.gy = null; RIB.doorOpen = false; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
     var view = $('#ribView'); if (!view) return;
     RIB.kd = function (ev) { if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.spa) { RIB.endSpa(false); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
     RIB.pu = function () { RIB.keys = {}; };
@@ -14082,7 +14123,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var hole = mesh(new TH.CircleGeometry(21, 28), w[3], 0, 22, -1, g); hole.material = new TH.MeshBasicMaterial({ color: w[3], side: TH.DoubleSide });
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
-    RIB.buildRooms(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
+    RIB.buildRooms(mat); RIB.buildLifts(mat); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
     RIB.doll = ribDoll(RIB.liveHero(), mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
@@ -14100,6 +14141,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var area = ribArea(), inTown = t.area === 'town';
       if (inTown) RIB.solid.forEach(function (o) { var ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz), min = o.r + 7; if (od < min && od > 0.01) { nx = o.x + ox / od * min; nz = o.z + oz / od * min; } });
       var out = Math.hypot(nx, nz), lim = inTown ? area.r : area.r - 22; if (out > lim) { nx *= lim / out; nz *= lim / out; }
+      if (Math.abs(ribGround(t.area, nx, nz) - ribGround(t.area, t.x, t.z)) > 9) { nx = t.x; nz = t.z; }   /* stairs only: you cannot step up or off a ledge */
       var gone = Math.hypot(nx - t.x, nz - t.z); moved = gone > step * 0.15;
       if (RIB.target) { RIB.target.stuck = gone < step * 0.4 ? RIB.target.stuck + dt : 0; if (RIB.target.stuck > 0.6) RIB.target = null; }
       t.x = nx; t.z = nz;
@@ -14125,7 +14167,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
-      RIB.doll.position.set(wx, bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
+      var gnd = ribGround(t.area, t.x, t.z); RIB.gy = RIB.gy == null || RIB.snap || REDUCE ? gnd : RIB.gy + (gnd - RIB.gy) * Math.min(1, dt * 14); var gy = RIB.gy;
+      RIB.doll.position.set(wx, gy + bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
       var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
@@ -14133,10 +14176,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var flyY = RIB.flyNow * (46 * bg + (REDUCE ? 0 : Math.sin(RIB.t * 3) * 3)); RIB.doll.position.y += flyY; hopY += flyY;
       if (RIB.fly && !REDUCE && RIB.doll.userData.wingFlap) RIB.doll.userData.wingFlap(RIB.t);
       RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
-      RIB.shadow.position.set(wx, 0.9, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
-      var cx = wx - Math.sin(t.cam) * 150, cz = wz + Math.cos(t.cam) * 150, cy = 82, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
+      RIB.shadow.position.set(wx, 0.9 + gy, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
+      var cx = wx - Math.sin(t.cam) * 150, cz = wz + Math.cos(t.cam) * 150, cy = 82 + gy, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
-      var lx = wx + Math.sin(t.cam) * 40, ly = 36, lz = wz - Math.cos(t.cam) * 40;
+      var lx = wx + Math.sin(t.cam) * 40, ly = 36 + gy, lz = wz - Math.cos(t.cam) * 40;
       RIB.vipTick += dt; if (RIB.vipTick > 2) { RIB.vipTick = 0; if (!ribVip()) RIB.checkVip(); }
       if (RIB.ward) {
         /* the camera comes round to face the doll; closer for hair, jewels and face. The doll sits clear of the wardrobe panel. */

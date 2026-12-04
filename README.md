@@ -301,3 +301,11 @@ Every song in Ribbon's Dress Up now has words (two verses each, scary songs incl
 ## Wardrobe Shop: a big shop you walk into
 
 The Wardrobe Shop in Ribbon Town is now much bigger. Walk up to the door and through to the middle of the shop (or press **Go inside**) and you step into the shop: a round pink room with racks and racks of dresses and a big mirror. Walk to the mirror to **Dress up**, and walk to the shop door to go back out. Anyone can go in, you do not need a VIP card. The VIP closet is still the VIP-only place.
+
+## Stairs in Ribbon's Dress Up
+
+- **Sky Deck:** a flight of pink stairs south of the town fountain leads up to a raised deck. You can see the whole town from the top.
+- **Wardrobe Shop upstairs:** inside the shop, walk up the stairs in the middle to the second floor, where the best dresses and the big mirror are.
+- You can only go up and down by the stairs: the edges of the deck and the sides of the stairs stop you, like a railing.
+
+In Magical Pets, your house already has stairs and a second floor: build the Stairs and Upper floor pieces and walk into the stairs inside your house.
