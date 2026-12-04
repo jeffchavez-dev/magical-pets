@@ -345,3 +345,10 @@ All the high places are bigger now: the Sky Deck is 260 by 200, the Cloud Garden
 - **Hat Loft:** in the Wardrobe Shop, stairs on the right side climb to a loft with more dress and hat stands (and Dress up). Open to everyone.
 - **Moon Top:** on the Sky Deck, stairs climb on from the Star Roof to the Moon Top (760 high, the highest place), with a big moon.
 - **Cloud Nest:** stairs climb on from the Rainbow Top to a cosy nest in the clouds with three eggs (680 high).
+
+### A third batch of stairs
+
+All on the secret Sky Deck (magic word **sky deck**):
+- **Flower Island:** stairs go down from the Cloud Garden to a floating garden (250 high).
+- **Star Peak:** stairs climb on from the Moon Top to the Star Peak (940 high), with a giant spinning star.
+- **Sun Top:** stairs climb on from the Cloud Nest to the Sun Top (860 high), with a big sun.
