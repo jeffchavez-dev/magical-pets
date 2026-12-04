@@ -326,3 +326,8 @@ The magic word **sky deck** now opens two secret places: the purple stairs up to
 - **Telescope:** look through it. The first look each day catches a shooting star (1 star); after that you see tiny places far below.
 - **Bridge and Cloud Garden:** a bridge on the right side of the deck leads to a green garden in the clouds, with a big rainbow and flowers.
 - **Wishing well:** in the Cloud Garden. Toss in 5 coins for 2 stars, one wish a day.
+
+### More stairs on the Sky Deck
+
+- **Star Roof:** stairs on the left side of the Sky Deck climb to the Star Roof (560 high, the highest place in the game), with a big spinning golden star.
+- **Rainbow Top:** stairs at the far end of the Cloud Garden climb to the Rainbow Top (520 high), with a little bird house.

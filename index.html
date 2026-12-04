@@ -12751,6 +12751,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', s: 'skyDeck', k: 'ramp', slide: true, sx: 140, sz: 600, ex: 140, ez: 170, w: 40, h0: 380, h1: 0, c: ['#b388ff', '#b388ff'] },
     { a: 'town', s: 'skyDeck', k: 'box', x0: 100, x1: 250, z0: 615, z1: 655, h: 380, c: ['#fff0f7', '#ff9ec9'] },
     { a: 'town', s: 'skyDeck', k: 'box', x0: 250, x1: 420, z0: 560, z1: 720, h: 380, c: ['#dff6ff', '#7ccf6a'] },
+    /* more stairs: from the deck up to the Star Roof, and from the Cloud Garden up to the Rainbow Top */
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: -100, sz: 625, ex: -300, ez: 625, w: 50, h0: 380, h1: 560, c: ['#ffffff', '#ffd34e'] },
+    { a: 'town', s: 'skyDeck', k: 'box', x0: -400, x1: -300, z0: 575, z1: 675, h: 560, c: ['#fff4c2', '#ffd34e'] },
+    { a: 'town', s: 'skyDeck', k: 'ramp', sx: 420, sz: 640, ex: 560, ez: 640, w: 50, h0: 380, h1: 520, c: ['#ffffff', '#4fb3ec'] },
+    { a: 'town', s: 'skyDeck', k: 'box', x0: 560, x1: 650, z0: 595, z1: 685, h: 520, c: ['#dff6ff', '#4fb3ec'] },
     /* the secret stairs in the Wardrobe Shop, up to the secret balcony. They only appear after the magic word. */
     { a: 'wardrobe', s: 'skyDeck', k: 'ramp', sx: -220, sz: 110, ex: -220, ez: -140, w: 70, h0: 0, h1: 200, c: ['#ffffff', '#b388ff'] },
     { a: 'wardrobe', s: 'skyDeck', k: 'box', x0: -290, x1: -150, z0: -210, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
@@ -12778,7 +12783,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
-    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Sky Deck closet', fx: -48, fz: 651, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 0, fz: 651, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 48, fz: 651, col: '#ffd34e' }, { id: 'deckslide', n: 'Slide', fx: 80, fz: 600, col: '#b388ff' }, { id: 'decktele', n: 'Telescope', fx: -80, fz: 600, col: '#4fb3ec' }, { id: 'deckwell', n: 'Wishing well', fx: 335, fz: 618, col: '#7fd8ff' });
+    if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Sky Deck closet', fx: -48, fz: 651, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 0, fz: 651, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 48, fz: 651, col: '#ffd34e' }, { id: 'deckslide', n: 'Slide', fx: 80, fz: 600, col: '#b388ff' }, { id: 'decktele', n: 'Telescope', fx: -80, fz: 600, col: '#4fb3ec' }, { id: 'deckwell', n: 'Wishing well', fx: 335, fz: 618, col: '#7fd8ff' }, { id: 'deckroof', n: 'Star Roof', fx: -350, fz: 625, col: '#ffd34e' }, { id: 'deckbird', n: 'Bird house', fx: 605, fz: 625, col: '#4fb3ec' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -12806,6 +12811,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (p.id === 'vip') RIB.vipCard(p, c, head);
     else if (p.id === 'vipspa') c.innerHTML = head + '<p>Give your doll a massage: back, head, feet, then hands.</p>' + btn('ribspa', 'Massage and spa') + later;
     else if (p.id === 'deckcloset') c.innerHTML = head + '<p>The secret balcony closet: every dress and fancy thing is here to try on, VIP ones too! VIP things only stay on while you are up here.</p>' + btn('ribdeckdress', 'Try everything on') + later;
+    else if (p.id === 'deckroof') c.innerHTML = head + '<p>The Star Roof, the very top of the sky! The big star is right here.</p>' + btn('ribwave', 'Wave to the stars') + later;
+    else if (p.id === 'deckbird') c.innerHTML = head + '<p>A little house for cloud birds. Tweet, tweet! They like it up here on the Rainbow Top.</p>' + btn('ribwave', 'Say hello') + later;
     else if (p.id === 'deckslide') c.innerHTML = head + '<p>A very long slide all the way down to town! Wheee!</p>' + btn('ribslide', 'Slide down') + later;
     else if (p.id === 'decktele') c.innerHTML = head + '<p>' + (RIB.teleMsg || 'A telescope. You can see the whole town far below, and sometimes a shooting star!') + '</p>' + btn('ribtele', 'Look through it') + later;
     else if (p.id === 'deckwell') c.innerHTML = head + '<p>The Cloud Garden wishing well. Toss in 5 coins and make a wish: you get 2 stars. One wish a day. You have ' + d.coins + ' coins.</p>' + (d.deckWishDay === ribToday() ? '<p>Your wish for today is done. Come back tomorrow!</p>' + btn('ribclose', 'Okay') : btn('ribwell', 'Make a wish') + later);
@@ -12926,6 +12933,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     add(new TH.CylinderGeometry(13, 14, 14, 16), '#d9cdf5', 335, Y + 7, 650); add(new TH.CylinderGeometry(10.5, 10.5, 1, 16), '#7fd8ff', 335, Y + 13.5, 650);
     [-1, 1].forEach(function (q) { add(new TH.CylinderGeometry(1.6, 1.6, 30, 6), '#d9a83a', 335 + q * 10, Y + 29, 650); }); add(new TH.ConeGeometry(17, 12, 8), '#ff5fa2', 335, Y + 50, 650);
     for (var i = 0; i < 14; i++) { var fa = i * 2.4, fx = 335 + Math.cos(fa) * (30 + i % 4 * 12), fz = 645 + Math.sin(fa) * (30 + i % 3 * 14); add(new TH.CylinderGeometry(0.8, 0.8, 8, 5), '#3f9d4a', fx, Y + 4, fz); add(new TH.SphereGeometry(3.2, 8, 6), ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, Y + 9, fz); }
+    /* the Star Roof: a big golden star on a pole. The Rainbow Top: a little bird house. */
+    add(new TH.CylinderGeometry(2, 2.6, 60, 8), '#d9a83a', -350, 560 + 30, 625); var star = add(new TH.OctahedronGeometry(20), '#ffd34e', -350, 560 + 78, 625); star.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); RIB.roofStar = star;
+    add(new TH.BoxGeometry(30, 22, 26), '#ff9ec9', 605, 520 + 11, 650); add(new TH.ConeGeometry(22, 14, 4), '#ff5fa2', 605, 520 + 29, 650).rotation.y = Math.PI / 4; add(new TH.CylinderGeometry(4, 4, 1, 10), '#3a1450', 605, 520 + 13, 637).rotation.x = Math.PI / 2;
+    [-1, 0, 1].forEach(function (q) { add(new TH.SphereGeometry(5, 8, 6), ['#ffd34e', '#ff5fa2', '#4fb3ec'][q + 1], 585 + (q + 1) * 12, 520 + 5, 612 + q * 3); });
     for (i = 0; i < 30; i++) { var ca = i * 0.95, cr = 150 + (i * 37 % 140), cx = 140 + Math.cos(ca) * cr, cz = 520 + Math.sin(ca) * cr * 0.8; if (Math.abs(cx) < 90 || (cx > 110 && cx < 170 && cz < 610)) continue; var cb = add(new TH.IcosahedronGeometry(30 + i % 4 * 9, 1), '#ffffff', cx, 330 + (i % 5) * 6, cz); cb.scale.y = 0.55; }
   };
   /* the three secret rooms, built far from town */
@@ -14216,7 +14227,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
-      if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
+      if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
       var gnd = ribGround(t.area, t.x, t.z); RIB.gy = RIB.gy == null || RIB.snap || REDUCE ? gnd : RIB.gy + (gnd - RIB.gy) * Math.min(1, dt * 14); var gy = RIB.gy;
@@ -14302,6 +14313,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribclose = function () { RIB.card(null); };
   handlers.ribdress = function () { RIB.deckVip = false; RIB.openWard(); };
   handlers.ribdeckdress = function () { RIB.openWard(); RIB.deckVip = true; RIB.renderWard(); };
+  handlers.ribwave = function () { if (!RIB.on) return; RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast(RIB.shown === 'deckbird' ? 'Tweet tweet!' : 'The stars twinkle back at you!', 2200); };
   handlers.ribslide = function () {
     var t = RIB.data.town; if (!RIB.on || t.area !== 'town' || RIB.slide || RIB.travelling) return;
     t.x = 140; t.z = 598; t.face = Math.PI; t.cam = 0; RIB.slide = true; RIB.target = null; RIB.keys = {}; RIB.card(null); RIB.quiet = null; RIB.snap = false;
