@@ -381,3 +381,6 @@ A big new stage east of town (also on the Map, no magic word needed): curtains, 
 - Walk up the steps, pick a song with lyrics, tap **Sing it!**. The doll faces the crowd, bounces and sways, the lights dance, the audience bounces, the words appear on the big screen and on your screen, and a voice sings each line out loud (Voice can be turned off; it follows the sound button).
 - Stay on stage for about 35 seconds for 2 stars a day.
 - The voice is the device's speech voice reading each line, not a real sung melody.
+
+## VIP second floor (Ribbon's Dress Up)
+In the VIP Room, a golden staircase now climbs from the red carpet to the **VIP Sky Lounge**: a sofa, a big mirror, a second VIP closet, a gift (3 stars a day) and a zip line down to the VIP floor.
