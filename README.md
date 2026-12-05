@@ -375,3 +375,9 @@ Type the magic word `royal castle` (or `secret castle`) in the code box. Two gol
 - **Second floor:** stairs up to a long balcony on each side, then up again to a tower top with a telescope (Look at the town, or Get reward for 4 stars a day) and a zip line all the way down to town.
 - The Map has a new Castle view.
 - Still to come from Mira's pages: songs sung out loud by the doll on a bigger stage, doors in every place except the Pet Garden, and a second floor in the VIP room.
+
+## The Concert Stage (Ribbon's Dress Up)
+A big new stage east of town (also on the Map, no magic word needed): curtains, spotlights, speakers, a big lyric screen and an audience.
+- Walk up the steps, pick a song with lyrics, tap **Sing it!**. The doll faces the crowd, bounces and sways, the lights dance, the audience bounces, the words appear on the big screen and on your screen, and a voice sings each line out loud (Voice can be turned off; it follows the sound button).
+- Stay on stage for about 35 seconds for 2 stars a day.
+- The voice is the device's speech voice reading each line, not a real sung melody.
