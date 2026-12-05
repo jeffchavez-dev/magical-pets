@@ -367,3 +367,11 @@ All on the secret Sky Deck (magic word **sky deck**):
 - **Moon Steps** (Sky Deck, 4 stars a day): clouds that climb higher with every hop.
 - **Balance Beam** (Sky Deck, 3 stars a day): long thin beams with a turn.
 - **Fix:** the Cloud Hop course could not be crossed (the hop did not reach the next cloud). A hop over a gap now counts from the cloud you left, and the clouds overlap a little more.
+
+## The Royal Castle (Ribbon's Dress Up) — from Mira's notebook
+Type the magic word `royal castle` (or `secret castle`) in the code box. Two golden staircases appear north of the Big Painting and climb to a castle in the sky.
+- **Courtyard:** sparkly gems hide in new random places each visit (find all 10 for 3 stars a day), a **Magical Pets** swirl (goes back to the main game) and an **Out** swirl (down to town).
+- **Rooms:** the Royal Seat on its step (sit for 2 stars a day), a Dress Room, a Music Room, a Treasure Room (3 stars a day) and a Play Room with trampolines.
+- **Second floor:** stairs up to a long balcony on each side, then up again to a tower top with a telescope (Look at the town, or Get reward for 4 stars a day) and a zip line all the way down to town.
+- The Map has a new Castle view.
+- Still to come from Mira's pages: songs sung out loud by the doll on a bigger stage, doors in every place except the Pet Garden, and a second floor in the VIP room.
