@@ -12744,7 +12744,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 420, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
     grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 200, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
     wardrobe: { n: 'Wardrobe Shop', cx: -3200, cz: 3200, r: 500, wh: 330, open: true, sky: ['#ffd0e8', '#fff2f8'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff9ec9' },
-    vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 420, wh: 330, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
+    vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 600, wh: 1100, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
     ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 420, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
   /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
@@ -12809,9 +12809,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', s: 'skyDeck', k: 'box', x0: 940, x1: 1080, z0: 1600, z1: 1700, h: 250, c: ['#fff1d6', '#ffb347'] },
     { a: 'town', s: 'skyDeck', k: 'box', x0: 1080, x1: 1400, z0: 1625, z1: 1675, h: 250, c: ['#ffffff', '#ffb347'] },
     { a: 'town', n: 'Balance Beam Finish', s: 'skyDeck', k: 'box', x0: 1400, x1: 1540, z0: 1580, z1: 1720, h: 250, c: ['#fff4c2', '#ffd34e'] },
-    /* the VIP Room's second floor: a golden staircase up to the Sky Lounge */
-    { a: 'vip', k: 'ramp', sx: 0, sz: -110, ex: 0, ez: -200, w: 80, h0: 0, h1: 90, c: ['#ffffff', '#ffd34e'] },
-    { a: 'vip', n: 'VIP Sky Lounge', k: 'box', x0: -240, x1: 240, z0: -330, z1: -200, h: 90, c: ['#fff4d8', '#8a5cd8'] },
+    /* the VIP Room's second floor, very high: a zigzag of golden staircases with landings, up to the Sky Lounge at 600 */
+    { a: 'vip', k: 'ramp', sx: -300, sz: 300, ex: -300, ez: -100, w: 80, h0: 0, h1: 150, c: ['#ffffff', '#ffd34e'] },
+    { a: 'vip', k: 'box', x0: -340, x1: -260, z0: -180, z1: -100, h: 150, c: ['#fff4d8', '#8a5cd8'] },
+    { a: 'vip', k: 'ramp', sx: -260, sz: -140, ex: 0, ez: -140, w: 80, h0: 150, h1: 300, c: ['#ffffff', '#ffd34e'] },
+    { a: 'vip', k: 'box', x0: 0, x1: 80, z0: -180, z1: -100, h: 300, c: ['#fff4d8', '#8a5cd8'] },
+    { a: 'vip', k: 'ramp', sx: 40, sz: -180, ex: 40, ez: -330, w: 80, h0: 300, h1: 450, c: ['#ffffff', '#ffd34e'] },
+    { a: 'vip', k: 'box', x0: 0, x1: 80, z0: -410, z1: -330, h: 450, c: ['#fff4d8', '#8a5cd8'] },
+    { a: 'vip', k: 'ramp', sx: 0, sz: -370, ex: -240, ez: -370, w: 80, h0: 450, h1: 600, c: ['#ffffff', '#ffd34e'] },
+    { a: 'vip', n: 'VIP Sky Lounge', k: 'box', x0: -420, x1: -240, z0: -410, z1: -250, h: 600, c: ['#fff4d8', '#8a5cd8'] },
     /* the Concert Stage, east of town: steps up to a big stage */
     { a: 'town', k: 'ramp', sx: 500, sz: -30, ex: 600, ez: -30, w: 120, h0: 0, h1: 36, c: ['#ffffff', '#ff9ec9'] },
     { a: 'town', n: 'Concert Stage', k: 'box', x0: 600, x1: 860, z0: -130, z1: 70, h: 36, c: ['#8a1f4a', '#ffd34e'] },
@@ -12858,7 +12864,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'deckzipI', n: 'Sun Top long zip line', a: 'town', s: 'skyDeck', from: { x: 1000, z: 60, h: 860 }, to: { x: 1040, z: 500, h: 680 }, where: 'across to Cloud Nest' },
     { id: 'castlezipW', n: 'West Tower zip line', a: 'town', s: 'royalCastle', from: { x: -405, z: -1445, h: 600 }, to: { x: -110, z: -420, h: 0 }, where: 'all the way down to Ribbon Town' },
     { id: 'castlezipE', n: 'East Tower zip line', a: 'town', s: 'royalCastle', from: { x: 405, z: -1445, h: 600 }, to: { x: 110, z: -420, h: 0 }, where: 'all the way down to Ribbon Town' },
-    { id: 'vipzip', n: 'VIP zip line', a: 'vip', pub: true, from: { x: 200, z: -250, h: 90 }, to: { x: 0, z: 70, h: 0 }, where: 'swooping down to the VIP floor' },
+    { id: 'vipzip', n: 'VIP zip line', a: 'vip', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down to the VIP floor' },
     { id: 'deckzipJ', n: 'Cloud Garden zip line', a: 'town', s: 'skyDeck', from: { x: 740, z: 900, h: 380 }, to: { x: 620, z: 1100, h: 250 }, where: 'down to Flower Island' }
   ];
   function ribGround(a, x, z, all) {
@@ -12879,7 +12885,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribPlaces() {
     var a = RIB.data.town.area, c = RIB.data.codes, list;
     if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -140, col: '#ff7eb6' }, { id: 'wardloft', n: 'Hat loft', fx: 290, fz: -215, col: '#b388ff' }, { id: 'warddash', n: 'Dress Dash start', fx: -100, fz: 140, col: '#ff7eb6' }, { id: 'warddashfin', n: 'Dress Dash Finish', fx: -115, fz: -70, col: '#ffd34e' }, { id: 'hurstart', n: 'Hat Hurdles start', fx: 100, fz: 140, col: '#b388ff' }, { id: 'hurfin', n: 'Hat Hurdles Finish', fx: 115, fz: -70, col: '#ffd34e' }, { id: 'wardzipK', n: 'Hat Loft zip line', fx: 350, fz: -160, col: '#ff4f9a', zip: 'wardzipK' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }].concat(c.skyDeck ? [{ id: 'deckcloset', n: 'Balcony closet', fx: -212, fz: -248, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: -260, fz: -248, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: -308, fz: -248, col: '#ffd34e' }, { id: 'wardzipE', n: 'Balcony zip line', fx: -340, fz: -200, col: '#ff4f9a', zip: 'wardzipE' }] : []);
-    if (a === 'vip') return [{ id: 'viplounge', n: 'Sky Lounge closet', fx: -140, fz: -285, col: '#ff7eb6' }, { id: 'vipgift', n: 'VIP gift', fx: 120, fz: -285, col: '#ffd34e' }, { id: 'vipzip', n: 'VIP zip line', fx: 200, fz: -250, col: '#ff4f9a', zip: 'vipzip' }, { id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
+    if (a === 'vip') return [{ id: 'viplounge', n: 'Sky Lounge closet', fx: -385, fz: -300, col: '#ff7eb6' }, { id: 'vipgift', n: 'VIP gift', fx: -275, fz: -340, col: '#ffd34e' }, { id: 'vipzip', n: 'VIP zip line', fx: -300, fz: -262, col: '#ff4f9a', zip: 'vipzip' }, { id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a === 'passage') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'pool', n: 'Sea pool', fx: -62, fz: -50, col: '#4fd8ff' }];
     if (a === 'sea') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'chest', n: 'Treasure chest', fx: 90, fz: -96, col: '#ffd34e' }];
     if (a !== 'town') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }];
@@ -13282,7 +13288,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id !== 'sea') for (i = 0; i < NR / 2; i++) ringPts.push([(i + 0.5) / (NR / 2) * 6.283, (A.r - 8) * 0.6]);   /* a second, inner ring so the bigger room is not empty */
       for (i = 0; i < ringPts.length; i++) {
         var a = ringPts[i][0], x = Math.cos(a) * ringPts[i][1], z = Math.sin(a) * ringPts[i][1], first = g.children.length;
-        if (id === 'vip' && z < -150 && Math.abs(x) < 300 && Math.hypot(x, z) < 330) continue;   /* leave room for the upstairs */
+        if (id === 'vip' && RIB_LIFTS.some(function (q) { if (q.a !== 'vip') return false; var xa = q.k === 'box' ? q.x0 : Math.min(q.sx, q.ex) - q.w / 2, xb = q.k === 'box' ? q.x1 : Math.max(q.sx, q.ex) + q.w / 2, za = q.k === 'box' ? q.z0 : Math.min(q.sz, q.ez) - q.w / 2, zb = q.k === 'box' ? q.z1 : Math.max(q.sz, q.ez) + q.w / 2; return x > xa - 40 && x < xb + 40 && z > za - 40 && z < zb + 40; })) continue;   /* leave room for the stairs */
         if (id === 'wardrobe' && ((Math.abs(x + 220) < 60 && z > -300 && z < 130) || (x < -110 && x > -420 && z > -310 && z < -120) || (x > 170 && x < 420 && z > -310 && z < 80))) continue;   /* leave room for the secret stairs */
         if (id === 'room') { if (i % 2) { cyl(3, 4, 34, '#d9a83a', x, 17, z); var fl = ball(5, '#ffd34e', x, 39, z); fl.material = new TH.MeshBasicMaterial({ color: '#ffd34e' }); } else { box(30, 52, 12, '#8a5a3a', x, 26, z).rotation.y = -a + Math.PI / 2; ball(6, ['#ff5c7a', '#4fb3ec', '#9be37f'][i % 3], x, 58, z); } }
         else if (id === 'passage') { if (i % 2) { var rk = ball(18 + (i % 3) * 5, '#2f7f8f', x, 10, z); rk.scale.y = 1.4; } else { var sh = ball(11, i % 4 ? '#ff9ec4' : '#ffd9a8', x, 7, z); sh.scale.set(1.2, 0.7, 1); ball(4, '#ffffff', x, 15, z); } mesh(new TH.ConeGeometry(4, 30 + (i % 4) * 8, 6), '#3fbf8a', x * 0.9, 15, z * 0.9); }
@@ -13316,15 +13322,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         box(34, 60, 4, '#ffd34e', 92, 32, -74); box(28, 52, 1, '#dff6ff', 92, 32, -71.5); box(60, 2, 2, '#ffd34e', 96, 52, -34);
         ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { var gw = mesh(new TH.ConeGeometry(9, 32, 12), c, 74 + k * 14, 33, -34); gw.userData.k = k; ball(3.4, c, 74 + k * 14, 50, -34); });
         [66, 126].forEach(function (x) { cyl(1.2, 1.2, 52, '#ffd34e', x, 26, -34, 8); });
-        /* the Sky Lounge upstairs: a sofa, a big mirror, a second closet, a gift, a chandelier and a zip line post */
-        var U = 90;
-        box(70, 14, 26, '#8a5cd8', -60, U + 7, -300); box(70, 22, 6, '#6a3fb0', -60, U + 18, -311); [-98, -22].forEach(function (x) { box(6, 18, 26, '#6a3fb0', x, U + 9, -300); });
-        box(44, 6, 20, '#ffd34e', -60, U + 14, -262); [-76, -44].forEach(function (x) { cyl(1.4, 1.4, 12, '#d9a83a', x, U + 6, -262, 8); });
-        box(100, 90, 5, '#ffd34e', 0, U + 52, -327); box(88, 78, 2, '#dff6ff', 0, U + 52, -324);
-        box(34, 60, 4, '#ffd34e', -150, U + 32, -318); box(28, 52, 1, '#dff6ff', -150, U + 32, -315.5); ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { mesh(new TH.ConeGeometry(8, 28, 12), c, -184 + k * 12, U + 15, -286); });
-        box(26, 18, 22, '#ffd34e', 120, U + 9, -285); box(28, 5, 24, '#ffffff', 120, U + 20, -285); box(5, 18.5, 22.5, '#ff5fa2', 120, U + 9, -285); ball(6, '#ff5fa2', 120, U + 27, -285);
-        cyl(1, 1, 60, '#d9a83a', 0, 250, -180, 6); for (i = 0; i < 8; i++) { var ca = i / 8 * 6.283; ball(3.4, '#fff3a8', Math.cos(ca) * 26, 214, -180 + Math.sin(ca) * 26).material = new TH.MeshBasicMaterial({ color: '#fff3a8' }); } cyl(26, 26, 2, '#ffd34e', 0, 218, -180, 18);
-        cyl(1.8, 2.2, 34, '#d9a83a', 200, U + 17, -250, 8); ball(4, '#ff4f9a', 200, U + 36, -250); box(16, 3, 3, '#ffd34e', 200, U + 30, -250);
+        /* the Sky Lounge, 600 up: a sofa, a big mirror, a second closet, a gift, a chandelier and a zip line post */
+        var U = 600;
+        box(70, 14, 26, '#8a5cd8', -350, U + 7, -380); box(70, 22, 6, '#6a3fb0', -350, U + 18, -392); [-388, -312].forEach(function (x) { box(6, 18, 26, '#6a3fb0', x, U + 9, -380); });
+        box(44, 6, 20, '#ffd34e', -350, U + 14, -345); [-366, -334].forEach(function (x) { cyl(1.4, 1.4, 12, '#d9a83a', x, U + 6, -345, 8); });
+        box(100, 90, 5, '#ffd34e', -330, U + 52, -408); box(88, 78, 2, '#dff6ff', -330, U + 52, -405);
+        box(4, 60, 34, '#ffd34e', -417, U + 32, -300); box(1, 52, 28, '#dff6ff', -414.5, U + 32, -300); ['#ff5fa2', '#8a4de0', '#4fb3ec', '#ffd34e'].forEach(function (c, k) { mesh(new TH.ConeGeometry(8, 28, 12), c, -402, U + 15, -314 + k * 12); });
+        box(26, 18, 22, '#ffd34e', -275, U + 9, -340); box(28, 5, 24, '#ffffff', -275, U + 20, -340); box(5, 18.5, 22.5, '#ff5fa2', -275, U + 9, -340); ball(6, '#ff5fa2', -275, U + 27, -340);
+        cyl(1, 1, 70, '#d9a83a', -330, U + 230, -330, 6); for (i = 0; i < 8; i++) { var ca = i / 8 * 6.283; ball(3.4, '#fff3a8', -330 + Math.cos(ca) * 26, U + 190, -330 + Math.sin(ca) * 26).material = new TH.MeshBasicMaterial({ color: '#fff3a8' }); } cyl(26, 26, 2, '#ffd34e', -330, U + 194, -330, 18);
+        cyl(1.8, 2.2, 34, '#d9a83a', -300, U + 17, -262, 8); ball(4, '#ff4f9a', -300, U + 36, -262); box(16, 3, 3, '#ffd34e', -300, U + 30, -262);
       }
       if (id === 'room') {
         RIB.gifts = [[-80, -20, '#ffd34e', 'crown'], [0, -80, '#ff7eb6', 'wand'], [80, -20, '#4fb3ec', 'wings']].map(function (q) {

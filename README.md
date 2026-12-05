@@ -383,4 +383,4 @@ A big new stage east of town (also on the Map, no magic word needed): curtains, 
 - The voice is the device's speech voice reading each line, not a real sung melody.
 
 ## VIP second floor (Ribbon's Dress Up)
-In the VIP Room, a golden staircase now climbs from the red carpet to the **VIP Sky Lounge**: a sofa, a big mirror, a second VIP closet, a gift (3 stars a day) and a zip line down to the VIP floor.
+In the VIP Room (now a bigger room), a zigzag of golden staircases with landings climbs 600 high to the **VIP Sky Lounge**: a sofa, a big mirror, a second VIP closet, a gift (3 stars a day) and a zip line all the way down to the VIP floor.
