@@ -14591,13 +14591,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
       var sg = sign(p.n, p.col, p.x, p.id === 'secret' ? 182 : p.id === 'pets' ? 96 : p.id === 'house' ? 102 : p.lv ? 70 : 132, p.z); if (p.lv) lvg(p).add(sg);
     });
-    /* trees, lamps and flowers round the town */
-    [[46, 395, ring1], [64, RIB_R2 + 30, ring2], [84, RIB_R3 + 30, lv3]].forEach(function (rg) {
-      for (i = 0; i < rg[0]; i++) {
-        var an = i / rg[0] * 6.283 + (i % 3) * 0.03, rad = rg[1] + (i * 37 % 60), tx = Math.cos(an) * rad, tz = Math.sin(an) * rad;
-        cyl(5, 7, 30, '#9a6a44', tx, 15, tz, rg[2], 7); RIB.canopy.push(ball(28, ['#7ccf6a', '#ff9ed8', '#5fbf8a', '#ffc2dd'][i % 4], tx, 48, tz, rg[2]), ball(18, ['#9be37f', '#ffc9ec', '#7fd8a8', '#ffe0ef'][i % 4], tx + 10, 66, tz + 4, rg[2]));
-      }
-    });
+    /* lamps and flowers round the town (the trees were taken out) */
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
     /* a welcome arch with a big ribbon bow */

@@ -397,3 +397,5 @@ Each room has a door spot to go back outside.
 - **600-high stairs everywhere.** VIP Lobby, My House, Backstage (Contest Stage) and Star Hall rooms are now big (600 wide) and each has the same zigzag staircase up to a Sky Lounge 600 high, with a daily star reward and a zip line all the way down. The Concert Stage has a long staircase behind it up to the **Concert Sky Stage** (600 high) with a daily reward and a zip line down to the crowd. (The Wardrobe Shop already has its own upstairs, so it was left alone.)
 - **Codes button** (next to Map): a book listing every magic word and what it does, with a tick on the ones you have opened.
 - **The castle is locked.** Typing `royal castle` (or `secret castle`) only works after the Sky Deck is open. Before that the gates are locked and the book shows it as `? ? ?`.
+
+- **No trees in town.** The round trees around Ribbon Town were removed (lamps and flowers stay).
