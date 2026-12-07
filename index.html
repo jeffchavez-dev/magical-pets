@@ -14654,7 +14654,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (mx || mz) {
       var step = 105 * dt, nx = t.x + mx * step, nz = t.z + mz * step;
       var area = ribArea(), inTown = t.area === 'town';
-      if (inTown) RIB.solid.forEach(function (o) { var ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz), min = o.r + 7; if (od < min && od > 0.01) { nx = o.x + ox / od * min; nz = o.z + oz / od * min; } });
+      /* no invisible walls: the fountain, buildings, lamps and arch no longer push the doll away */
       var out = Math.hypot(nx, nz), lim = inTown ? area.r : area.r - 22; if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
       var gOld = ribGround(t.area, t.x, t.z), gNew = ribGround(t.area, nx, nz), air = RIB.airY || 0;
       if (air > 3 && RIB.safe && RIB.safe.a === t.area && !RIB.zip && !RIB.slide) gOld = Math.max(gOld, RIB.safe.h);   /* in a hop over a gap, you count from the block you left */
