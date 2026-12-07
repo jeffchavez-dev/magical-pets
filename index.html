@@ -12583,7 +12583,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'pond', n: 'Star Pond', lv: 2, x: 420, z: 290, fx: 365, fz: 250, col: '#7fd8ff', text: 'A pretty pond with a rainbow over it. More to do here soon.' }
   ];
   /* stars are earned by playing; the town grows when you have enough (the numbers are trial values for Mira) */
-  var RIB_LV2 = 30, RIB_LV3 = 80, RIB_R1 = 370, RIB_R2 = 560, RIB_R3 = 740;
+  var RIB_LV2 = 30, RIB_LV3 = 80, RIB_R1 = 1000, RIB_R2 = 1400, RIB_R3 = 1800;
   function ribLevelOf(n) { return n >= RIB_LV3 ? 3 : n >= RIB_LV2 ? 2 : 1; }
   function ribLevel() { return RIB.data ? ribLevelOf(RIB.data.stars) : 1; }
   var RIB_HALL_COINS = 24, RIB_HALL_STARS = 5, RIB_HALL_SECS = 1800;
@@ -14532,10 +14532,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); tex.needsUpdate = true; });
       return sp;
     }
-    sc.fog = new TH.Fog('#ffd9ec', 520, 1100);
+    sc.fog = new TH.Fog('#ffd9ec', 900, 2400);
     sc.add(new TH.HemisphereLight(0xffffff, 0xb890cc, 0.74)); var sun = new TH.DirectionalLight(0xfff0dd, 0.42); sun.position.set(-200, 500, 250); sc.add(sun);
     /* ground: lawn, the round plaza and a path to every place */
-    RIB.lawn = disc(1100, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
+    RIB.lawn = disc(3400, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
     var lv2 = new TH.Group(), ring1 = new TH.Group(), lv3 = new TH.Group(), ring2 = new TH.Group(); sc.add(lv2, ring1, lv3, ring2); RIB.lv2 = lv2; RIB.ring1 = ring1; RIB.lv3 = lv3; RIB.ring2 = ring2;
     function lvg(p) { return p.lv === 3 ? lv3 : p.lv ? lv2 : sc; }
     var lvDisc3 = new TH.Mesh(new TH.CircleGeometry(RIB_R3 + 30, 72), mat('#c8ecb4')); lvDisc3.rotation.x = -Math.PI / 2; lvDisc3.position.y = -0.1; lv3.add(lvDisc3);
