@@ -399,3 +399,5 @@ Each room has a door spot to go back outside.
 - **The castle is locked.** Typing `royal castle` (or `secret castle`) only works after the Sky Deck is open. Before that the gates are locked and the book shows it as `? ? ?`.
 
 - **No trees in town.** The round trees around Ribbon Town were removed (lamps and flowers stay).
+
+- **Concert stairs code.** The staircase up to the Concert Sky Stage is hidden until you type `concert stairs` (or `sky stage`) in the code box. It is listed in the Codes book.

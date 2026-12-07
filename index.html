@@ -12719,6 +12719,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     'ribbons dress up': { key: 'ribbonsDressUp', room: 'ribbon', msg: 'Brand-new things! A ribbon gate has appeared, and new items are in your wardrobe.' },
     'royal castle': { key: 'royalCastle', msg: 'Two golden staircases have appeared north of the Big Painting. They go up to a secret castle in the sky!' },
     'secret castle': { key: 'royalCastle', msg: 'Two golden staircases have appeared north of the Big Painting. They go up to a secret castle in the sky!' },
+    'concert stairs': { key: 'concertStairs', msg: 'A long staircase has appeared behind the Concert Stage! It goes 600 up to the Concert Sky Stage.' },
+    'sky stage': { key: 'concertStairs', msg: 'A long staircase has appeared behind the Concert Stage! It goes 600 up to the Concert Sky Stage.' },
     'sky deck': { key: 'skyDeck', msg: 'Secret stairs have appeared in the Wardrobe Shop, and a tall pink staircase to the Sky Deck behind your starting spot in town!' } };
   /* fun codes: some give stars once, some do something every time. Typed in the same code box as the secret door words. */
   function ribGift(key, n, msg) { var d = RIB.data; if (d.codes[key]) return 'You already used that one. It gave its stars.'; d.codes[key] = true; RIB.addStars(n, 'secret code'); return msg; }
@@ -12827,8 +12829,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', k: 'ramp', sx: 500, sz: -30, ex: 600, ez: -30, w: 120, h0: 0, h1: 36, c: ['#ffffff', '#ff9ec9'] },
     { a: 'town', n: 'Concert Stage', k: 'box', x0: 600, x1: 860, z0: -130, z1: 70, h: 36, c: ['#8a1f4a', '#ffd34e'] },
     /* the Concert Sky Stage: 600 steps up behind the Concert Stage */
-    { a: 'town', k: 'ramp', sx: 870, sz: -30, ex: 1470, ez: -30, w: 70, h0: 0, h1: 600, c: ['#ffffff', '#ff9ec9'] },
-    { a: 'town', n: 'Concert Sky Stage', k: 'box', x0: 1470, x1: 1590, z0: -90, z1: 30, h: 600, c: ['#8a1f4a', '#ffd34e'] },
+    { a: 'town', s: 'concertStairs', k: 'ramp', sx: 870, sz: -30, ex: 1470, ez: -30, w: 70, h0: 0, h1: 600, c: ['#ffffff', '#ff9ec9'] },
+    { a: 'town', s: 'concertStairs', n: 'Concert Sky Stage', k: 'box', x0: 1470, x1: 1590, z0: -90, z1: 30, h: 600, c: ['#8a1f4a', '#ffd34e'] },
     /* the Royal Castle in the sky, north of town: two golden staircases go up to the courtyard. Opened by the magic word. */
     { a: 'town', s: 'royalCastle', k: 'ramp', sx: -170, sz: -330, ex: -170, ez: -900, w: 80, h0: 0, h1: 300, c: ['#ffffff', '#ffd9a8'] },
     { a: 'town', s: 'royalCastle', k: 'ramp', sx: 170, sz: -330, ex: 170, ez: -900, w: 80, h0: 0, h1: 300, c: ['#ffffff', '#ffd9a8'] },
@@ -12878,7 +12880,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'myhousezip', n: 'House zip line', a: 'myhouse', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'backstagezip', n: 'Backstage zip line', a: 'backstage', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'hallroomzip', n: 'Star Hall zip line', a: 'hallroom', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
-    { id: 'concertzip', n: 'Concert Sky Stage zip line', a: 'town', pub: true, from: { x: 1500, z: 0, h: 600 }, to: { x: 480, z: 70, h: 0 }, where: 'all the way down to the Concert Stage crowd' },
+    { id: 'concertzip', n: 'Concert Sky Stage zip line', a: 'town', s: 'concertStairs', from: { x: 1500, z: 0, h: 600 }, to: { x: 480, z: 70, h: 0 }, where: 'all the way down to the Concert Stage crowd' },
     { id: 'vipzip', n: 'VIP zip line', a: 'vip', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down to the VIP floor' },
     { id: 'deckzipJ', n: 'Cloud Garden zip line', a: 'town', s: 'skyDeck', from: { x: 740, z: 900, h: 380 }, to: { x: 620, z: 1100, h: 250 }, where: 'down to Flower Island' }
   ];
@@ -12912,7 +12914,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     list = RIB_PLACES.filter(function (q) { return !q.lv || q.lv <= ribLevel(); });
     if (c.skyDeck) list.push({ id: 'deckcloset', n: 'Sky Deck closet', fx: 182, fz: 856, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: 230, fz: 856, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: 278, fz: 856, col: '#ffd34e' }, { id: 'deckslide', n: 'Slide', fx: 160, fz: 725, col: '#b388ff' }, { id: 'decktele', n: 'Telescope', fx: 320, fz: 765, col: '#4fb3ec' }, { id: 'deckwell', n: 'Wishing well', fx: 620, fz: 758, col: '#7fd8ff' }, { id: 'deckroof', n: 'Star Roof', fx: -230, fz: 790, col: '#ffd34e' }, { id: 'deckbird', n: 'Bird house', fx: 1000, fz: 790, col: '#4fb3ec' }, { id: 'deckmoon', n: 'Moon Top', fx: -600, fz: 790, col: '#b7c4ff' }, { id: 'decknest', n: 'Cloud Nest', fx: 1000, fz: 450, col: '#ffb27a' }, { id: 'deckisland', n: 'Flower Island', fx: 620, fz: 1160, col: '#7ccf6a' }, { id: 'deckpeak', n: 'Star Peak', fx: -960, fz: 790, col: '#ffa63d' }, { id: 'decksun', n: 'Sun Top', fx: 1000, fz: 110, col: '#ffb347' }, { id: 'deckhop', n: 'Cloud Hop start', fx: 620, fz: 1230, col: '#7fd8ff' }, { id: 'deckhopfin', n: 'Cloud Hop Finish', fx: 620, fz: 1770, col: '#ffd34e' }, { id: 'deckzipA', n: 'Star Peak zip line', fx: -900, fz: 850, col: '#ff4f9a', zip: 'deckzipA' }, { id: 'deckzipB', n: 'Sun Top zip line', fx: 1000, fz: 170, col: '#ff4f9a', zip: 'deckzipB' }, { id: 'deckzipC', n: 'Moon Top zip line', fx: -540, fz: 850, col: '#ff4f9a', zip: 'deckzipC' }, { id: 'deckzipD', n: 'Cloud Nest zip line', fx: 1000, fz: 400, col: '#ff4f9a', zip: 'deckzipD' }, { id: 'deckzipF', n: 'Star Roof zip line', fx: -230, fz: 860, col: '#ff4f9a', zip: 'deckzipF' }, { id: 'deckzipG', n: 'Star Peak long zip line', fx: -1000, fz: 800, col: '#ff4f9a', zip: 'deckzipG' }, { id: 'deckzipH', n: 'Rainbow Top zip line', fx: 1000, fz: 850, col: '#ff4f9a', zip: 'deckzipH' }, { id: 'deckzipI', n: 'Sun Top long zip line', fx: 1000, fz: 60, col: '#ff4f9a', zip: 'deckzipI' }, { id: 'deckzipJ', n: 'Cloud Garden zip line', fx: 740, fz: 900, col: '#ff4f9a', zip: 'deckzipJ' }, { id: 'moonstart', n: 'Moon Steps start', fx: -620, fz: 1230, col: '#b7c4ff' }, { id: 'moonfin', n: 'Moon Steps Finish', fx: -600, fz: 1770, col: '#ffd34e' }, { id: 'beamstart', n: 'Balance Beam start', fx: 1000, fz: 1230, col: '#ffb347' }, { id: 'beamfin', n: 'Balance Beam Finish', fx: 1470, fz: 1650, col: '#ffd34e' });
     if (c.royalCastle) list.push({ id: 'castleseat', n: 'Royal Seat', fx: 0, fz: -1405, col: '#c9304f' }, { id: 'castledress', n: 'Dress Room', fx: -190, fz: -1180, col: '#ff7eb6' }, { id: 'castlesongs', n: 'Music Room', fx: 190, fz: -1180, col: '#b388ff' }, { id: 'castlegift', n: 'Treasure Room', fx: -180, fz: -1030, col: '#ffd34e' }, { id: 'castleplay', n: 'Play Room', fx: 215, fz: -1060, col: '#4fb3ec' }, { id: 'castlemp', n: 'Magical Pets portal', fx: -250, fz: -960, col: '#b388ff' }, { id: 'castleout', n: 'Out portal', fx: 250, fz: -960, col: '#4fd8ff' }, { id: 'castlescopeW', n: 'West telescope', fx: -330, fz: -1470, col: '#4fb3ec' }, { id: 'castlescopeE', n: 'East telescope', fx: 330, fz: -1470, col: '#4fb3ec' }, { id: 'castlezipW', n: 'West Tower zip line', fx: -405, fz: -1445, col: '#ff4f9a', zip: 'castlezipW' }, { id: 'castlezipE', n: 'East Tower zip line', fx: 405, fz: -1445, col: '#ff4f9a', zip: 'castlezipE' });
-    list.push({ id: 'concert', n: 'Concert Stage', fx: 710, fz: -30, col: '#ff4f9a' }, { id: 'concerttop', n: 'Concert Sky Stage', fx: 1560, fz: -30, col: '#ffd34e' }, { id: 'concertzip', n: 'Concert Sky Stage zip line', fx: 1500, fz: 0, col: '#ff4f9a', zip: 'concertzip' });
+    list.push({ id: 'concert', n: 'Concert Stage', fx: 710, fz: -30, col: '#ff4f9a' }); if (c.concertStairs) list.push({ id: 'concerttop', n: 'Concert Sky Stage', fx: 1560, fz: -30, col: '#ffd34e' }, { id: 'concertzip', n: 'Concert Sky Stage zip line', fx: 1500, fz: 0, col: '#ff4f9a', zip: 'concertzip' });
     if (c.mermaid) list.push({ id: 'passage', n: 'Secret passage', fx: 150, fz: -212, col: '#4fd1c5' });
     if (c.ribbonsDressUp) list.push({ id: 'ribbonway', n: 'Ribbon gate', fx: -150, fz: -212, col: '#ff5fa2' });
     return list;
@@ -13013,6 +13015,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var sb = document.querySelector('[data-sea]'); if (sb) sb.hidden = !RIB.data.codes.mermaid;
     var c = RIB.data.codes; if (!RIB.scene) return;
     if (RIB.deckGs) Object.keys(RIB.deckGs).forEach(function (k) { RIB.deckGs[k].visible = !!c.skyDeck; });
+    if (RIB.concGs) Object.keys(RIB.concGs).forEach(function (k) { RIB.concGs[k].visible = !!c.concertStairs; });
     if (RIB.castleGs) Object.keys(RIB.castleGs).forEach(function (k) { RIB.castleGs[k].visible = !!c.royalCastle; });
     if (RIB.way) { RIB.way.passage.visible = c.mermaid; RIB.way.ribbon.visible = c.ribbonsDressUp; }
   };
@@ -13052,7 +13055,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var TH = THREE;
     RIB_LIFTS.forEach(function (q) {
       var par = q.a === 'town' ? RIB.scene : RIB.roomG[q.a]; if (!par) return;
-      if (q.s === 'royalCastle') { if (!RIB.castleGs[q.a]) { RIB.castleGs[q.a] = new TH.Group(); par.add(RIB.castleGs[q.a]); } par = RIB.castleGs[q.a]; }
+      if (q.s === 'concertStairs') { if (!RIB.concGs[q.a]) { RIB.concGs[q.a] = new TH.Group(); par.add(RIB.concGs[q.a]); } par = RIB.concGs[q.a]; }
+      else if (q.s === 'royalCastle') { if (!RIB.castleGs[q.a]) { RIB.castleGs[q.a] = new TH.Group(); par.add(RIB.castleGs[q.a]); } par = RIB.castleGs[q.a]; }
       else if (q.s) { if (!RIB.deckGs[q.a]) { RIB.deckGs[q.a] = new TH.Group(); par.add(RIB.deckGs[q.a]); } par = RIB.deckGs[q.a]; }
       function add(geo, c, x, y, z, ry) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; par.add(m); return m; }
       if (q.k === 'box') {
@@ -13128,7 +13132,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       q.m = top; q.sq = 0; RIB.tramps.push(q);
     });
     RIB_ZIPS.forEach(function (z) {
-      var par = z.pub ? (z.a === 'town' ? RIB.scene : RIB.roomG[z.a]) : z.s === 'royalCastle' ? RIB.castleGs[z.a] : RIB.deckGs[z.a]; if (!par) return;
+      var par = z.pub ? (z.a === 'town' ? RIB.scene : RIB.roomG[z.a]) : z.s === 'concertStairs' ? RIB.concGs[z.a] : z.s === 'royalCastle' ? RIB.castleGs[z.a] : RIB.deckGs[z.a]; if (!par) return;
       function add(geo, c, x, y, zz) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, zz); par.add(m); return m; }
       var A = new TH.Vector3(z.from.x, z.from.h + 34, z.from.z), B = new TH.Vector3(z.to.x, z.to.h + 34, z.to.z), len = A.distanceTo(B);
       var cg = new TH.CylinderGeometry(0.9, 0.9, len, 6); cg.rotateX(Math.PI / 2);
@@ -13261,11 +13265,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       g.add(fg); RIB.fans.push({ m: fg, p: i * 0.7 });
     }
     /* the Concert Sky Stage, 600 up: a golden star, speakers and a sign */
-    var Y2 = 600; add(new TH.OctahedronGeometry(16), '#fff3a8', 1560, Y2 + 70, -30).scale.y = 1.4; add(new TH.CylinderGeometry(2, 3, 50, 8), '#d9a83a', 1560, Y2 + 25, -30);
+    var Y2 = 600, nk0 = g.children.length; add(new TH.OctahedronGeometry(16), '#fff3a8', 1560, Y2 + 70, -30).scale.y = 1.4; add(new TH.CylinderGeometry(2, 3, 50, 8), '#d9a83a', 1560, Y2 + 25, -30);
     [-70, 10].forEach(function (z) { add(new TH.BoxGeometry(22, 50, 22), '#2a1450', 1575, Y2 + 25, z); add(new TH.CylinderGeometry(7, 8, 3, 12), '#ffd34e', 1563.5, Y2 + 20, z).rotation.z = Math.PI / 2; });
     add(new TH.CylinderGeometry(1, 1.4, 30, 6), '#d9a83a', 1530, Y2 + 15, -30); add(new TH.SphereGeometry(3, 10, 8), '#2a1450', 1530, Y2 + 32, -30);
     var sc = document.createElement('canvas'); sc.width = 380; sc.height = 72; var sx = sc.getContext('2d'); sx.fillStyle = 'rgba(138,31,74,.9)'; sx.fillRect(0, 0, 380, 72); sx.strokeStyle = '#ffd34e'; sx.lineWidth = 5; sx.strokeRect(3, 3, 374, 66); sx.fillStyle = '#fff'; sx.font = 'bold 32px sans-serif'; sx.textAlign = 'center'; sx.fillText('Concert Sky Stage', 190, 48);
     var ssp = new TH.Sprite(new TH.SpriteMaterial({ map: new TH.CanvasTexture(sc), transparent: true, depthWrite: false })); ssp.scale.set(100, 19, 1); ssp.position.set(1530, Y2 + 120, -30); g.add(ssp);
+    var skyG = new TH.Group(); g.children.slice(nk0).forEach(function (m) { skyG.add(m); }); g.add(skyG); RIB.concGs.props = skyG; skyG.visible = !!RIB.data.codes.concertStairs;
     /* the stage is made of lifts; show it as a place on the map */
   };
   RIB.moveSing = function (dt) {
@@ -14187,7 +14192,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['friends', 'Always Best Friends'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.filter(function (q) { return q[0] !== 'friends'; }).map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', dashDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
@@ -14603,7 +14608,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var hole = mesh(new TH.CircleGeometry(21, 28), w[3], 0, 22, -1, g); hole.material = new TH.MeshBasicMaterial({ color: w[3], side: TH.DoubleSide });
       if (w[0] === 'ribbon') bow(0, 58, 0, 1, g); else [-1, 0, 1].forEach(function (k) { ball(5, '#ff9ec4', k * 18, 52 - Math.abs(k) * 8, 0, g); });
     });
-    RIB.buildRooms(mat); RIB.deckGs = {}; RIB.castleGs = {}; RIB.buildLifts(mat); RIB.buildDeckProps(mat, 'wardrobe', -260, 253, Math.PI, 200); RIB.buildDeckProps(mat, 'town', 230, 355, 0, 380); RIB.buildDeckExtra(mat); RIB.buildFun(mat); RIB.buildCastle(mat); RIB.buildConcert(mat); Object.keys(RIB.castleGs).forEach(function (k) { RIB.castleGs[k].visible = !!RIB.data.codes.royalCastle; }); Object.keys(RIB.deckGs).forEach(function (k) { RIB.deckGs[k].visible = !!RIB.data.codes.skyDeck; }); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
+    RIB.buildRooms(mat); RIB.deckGs = {}; RIB.castleGs = {}; RIB.concGs = {}; RIB.buildLifts(mat); RIB.buildDeckProps(mat, 'wardrobe', -260, 253, Math.PI, 200); RIB.buildDeckProps(mat, 'town', 230, 355, 0, 380); RIB.buildDeckExtra(mat); RIB.buildFun(mat); RIB.buildCastle(mat); RIB.buildConcert(mat); Object.keys(RIB.castleGs).forEach(function (k) { RIB.castleGs[k].visible = !!RIB.data.codes.royalCastle; }); Object.keys(RIB.deckGs).forEach(function (k) { RIB.deckGs[k].visible = !!RIB.data.codes.skyDeck; }); Object.keys(RIB.concGs).forEach(function (k) { RIB.concGs[k].visible = !!RIB.data.codes.concertStairs; }); RIB.buildStage(mat); RIB.buildPicks(mat); RIB.petSprites = []; RIB.stockGarden();
     RIB.doll = ribDoll(RIB.liveHero(), mat); sc.add(RIB.doll);
     var shadow = new TH.Mesh(new TH.CircleGeometry(10, 20), new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; sc.add(shadow); RIB.shadow = shadow;
     var mark = new TH.Mesh(new TH.RingGeometry(7, 10, 24), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); mark.rotation.x = -Math.PI / 2; mark.visible = false; sc.add(mark); RIB.mark = mark;
@@ -14799,6 +14804,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var el = $('.rib'); if (!el || !RIB.on || RIB.travelling) return; handlers.ribmapclose(); var c = RIB.data.codes, i;
     var groups = [
       ['Door and stairs codes', [['flower charmed', 'flowerCharmed', 'Opens the secret door by the Big Painting.'], ['sky deck', 'skyDeck', 'Stairs up to the Sky Deck, and the secret balcony in the Wardrobe Shop.'], (c.skyDeck || c.royalCastle) ? ['royal castle', 'royalCastle', 'Two golden staircases to the Royal Castle in the sky. (secret castle works too)'] : ['? ? ?', null, 'LOCKED. A castle is hidden somewhere high. Open the Sky Deck first.']]],
+      ['Concert code', [['concert stairs', 'concertStairs', 'A staircase behind the Concert Stage up to the Concert Sky Stage, 600 high. (sky stage works too)']]],
       ['Passage codes', [['mermaid', 'mermaid', 'The secret passage, the Secret Sea and the Pearl Grotto.'], ['ribbons dress up', 'ribbonsDressUp', 'The Ribbon gate, and new things in your wardrobe.']]],
       ['Star gifts (once each)', [['sparkle', 'sparkle', '2 stars.'], ['star shower', 'starShower', '5 stars.'], ['golden ticket', 'goldenTicket', '10 stars.']]],
       ['Fun codes', [['rainbow', null, 'Your doll is in love with the day.'], ['giant', null, 'You become a giant.'], ['tiny', null, 'Back to normal size.'], ['super big', null, 'SUPER BIG!'], ['super tiny', null, 'Super tiny.'], ['super jump', null, 'Jump much higher (say it again to turn it off).'], ['twirl', null, 'Twirl, twirl, twirl!'], ['let it snow', null, 'Snow falls in town.'], ['summer time', null, 'Sunshine in town.'], ['surprise', null, 'A surprise mood.']]]
