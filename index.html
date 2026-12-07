@@ -12742,17 +12742,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   var RIB_ROOMS = {
     town: { n: 'Ribbon Town', cx: 0, cz: 0, r: 370 },
-    room: { n: 'Secret Room', cx: 3200, cz: 0, r: 260, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
-    passage: { n: 'Secret Passage Room', cx: 0, cz: 3200, r: 260, code: 'mermaid', sky: ['#06304a', '#1f8f9e'], fog: '#17707f', floor: '#7fd0c8', wall: '#1c5a72' },
-    sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 420, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
-    grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 200, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
+    room: { n: 'Secret Room', cx: 3200, cz: 0, r: 600, wh: 1100, tall: true, code: 'flowerCharmed', sky: ['#241447', '#6a3a9e'], fog: '#4a2a7a', floor: '#7a4fb0', wall: '#4b2f80' },
+    passage: { n: 'Secret Passage Room', cx: 0, cz: 3200, r: 600, wh: 1100, tall: true, code: 'mermaid', sky: ['#06304a', '#1f8f9e'], fog: '#17707f', floor: '#7fd0c8', wall: '#1c5a72' },
+    sea: { n: 'Secret Sea', cx: 6400, cz: 3200, r: 600, wh: 1100, tall: true, code: 'mermaid', sky: ['#04264a', '#1b8fc4'], fog: '#0f6f9e', floor: '#ecd9a6', wall: '#0b4a78' },
+    grotto: { n: 'Pearl Grotto', cx: 6400, cz: 0, r: 600, wh: 1100, tall: true, code: 'mermaid', hidden: true, sky: ['#2a1450', '#b86fd0'], fog: '#9a5ab8', floor: '#fff0f7', wall: '#7a3fa0' },
     wardrobe: { n: 'Wardrobe Shop', cx: -3200, cz: 3200, r: 500, wh: 330, open: true, sky: ['#ffd0e8', '#fff2f8'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff9ec9' },
     vip: { n: 'VIP Room', cx: 0, cz: -3200, r: 600, wh: 1100, vip: true, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
     lobby: { n: 'VIP Lobby', cx: 0, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 180 }, sky: ['#2a1450', '#8a5cd8'], fog: '#5a3a9a', floor: '#fff4d8', wall: '#6a3fb0' },
     myhouse: { n: 'My House', cx: 3200, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 165 }, sky: ['#ffd9b0', '#fff2dc'], fog: '#ffe3c4', floor: '#f5d9b0', wall: '#ffc9a0' },
     backstage: { n: 'Backstage', cx: 6400, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 210 }, sky: ['#3a0f2a', '#a8244a'], fog: '#6a1f3a', floor: '#c9974f', wall: '#8a1f4a' },
     hallroom: { n: 'Star Hall', cx: -3200, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 215 }, sky: ['#1a0f55', '#6a3fb0'], fog: '#3a2478', floor: '#f4ecff', wall: '#8a5cd8' },
-    ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 420, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
+    ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 600, wh: 1100, tall: true, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
   /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
      Where you stand is lifted to match. You can only change height a little at a time, so the only way up is the stairs. */
@@ -12851,9 +12851,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'wardrobe', s: 'skyDeck', k: 'ramp', sx: -220, sz: 110, ex: -220, ez: -140, w: 70, h0: 0, h1: 200, c: ['#ffffff', '#b388ff'] },
     { a: 'wardrobe', n: 'Secret balcony', s: 'skyDeck', k: 'box', x0: -380, x1: -130, z0: -290, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
   ];
-  ['lobby', 'myhouse', 'backstage', 'hallroom'].forEach(function (room) { RIB_LIFTS.filter(function (q) { return q.a === 'vip'; }).forEach(function (q) { var c = Object.assign({}, q); c.a = room; if (c.n) c.n = RIB_ROOMS[room].n + ' Sky Lounge'; RIB_LIFTS.push(c); }); });
+  ['lobby', 'myhouse', 'backstage', 'hallroom', 'room', 'passage', 'sea', 'grotto', 'ribbon'].forEach(function (room) { RIB_LIFTS.filter(function (q) { return q.a === 'vip'; }).forEach(function (q) { var c = Object.assign({}, q); c.a = room; if (c.n) c.n = RIB_ROOMS[room].n + ' Sky Lounge'; RIB_LIFTS.push(c); }); });
   var RIB_DOORS = [['vip', 'lobby', 24], ['house', 'myhouse', 18], ['contest', 'backstage', 26], ['hall', 'hallroom', 26]];
-  var RIB_COURSES = { lobbytop: { n: 'the VIP Lobby Sky Lounge', day: 'lobbyDay', stars: 3 }, myhousetop: { n: 'the House Sky Lounge', day: 'myhouseDay', stars: 3 }, backstagetop: { n: 'the Backstage Sky Lounge', day: 'backstageDay', stars: 3 }, hallroomtop: { n: 'the Star Hall Sky Lounge', day: 'hallroomDay', stars: 3 }, concerttop: { n: 'the Concert Sky Stage', day: 'concertDay', stars: 4 }, vipgift: { n: 'the VIP gift', day: 'vipGiftDay', stars: 3 }, castleseat: { n: 'the Royal Seat', day: 'seatDay', stars: 2 }, castlegift: { n: 'the Treasure Room', day: 'giftCDay', stars: 3 }, castlescopeW: { n: 'the telescope', day: 'scopeWDay', stars: 4 }, castlescopeE: { n: 'the telescope', day: 'scopeEDay', stars: 4 }, hurfin: { n: 'Hat Hurdles', day: 'hurDay', stars: 2 }, moonfin: { n: 'Moon Steps', day: 'moonDay', stars: 4 }, beamfin: { n: 'the Balance Beam', day: 'beamDay', stars: 3 } };
+  var RIB_COURSES = { roomtop: { n: 'the Secret Room Sky Lounge', day: 'roomDay', stars: 3 }, passagetop: { n: 'the Secret Passage Sky Lounge', day: 'passageDay', stars: 3 }, seatop: { n: 'the Secret Sea Sky Lounge', day: 'seaDay', stars: 3 }, grottotop: { n: 'the Pearl Grotto Sky Lounge', day: 'grottoDay', stars: 3 }, ribbontop: { n: 'the Ribbon Room Sky Lounge', day: 'ribbonDay', stars: 3 }, lobbytop: { n: 'the VIP Lobby Sky Lounge', day: 'lobbyDay', stars: 3 }, myhousetop: { n: 'the House Sky Lounge', day: 'myhouseDay', stars: 3 }, backstagetop: { n: 'the Backstage Sky Lounge', day: 'backstageDay', stars: 3 }, hallroomtop: { n: 'the Star Hall Sky Lounge', day: 'hallroomDay', stars: 3 }, concerttop: { n: 'the Concert Sky Stage', day: 'concertDay', stars: 4 }, vipgift: { n: 'the VIP gift', day: 'vipGiftDay', stars: 3 }, castleseat: { n: 'the Royal Seat', day: 'seatDay', stars: 2 }, castlegift: { n: 'the Treasure Room', day: 'giftCDay', stars: 3 }, castlescopeW: { n: 'the telescope', day: 'scopeWDay', stars: 4 }, castlescopeE: { n: 'the telescope', day: 'scopeEDay', stars: 4 }, hurfin: { n: 'Hat Hurdles', day: 'hurDay', stars: 2 }, moonfin: { n: 'Moon Steps', day: 'moonDay', stars: 4 }, beamfin: { n: 'the Balance Beam', day: 'beamDay', stars: 3 } };
   /* trampolines: walk onto one and you bounce, higher if you keep bouncing */
   var RIB_TRAMPS = [
     { a: 'town', x: -70, z: 330, r: 24 }, { a: 'town', x: 0, z: 345, r: 24 }, { a: 'town', x: 70, z: 330, r: 24 },
@@ -12881,6 +12881,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'backstagezip', n: 'Backstage zip line', a: 'backstage', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'hallroomzip', n: 'Star Hall zip line', a: 'hallroom', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'concertzip', n: 'Concert Sky Stage zip line', a: 'town', s: 'concertStairs', from: { x: 1500, z: 0, h: 600 }, to: { x: 480, z: 70, h: 0 }, where: 'all the way down to the Concert Stage crowd' },
+    { id: 'roomzip', n: 'Room zip line', a: 'room', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
+    { id: 'passagezip', n: 'Passage zip line', a: 'passage', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
+    { id: 'seazip', n: 'Sea zip line', a: 'sea', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
+    { id: 'grottozip', n: 'Grotto zip line', a: 'grotto', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
+    { id: 'ribbonzip', n: 'Ribbon zip line', a: 'ribbon', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'vipzip', n: 'VIP zip line', a: 'vip', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down to the VIP floor' },
     { id: 'deckzipJ', n: 'Cloud Garden zip line', a: 'town', s: 'skyDeck', from: { x: 740, z: 900, h: 380 }, to: { x: 620, z: 1100, h: 250 }, where: 'down to Flower Island' }
   ];
@@ -12900,7 +12905,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribArea() { return RIB_ROOMS[RIB.data.town.area] || RIB_ROOMS.town; }
   /* the places you can walk up to where you are now */
   function ribTopSpots(room) { return [{ id: room + 'top', n: 'Sky Lounge', fx: -330, fz: -330, col: '#ffd34e' }, { id: room + 'zip', n: 'Sky Lounge zip line', fx: -300, fz: -262, col: '#ff4f9a', zip: room + 'zip' }]; }
-  function ribPlaces() {
+  function ribPlaces() { var l = ribPlaces0(), a = RIB.data.town.area; return RIB_ROOMS[a] && RIB_ROOMS[a].tall ? l.concat(ribTopSpots(a)) : l; }
+  function ribPlaces0() {
     var a = RIB.data.town.area, c = RIB.data.codes, list;
     if (a === 'wardrobe') return [{ id: 'wardmirror', n: 'Dresses and mirror', fx: 0, fz: -140, col: '#ff7eb6' }, { id: 'wardloft', n: 'Hat loft', fx: 290, fz: -215, col: '#b388ff' }, { id: 'warddash', n: 'Dress Dash start', fx: -100, fz: 140, col: '#ff7eb6' }, { id: 'warddashfin', n: 'Dress Dash Finish', fx: -115, fz: -70, col: '#ffd34e' }, { id: 'hurstart', n: 'Hat Hurdles start', fx: 100, fz: 140, col: '#b388ff' }, { id: 'hurfin', n: 'Hat Hurdles Finish', fx: 115, fz: -70, col: '#ffd34e' }, { id: 'wardzipK', n: 'Hat Loft zip line', fx: 350, fz: -160, col: '#ff4f9a', zip: 'wardzipK' }, { id: 'wardexit', n: 'Shop door', fx: 0, fz: 125, col: '#ffd34e' }].concat(c.skyDeck ? [{ id: 'deckcloset', n: 'Balcony closet', fx: -212, fz: -248, col: '#ff7eb6' }, { id: 'decksongs', n: 'Music box', fx: -260, fz: -248, col: '#b388ff' }, { id: 'deckgift', n: 'Gift box', fx: -308, fz: -248, col: '#ffd34e' }, { id: 'wardzipE', n: 'Balcony zip line', fx: -340, fz: -200, col: '#ff4f9a', zip: 'wardzipE' }] : []);
     if (a === 'lobby') return [{ id: 'vip', n: 'VIP Desk', fx: 0, fz: -95, col: '#b388ff' }, { id: 'lobbyexit', n: 'Door to town', fx: 0, fz: 200, col: '#ffd34e' }].concat(ribTopSpots(a));
@@ -12959,7 +12965,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       c.innerHTML = head + '<p>The Concert Stage! Pick a song and sing it on the big stage. The words light up on the big screen, and your doll sings along.</p>' +
         (RIB.sing ? btn('ribsingstop', 'Take a bow (stop)') + later : '<div class="rib-seasons">' + picks.map(function (q) { return '<button class="rib-chip' + (q[0] === pk ? ' on' : '') + '" data-act="ribsingpick" data-v="' + q[0] + '" aria-pressed="' + (q[0] === pk) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div><div class="rib-seasons"><button class="rib-chip' + (RIB.singVoice !== false ? ' on' : '') + '" data-act="ribsingvoice" aria-pressed="' + (RIB.singVoice !== false) + '">Voice: ' + (RIB.singVoice !== false ? 'on' : 'off') + '</button></div>' + (AU.on ? '' : '<p>The sound is off. Turn it on (top right) to hear the song.</p>') + btn('ribsing', 'Sing it!') + later);
     }
-    else if (/^(lobby|myhouse|backstage|hallroom|concert)top$/.test(p.id) || p.id === 'vipgift' || p.id === 'castleseat' || p.id === 'castlegift' || p.id === 'castlescopeW' || p.id === 'castlescopeE') {
+    else if (/^(lobby|myhouse|backstage|hallroom|concert|room|passage|sea|grotto|ribbon)top$/.test(p.id) || p.id === 'vipgift' || p.id === 'castleseat' || p.id === 'castlegift' || p.id === 'castlescopeW' || p.id === 'castlescopeE') {
       var cs2 = RIB_COURSES[p.id], done = d[cs2.day] === ribToday();
       var tx = /top$/.test(p.id) ? 'The Sky Lounge, 600 up! Everything is far, far below. A special reward is waiting for you here every day.' : p.id === 'vipgift' ? 'A VIP gift, left on the sofa for you. A new one comes every day.' : p.id === 'castleseat' ? 'The Royal Seat, made for you. Sit down like a queen or a king!' : p.id === 'castlegift' ? 'The Treasure Room. A royal gift is waiting for you here every day.' : 'A golden telescope. Look through it to see the whole of Ribbon Town far below!';
       c.innerHTML = head + '<p>' + tx + '</p>' + (/scope/.test(p.id) ? btn('ribscope', 'Look at the town') + ' ' : '') + (done ? '<p>Today\'s reward is taken. Come back tomorrow!</p>' + btn('ribclose', 'Okay') : btn('ribcourse', 'Get reward (' + cs2.stars + ' stars)', ' data-c="' + p.id + '"') + later);
@@ -13358,7 +13364,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         cyl(1, 1, 70, '#d9a83a', -330, U + 230, -330, 6); for (var li = 0; li < 8; li++) { var ca2 = li / 8 * 6.283; ball(3.4, '#fff3a8', -330 + Math.cos(ca2) * 26, U + 190, -330 + Math.sin(ca2) * 26).material = new TH.MeshBasicMaterial({ color: '#fff3a8' }); } cyl(26, 26, 2, '#ffd34e', -330, U + 194, -330, 18);
         cyl(1.8, 2.2, 34, '#d9a83a', -300, U + 17, -262, 8); ball(4, '#ff4f9a', -300, U + 36, -262); box(16, 3, 3, '#ffd34e', -300, U + 30, -262);
       }
-      if (A.inner) lounge();
+      if (A.inner || A.tall) lounge();
       if (id === 'lobby') {
         var lc = mesh(new TH.CircleGeometry(120, 40), '#e6d4ff', 0, 0.25, 0); lc.rotation.x = -Math.PI / 2; box(60, 0.8, 250, '#c9304f', 0, 0.5, 80); box(66, 0.6, 254, '#ffd34e', 0, 0.35, 80);
         box(150, 26, 34, '#8a5cd8', 0, 13, -130); box(160, 5, 40, '#ffd34e', 0, 28, -130); box(60, 36, 3, '#ffd34e', 0, 52, -150); box(50, 28, 1.5, '#6a3fb0', 0, 52, -148);
@@ -14193,7 +14199,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', dashDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', dashDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {

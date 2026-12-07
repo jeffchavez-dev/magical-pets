@@ -401,3 +401,5 @@ Each room has a door spot to go back outside.
 - **No trees in town.** The round trees around Ribbon Town were removed (lamps and flowers stay).
 
 - **Concert stairs code.** The staircase up to the Concert Sky Stage is hidden until you type `concert stairs` (or `sky stage`) in the code box. It is listed in the Codes book.
+
+- **Stairs in the secret rooms.** The Secret Room, Secret Passage Room, Secret Sea, Pearl Grotto and Ribbon Room are now bigger and each has the 600-high zigzag stairs up to a Sky Lounge, with a daily star reward and a zip line down.
