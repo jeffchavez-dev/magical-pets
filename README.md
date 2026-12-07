@@ -407,3 +407,5 @@ Each room has a door spot to go back outside.
 - **Pet Garden stairs.** A 600-high staircase leads west from the Pet Garden up to the Pet Garden Sky Lounge, with a daily star reward and a zip line back down. It is hidden until you type `pet stairs` (or `garden stairs`). In the Codes book the word stays hidden (`? ? ?`) until you have used it.
 
 - **No invisible walls.** Nothing in Ribbon Town pushes the doll away any more (fountain, buildings, lamps, arch). You can walk right through them.
+
+- **Walk-in signs.** Each building you can walk into (VIP Desk, My House, Contest Stage, Star Hall) now has a gold "Walk in the door!" sign above its name.

@@ -14615,6 +14615,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         box(34, 46, 3, '#3a0f2a', 0, 30, -34, g); box(28, 40, 1.5, '#ffd34e', 0, 29, -32.5, g);
       }
       var sg = sign(p.n, p.col, p.x, p.id === 'secret' ? 182 : p.id === 'pets' ? 96 : p.id === 'house' ? 102 : p.lv ? 70 : 132, p.z); if (p.lv) lvg(p).add(sg);
+      if (RIB_DOORS.some(function (dr) { return dr[0] === p.id; })) { var wi = sign('Walk in the door!', '#ffd34e', p.x, (p.id === 'house' ? 102 : p.lv ? 70 : 132) + 24, p.z); wi.scale.set(80, 17, 1); }
     });
     /* lamps and flowers round the town (the trees were taken out) */
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
