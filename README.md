@@ -403,3 +403,5 @@ Each room has a door spot to go back outside.
 - **Concert stairs code.** The staircase up to the Concert Sky Stage is hidden until you type `concert stairs` (or `sky stage`) in the code box. It is listed in the Codes book.
 
 - **Stairs in the secret rooms.** The Secret Room, Secret Passage Room, Secret Sea, Pearl Grotto and Ribbon Room are now bigger and each has the 600-high zigzag stairs up to a Sky Lounge, with a daily star reward and a zip line down.
+
+- **Pet Garden stairs.** A 600-high staircase leads west from the Pet Garden up to the Pet Garden Sky Lounge, with a daily star reward and a zip line back down to the garden. No code needed.
