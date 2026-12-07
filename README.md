@@ -384,3 +384,11 @@ A big new stage east of town (also on the Map, no magic word needed): curtains, 
 
 ## VIP second floor (Ribbon's Dress Up)
 In the VIP Room (now a bigger room), a zigzag of golden staircases with landings climbs 600 high to the **VIP Sky Lounge**: a sofa, a big mirror, a second VIP closet, a gift (3 stars a day) and a zip line all the way down to the VIP floor.
+
+## Doors you walk through (Ribbon's Dress Up)
+The VIP Desk, My House, the Contest Stage and the Star Hall now each have a doorway in the middle. Walk in and you are inside a walk-in room (the Pet Garden stays open, no door, as Mira asked; the Wardrobe Shop already worked this way):
+- **VIP Lobby:** red carpet, the VIP desk (card and VIP room), chandelier. The VIP room is still through the desk.
+- **My House:** a cosy room with a bed, sofa, table and bookshelf; the pink door goes to your real Magical Pets house.
+- **Backstage:** lit mirrors, a costume rail (Dress up) and the stage door out to the contest stage.
+- **Star Hall:** a grand hall with a star statue and the play-time coin board counter.
+Each room has a door spot to go back outside.
