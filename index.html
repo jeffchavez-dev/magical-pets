@@ -13306,7 +13306,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   /* the magical land: the ground shimmers and fireflies drift round the doll */
   RIB.moveMagic = function (dt) {
-    var M = RIB.magic, t = RIB.data.town; if (!M) return; var on = t.area === 'town'; M.glow.visible = on; M.pts.visible = on; if (!on) return;
+    var M = RIB.magic, t = RIB.data.town; if (!M) return; var on = t.area === 'town'; if (RIB.rainbowLand) { RIB.rainbowLand.visible = on; if (!REDUCE) RIB.rainbowLand.rotation.z += dt * 0.012; } M.glow.visible = on; M.pts.visible = on; if (!on) return;
     if (!REDUCE) { M.tex.offset.x += dt * 0.0016; M.tex.offset.y += dt * 0.0009; M.glow.material.opacity = 0.78 + Math.sin(RIB.t * 0.9) * 0.14; }
     var base = (RIB.gy || 0), a = M.pos, i;
     for (i = 0; i < M.off.length; i++) { var o = M.off[i], ang = o.a + (REDUCE ? 0 : RIB.t * 0.12 * o.s); a[i * 3] = t.x + Math.cos(ang) * o.r; a[i * 3 + 2] = t.z + Math.sin(ang) * o.r; a[i * 3 + 1] = base + o.y + (REDUCE ? 0 : Math.sin(RIB.t * o.s * 2 + i) * 9); }
@@ -14677,6 +14677,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       for (k2 = 0; k2 < 26; k2++) { cx.fillStyle = 'rgba(255,255,255,' + (0.5 + (k2 % 3) * 0.15) + ')'; var sx2 = (k2 * 71) % 256, sy2 = (k2 * 137) % 256; cx.fillRect(sx2, sy2, 2, 2); cx.fillRect(sx2 - 2, sy2 + 0.5, 6, 1); cx.fillRect(sx2 + 0.5, sy2 - 2, 1, 6); }
       var tex = new TH.CanvasTexture(cv); tex.wrapS = tex.wrapT = TH.RepeatWrapping; tex.repeat.set(70, 70);
       var glow = new TH.Mesh(new TH.CircleGeometry(6200, 48), new TH.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.08; glow.renderOrder = 1; sc.add(glow);
+      /* a big rainbow: bands of colour spreading out from the middle of town, slowly turning */
+      var rc = document.createElement('canvas'); rc.width = rc.height = 1024; var rx = rc.getContext('2d'), rr;
+      for (rr = 512; rr > 0; rr--) { rx.fillStyle = 'hsl(' + ((512 - rr) / 512 * 5 * 360) % 360 + ',88%,66%)'; rx.beginPath(); rx.arc(512, 512, rr, 0, 6.2832); rx.fill(); }
+      var rtex = new TH.CanvasTexture(rc), rainbow = new TH.Mesh(new TH.CircleGeometry(6200, 64), new TH.MeshBasicMaterial({ map: rtex, transparent: true, opacity: 0.85, depthWrite: false })); rainbow.rotation.x = -Math.PI / 2; rainbow.position.y = 0.05; sc.add(rainbow); RIB.rainbowLand = rainbow;
       var fc = document.createElement('canvas'); fc.width = fc.height = 64; var fx3 = fc.getContext('2d'), fg2 = fx3.createRadialGradient(32, 32, 0, 32, 32, 32); fg2.addColorStop(0, 'rgba(255,255,255,1)'); fg2.addColorStop(0.25, 'rgba(255,255,255,.7)'); fg2.addColorStop(1, 'rgba(255,255,255,0)'); fx3.fillStyle = fg2; fx3.fillRect(0, 0, 64, 64);
       var NF = 180, pos = new Float32Array(NF * 3), col = new Float32Array(NF * 3), off = [], pal = [[1, .55, .8], [.7, .55, 1], [.5, .95, 1], [1, .9, .45], [.65, 1, .6]];
       for (k2 = 0; k2 < NF; k2++) { off.push({ a: k2 * 2.399, r: 30 + (k2 * 47 % 420), y: 6 + (k2 * 29 % 90), s: 0.4 + (k2 % 7) * 0.12 }); var pc = pal[k2 % 5]; col[k2 * 3] = pc[0]; col[k2 * 3 + 1] = pc[1]; col[k2 * 3 + 2] = pc[2]; }

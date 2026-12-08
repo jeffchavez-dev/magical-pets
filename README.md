@@ -422,3 +422,5 @@ Each room has a door spot to go back outside.
 - **New codes:** `treasure map` shows the secret finds on the Map as gold dots. `night time` makes it a snowy night.
 
 - **A magical land.** The ground shimmers with soft rainbow colors and tiny stars that slowly drift. Glowing mushrooms and magic circles are scattered across the big town, and glowing fireflies float around the doll wherever it walks.
+
+- **Rainbow land.** The ground of the whole town is now a big rainbow, with bands of color spreading out from the middle of town and slowly turning.
