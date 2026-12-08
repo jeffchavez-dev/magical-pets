@@ -13092,7 +13092,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var piv = new TH.Group(); piv.position.set(0, 64, 0); g.add(piv);
       [-12, 12].forEach(function (zz) { add(new TH.CylinderGeometry(0.5, 0.5, 46, 5), '#e8e8f4', 0, -23, zz, piv); });
       add(new TH.BoxGeometry(22, 3, 34), '#ffd34e', 0, -46, 0, piv); add(new TH.BoxGeometry(22, 1, 34).translate(0, 0, 0), '#ff4f9a', 0, -44.2, 0, piv);
-      RIB.swings.push({ piv: piv, k: RIB.swings.length, w: w });
+      /* magic: a glowing seat and ribbons, a spinning halo, a soft glow and little stars that circle the swing */
+      var gcv = document.createElement('canvas'); gcv.width = gcv.height = 64; var gx = gcv.getContext('2d'), gg = gx.createRadialGradient(32, 32, 0, 32, 32, 32); gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(0.3, 'rgba(255,255,255,.55)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 64, 64);
+      var gtex = new TH.CanvasTexture(gcv);
+      var seatGlow = new TH.Sprite(new TH.SpriteMaterial({ map: gtex, color: '#ffe36b', transparent: true, depthWrite: false, blending: TH.AdditiveBlending })); seatGlow.scale.set(60, 60, 1); seatGlow.position.set(0, -44, 0); piv.add(seatGlow);
+      ['#ff5fa2', '#ffd34e', '#7ccf6a', '#4fb3ec', '#b388ff'].forEach(function (rc2, ri2) { var rb = new TH.Mesh(new TH.BoxGeometry(1.6, 40, 1.6), new TH.MeshBasicMaterial({ color: rc2 })); rb.position.set(-9 + ri2 * 4.5, -21, 0.5 * ri2 - 1); piv.add(rb); });
+      var halo = new TH.Mesh(new TH.TorusGeometry(15, 1.4, 8, 28), new TH.MeshBasicMaterial({ color: '#ffe36b' })); halo.position.set(0, 82, 0); g.add(halo);
+      var orbs = []; for (var oi = 0; oi < 6; oi++) { var ob = new TH.Mesh(new TH.OctahedronGeometry(2.6), new TH.MeshBasicMaterial({ color: ['#ff7eb6', '#7fe8ff', '#b388ff', '#ffe36b', '#9be37f', '#ffffff'][oi] })); g.add(ob); orbs.push(ob); }
+      var aura = new TH.Sprite(new TH.SpriteMaterial({ map: gtex, color: '#ff9ed8', transparent: true, depthWrite: false, blending: TH.AdditiveBlending, opacity: 0.55 })); aura.scale.set(120, 120, 1); aura.position.set(0, 40, 0); g.add(aura);
+      RIB.swings.push({ piv: piv, k: RIB.swings.length, w: w, halo: halo, orbs: orbs });
     });
   };
   RIB.buildLifts = function (mat) {
@@ -14820,7 +14828,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
-      RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = RIB.ride && RIB.ride.sw === sw ? RIB.ride.th : Math.sin(RIB.t * 1.3 + sw.k) * 0.35; });
+      RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = RIB.ride && RIB.ride.sw === sw ? RIB.ride.th : Math.sin(RIB.t * 1.3 + sw.k) * 0.35; sw.halo.rotation.y = RIB.t * 1.5; sw.halo.rotation.x = Math.PI / 2 + Math.sin(RIB.t + sw.k) * 0.25; sw.orbs.forEach(function (ob, oi) { var oa = RIB.t * 0.9 + oi / 6 * 6.2832; ob.position.set(Math.cos(oa) * 34, 50 + Math.sin(RIB.t * 1.6 + oi * 1.7) * 16, Math.sin(oa) * 34); ob.rotation.y = RIB.t * 2; }); }); RIB.moveTrail(dt);
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
@@ -15081,6 +15089,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (!RIB.on) return; RIB.fly = !RIB.fly; RIB.dressDoll();
     var b = $('#ribFlyBtn'); if (b) { b.textContent = RIB.fly ? 'Land' : 'Fly'; b.classList.toggle('on', RIB.fly); b.setAttribute('aria-pressed', String(RIB.fly)); }
     RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
+  };
+  /* a rainbow of little glowing lights follows the doll while it swings */
+  RIB.moveTrail = function (dt) {
+    var TH = THREE; if (!RIB.scene) return;
+    if (!RIB.trail) { var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx2 = gc.getContext('2d'), gg2 = gx2.createRadialGradient(32, 32, 0, 32, 32, 32); gg2.addColorStop(0, 'rgba(255,255,255,1)'); gg2.addColorStop(0.4, 'rgba(255,255,255,.6)'); gg2.addColorStop(1, 'rgba(255,255,255,0)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, 64, 64); var tt = new TH.CanvasTexture(gc); RIB.trail = { i: 0, a: 0, list: [] }; for (var k = 0; k < 40; k++) { var sp = new TH.Sprite(new TH.SpriteMaterial({ map: tt, transparent: true, depthWrite: false, blending: TH.AdditiveBlending })); sp.visible = false; sp.userData.life = 0; RIB.scene.add(sp); RIB.trail.list.push(sp); } }
+    var T = RIB.trail; if (RIB.ride && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (Math.random() < dt * 4) RIB.sparkle(4); }
+    T.list.forEach(function (sp3) { if (sp3.userData.life > 0) { sp3.userData.life -= dt * 1.1; var l = Math.max(0, sp3.userData.life); sp3.material.opacity = l; sp3.scale.setScalar(26 * (0.4 + l)); if (l <= 0) sp3.visible = false; } });
   };
   handlers.ribswing = function () {
     if (!RIB.on || !RIB.doll) return; var w = RIB_SWINGS.filter(function (q) { return q.id === RIB.shown; })[0]; if (!w) return;
