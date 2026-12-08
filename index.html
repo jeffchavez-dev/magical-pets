@@ -13104,7 +13104,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     });
   };
   RIB.buildLifts = function (mat) {
-    var TH = THREE;
+    var TH = THREE; RIB.stairPlates = []; RIB.stairMats = []; for (var si = 0; si < 12; si++) RIB.stairMats.push(new TH.MeshBasicMaterial({ color: new TH.Color().setHSL(si / 12, 0.95, 0.68) }));
     RIB_LIFTS.forEach(function (q) {
       var par = q.a === 'town' ? RIB.scene : RIB.roomG[q.a]; if (!par) return;
       if (q.s === 'petStairs') { if (!RIB.petGs[q.a]) { RIB.petGs[q.a] = new TH.Group(); par.add(RIB.petGs[q.a]); } par = RIB.petGs[q.a]; }
@@ -13128,7 +13128,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       for (var k = 0; k < n; k++) {
         var hh = Math.max(1, q.h0 + (q.h1 - q.h0) * (k + 1) / n), t0 = (k + 0.5) / n;
         add(new TH.BoxGeometry(q.w, hh, len / n + 0.4), q.c[k % 2], q.sx + dx * t0, hh / 2, q.sz + dz * t0, ry);
-        if (k % 3 === 0) [-1, 1].forEach(function (sd) { var ox = q.sx + dx * t0 + nx * sd * (q.w / 2 + 2), oz = q.sz + dz * t0 + nz * sd * (q.w / 2 + 2); add(new TH.CylinderGeometry(1.4, 1.4, 16, 6), '#d9a83a', ox, hh + 8, oz); add(new TH.SphereGeometry(2.6, 8, 6), '#ffd34e', ox, hh + 17, oz); });
+        var plate = new TH.Mesh(new TH.BoxGeometry(q.w * 0.94, 0.7, len / n * 0.8), RIB.stairMats[k % 12]); plate.position.set(q.sx + dx * t0, hh + 0.4, q.sz + dz * t0); plate.rotation.y = ry; par.add(plate); RIB.stairPlates.push({ m: plate, k: k });
+        if (k % 3 === 0) [-1, 1].forEach(function (sd) { var ox = q.sx + dx * t0 + nx * sd * (q.w / 2 + 2), oz = q.sz + dz * t0 + nz * sd * (q.w / 2 + 2); add(new TH.CylinderGeometry(1.4, 1.4, 16, 6), '#d9a83a', ox, hh + 8, oz); var orb = new TH.Mesh(new TH.SphereGeometry(2.9, 8, 6), RIB.stairMats[(k * 5) % 12]); orb.position.set(ox, hh + 17, oz); par.add(orb); RIB.stairPlates.push({ m: orb, k: k * 5 }); });
       }
     });
   };
@@ -13344,6 +13345,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   /* the magical land: the ground shimmers and fireflies drift round the doll */
   RIB.moveMagic = function (dt) {
+    if (RIB.stairPlates && !REDUCE) { var sh2 = Math.floor(RIB.t * 7); if (sh2 !== RIB.stairShift) { RIB.stairShift = sh2; RIB.stairPlates.forEach(function (sp) { sp.m.material = RIB.stairMats[(sp.k + sh2) % 12]; }); } }
     var SK = RIB.skyMagic, tt = RIB.data.town;
     if (SK) { SK.g.visible = tt.area === 'town'; if (SK.g.visible) {
       SK.g.position.set(tt.x, 0, tt.z); var T = RIB.t || 0, i2;
@@ -15100,7 +15102,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.moveTrail = function (dt) {
     var TH = THREE; if (!RIB.scene) return;
     if (!RIB.trail) { var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx2 = gc.getContext('2d'), gg2 = gx2.createRadialGradient(32, 32, 0, 32, 32, 32); gg2.addColorStop(0, 'rgba(255,255,255,1)'); gg2.addColorStop(0.4, 'rgba(255,255,255,.6)'); gg2.addColorStop(1, 'rgba(255,255,255,0)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, 64, 64); var tt = new TH.CanvasTexture(gc); RIB.trail = { i: 0, a: 0, list: [] }; for (var k = 0; k < 40; k++) { var sp = new TH.Sprite(new TH.SpriteMaterial({ map: tt, transparent: true, depthWrite: false, blending: TH.AdditiveBlending })); sp.visible = false; sp.userData.life = 0; RIB.scene.add(sp); RIB.trail.list.push(sp); } }
-    var T = RIB.trail; if ((RIB.ride || RIB.zip || RIB.slide || RIB.hop >= 0 || RIB.fly || (RIB.bnY || 0) > 2) && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (RIB.ride && Math.random() < dt * 4) RIB.sparkle(4); }
+    var T = RIB.trail; if ((RIB.ride || RIB.zip || RIB.slide || RIB.hop >= 0 || RIB.fly || (RIB.bnY || 0) > 2 || ((RIB.gy || 0) > 3 && RIB.doll && T.lx !== undefined && Math.hypot(RIB.doll.position.x - T.lx, RIB.doll.position.z - T.lz) > 0.4)) && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (RIB.ride && Math.random() < dt * 4) RIB.sparkle(4); }
+    if (RIB.doll) { T.lx = RIB.doll.position.x; T.lz = RIB.doll.position.z; }
     T.list.forEach(function (sp3) { if (sp3.userData.life > 0) { sp3.userData.life -= dt * 1.1; var l = Math.max(0, sp3.userData.life); sp3.material.opacity = l; sp3.scale.setScalar(26 * (0.4 + l)); if (l <= 0) sp3.visible = false; } });
   };
   handlers.ribswing = function () {

@@ -436,3 +436,5 @@ Each room has a door spot to go back outside.
 - **Magical swings.** Every swing glows: a spinning golden halo, rainbow ribbons on the chains, a glowing seat and little stars that circle it. While you swing, a rainbow of lights and sparkles trails behind the doll.
 
 - **More magic everywhere.** Trampolines glow in rainbow colors and burst with sparkles when you bounce. Zip lines have glowing pink cables and glowing posts. A rainbow trail of lights follows the doll on every hop, bounce, zip line, slide and flight.
+
+- **Magical stairs.** Every step of every staircase glows in a rainbow, and the colors ripple up the stairs. The glowing balls on the railings change color too, and a rainbow trail of lights follows the doll as it climbs.
