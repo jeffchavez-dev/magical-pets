@@ -12742,6 +12742,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     twirl: function () { RIB.twirl = 1; return 'Twirl, twirl, twirl!'; },
     'treasure map': function () { RIB.data.codes.treasureMap = true; ribSave(); return 'A treasure map! Open the Map to see where the secret finds are hiding.'; },
     'night time': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Twinkle, twinkle. It is a snowy night.'; },
+    'abracadabra': function () { ribSetMood('magic'); return 'Abracadabra! Your doll is magical now. Watch the stars!'; },
     'let it snow': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Snow is falling in the town.'; },
     'summer time': function () { RIB.data.season = 'summer'; RIB.applySeason(); return 'Sunshine in the town.'; },
     surprise: function () { var m = RIB_MOODS[1 + Math.floor(Math.random() * (RIB_MOODS.length - 1))]; ribSetMood(m[0]); return 'Surprise! Your doll feels ' + m[1].toLowerCase() + '.'; }
@@ -13346,6 +13347,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* the magical land: the ground shimmers and fireflies drift round the doll */
   RIB.moveMagic = function (dt) {
     if (RIB.stairPlates && !REDUCE) { var sh2 = Math.floor(RIB.t * 7); if (sh2 !== RIB.stairShift) { RIB.stairShift = sh2; RIB.stairPlates.forEach(function (sp) { sp.m.material = RIB.stairMats[(sp.k + sh2) % 12]; }); } }
+    RIB.moveMagicDoll(dt);
     var SK = RIB.skyMagic, tt = RIB.data.town;
     if (SK) { SK.g.visible = tt.area === 'town'; if (SK.g.visible) {
       SK.g.position.set(tt.x, 0, tt.z); var T = RIB.t || 0, i2;
@@ -14378,6 +14380,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var mood = h.mood || 'normal', brow = '#4a2e1f';
     [-3.1, 3.1].forEach(function (x, k) {
       if (mood === 'sleepy' || (mood === 'silly' && k === 1)) { box(g, 3.4, 0.55, 0.8, brow, x, 44.6, 8.9); return; }
+      if (mood === 'magic') { ball(g, 2, k ? '#7fe8ff' : '#ff7eb6', x, 44.8, 8.5).scale.set(1, 1.15, 0.6); ball(g, 0.7, '#ffffff', x + 0.6, 45.7, 9.7); ball(g, 0.4, '#ffe36b', x - 0.7, 44, 9.6); return; }
       if (mood === 'love') { ball(g, 1.9, '#ff4d7d', x, 44.8, 8.5).scale.set(1, 1.1, 0.6); ball(g, 0.55, '#ffffff', x + 0.6, 45.6, 9.6); return; }
       ball(g, mood === 'surprised' ? 1.9 : 1.5, eye, x, 44.8, 8.5).scale.set(1, mood === 'surprised' ? 1.05 : 1.15, 0.6); ball(g, 0.5, '#ffffff', x + 0.5, 45.5, 9.5);
     });
@@ -14982,7 +14985,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['Passage codes', [['mermaid', 'mermaid', 'The secret passage, the Secret Sea and the Pearl Grotto.'], ['ribbons dress up', 'ribbonsDressUp', 'The Ribbon gate, and new things in your wardrobe.']]],
       ['Star gifts (once each)', [['sparkle', 'sparkle', '2 stars.'], ['star shower', 'starShower', '5 stars.'], ['golden ticket', 'goldenTicket', '10 stars.']]],
       ['Treasure code', [['treasure map', 'treasureMap', 'Shows where the secret finds are hiding on the Map. There are 10 twinkling stars far out in the big town (2 stars each).']]],
-      ['Fun codes', [['night time', null, 'A snowy night.'], ['rainbow', null, 'Your doll is in love with the day.'], ['giant', null, 'You become a giant.'], ['tiny', null, 'Back to normal size.'], ['super big', null, 'SUPER BIG!'], ['super tiny', null, 'Super tiny.'], ['super jump', null, 'Jump much higher (say it again to turn it off).'], ['twirl', null, 'Twirl, twirl, twirl!'], ['let it snow', null, 'Snow falls in town.'], ['summer time', null, 'Sunshine in town.'], ['surprise', null, 'A surprise mood.']]]
+      ['Fun codes', [['abracadabra', null, 'Makes your doll Magical (the Mood button does it too).'], ['night time', null, 'A snowy night.'], ['rainbow', null, 'Your doll is in love with the day.'], ['giant', null, 'You become a giant.'], ['tiny', null, 'Back to normal size.'], ['super big', null, 'SUPER BIG!'], ['super tiny', null, 'Super tiny.'], ['super jump', null, 'Jump much higher (say it again to turn it off).'], ['twirl', null, 'Twirl, twirl, twirl!'], ['let it snow', null, 'Snow falls in town.'], ['summer time', null, 'Sunshine in town.'], ['surprise', null, 'A surprise mood.']]]
     ], h = '';
     groups.forEach(function (gp) { h += '<h4>' + esc(gp[0]) + '</h4><ul class="rib-book">' + gp[1].map(function (q) { return '<li><b>' + esc(q[0]) + '</b>' + (q[1] && c[q[1]] ? ' <i>(done)</i>' : '') + '<span>' + esc(q[2]) + '</span></li>'; }).join('') + '</ul>'; });
     var d = document.createElement('div'); d.className = 'rib-map'; d.id = 'ribMap';
@@ -15087,7 +15090,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribpeek = function () { if (RIB.on) RIB.peek(); };
   handlers.ribcode = function () { if (RIB.on) RIB.tryCode(); };
   handlers.ribenter = function (b) { if (b.dataset.to === 'room' && RIB.on && RIB.data.town.area === 'town') RIB.doorOpen = true; RIB.travel(b.dataset.to); };
-  var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love']];
+  var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love'], ['magic', 'Magical']];
   RIB.hop = -1;
   handlers.ribfly = function () {
     if (!RIB.on) return; RIB.fly = !RIB.fly; RIB.dressDoll();
@@ -15095,6 +15098,16 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
   };
   /* a rainbow of little glowing lights follows the doll while it swings */
+  /* Magical mode: a glowing aura, circling stars and a rainbow trail follow the doll */
+  RIB.moveMagicDoll = function (dt) {
+    var TH = THREE, on = RIB.mood === 'magic' && RIB.doll && RIB.scene;
+    if (!RIB.mdoll) { if (!RIB.scene) return; var g = new TH.Group(), au = new TH.Sprite(new TH.SpriteMaterial({ map: RIB.glowTex(), color: '#ff9ed8', transparent: true, depthWrite: false, blending: TH.AdditiveBlending, opacity: 0.7 })); au.scale.set(90, 120, 1); au.position.y = 28; g.add(au); var orbs = []; for (var i = 0; i < 7; i++) { var ob = new TH.Mesh(new TH.OctahedronGeometry(2.4), new TH.MeshBasicMaterial({ color: ['#ff7eb6', '#7fe8ff', '#b388ff', '#ffe36b', '#9be37f', '#ffffff', '#ffb3e6'][i] })); g.add(ob); orbs.push(ob); } g.visible = false; RIB.scene.add(g); RIB.mdoll = { g: g, au: au, orbs: orbs, a: 0 }; }
+    var M = RIB.mdoll; M.g.visible = !!on; if (!on) return;
+    M.g.position.copy(RIB.doll.position); M.g.scale.setScalar(RIB.bigNow || 1);
+    M.au.material.color.setHSL((RIB.t * 0.25) % 1, 0.9, 0.7); M.au.material.opacity = 0.55 + (REDUCE ? 0 : Math.sin(RIB.t * 3) * 0.15);
+    M.orbs.forEach(function (ob, i) { var a = RIB.t * 1.6 + i / 7 * 6.2832; ob.position.set(Math.cos(a) * 17, 24 + Math.sin(RIB.t * 2 + i * 1.3) * 16, Math.sin(a) * 17); ob.rotation.y = RIB.t * 3; });
+    M.s = (M.s || 0) + dt; if (M.s > 0.35 && !REDUCE) { M.s = 0; RIB.sparkle(5); }
+  };
   RIB.glowTex = function () {
     if (!RIB._gt) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.4, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); RIB._gt = new THREE.CanvasTexture(c); }
     return RIB._gt;
@@ -15102,7 +15115,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.moveTrail = function (dt) {
     var TH = THREE; if (!RIB.scene) return;
     if (!RIB.trail) { var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx2 = gc.getContext('2d'), gg2 = gx2.createRadialGradient(32, 32, 0, 32, 32, 32); gg2.addColorStop(0, 'rgba(255,255,255,1)'); gg2.addColorStop(0.4, 'rgba(255,255,255,.6)'); gg2.addColorStop(1, 'rgba(255,255,255,0)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, 64, 64); var tt = new TH.CanvasTexture(gc); RIB.trail = { i: 0, a: 0, list: [] }; for (var k = 0; k < 40; k++) { var sp = new TH.Sprite(new TH.SpriteMaterial({ map: tt, transparent: true, depthWrite: false, blending: TH.AdditiveBlending })); sp.visible = false; sp.userData.life = 0; RIB.scene.add(sp); RIB.trail.list.push(sp); } }
-    var T = RIB.trail; if ((RIB.ride || RIB.zip || RIB.slide || RIB.hop >= 0 || RIB.fly || (RIB.bnY || 0) > 2 || ((RIB.gy || 0) > 3 && RIB.doll && T.lx !== undefined && Math.hypot(RIB.doll.position.x - T.lx, RIB.doll.position.z - T.lz) > 0.4)) && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (RIB.ride && Math.random() < dt * 4) RIB.sparkle(4); }
+    var T = RIB.trail; if ((RIB.ride || RIB.zip || RIB.slide || RIB.hop >= 0 || RIB.fly || (RIB.bnY || 0) > 2 || (RIB.mood === 'magic' && RIB.doll && T.lx !== undefined && Math.hypot(RIB.doll.position.x - T.lx, RIB.doll.position.z - T.lz) > 0.4) || ((RIB.gy || 0) > 3 && RIB.doll && T.lx !== undefined && Math.hypot(RIB.doll.position.x - T.lx, RIB.doll.position.z - T.lz) > 0.4)) && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (RIB.ride && Math.random() < dt * 4) RIB.sparkle(4); }
     if (RIB.doll) { T.lx = RIB.doll.position.x; T.lz = RIB.doll.position.z; }
     T.list.forEach(function (sp3) { if (sp3.userData.life > 0) { sp3.userData.life -= dt * 1.1; var l = Math.max(0, sp3.userData.life); sp3.material.opacity = l; sp3.scale.setScalar(26 * (0.4 + l)); if (l <= 0) sp3.visible = false; } });
   };
