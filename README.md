@@ -448,3 +448,7 @@ Each room has a door spot to go back outside.
 - **Chairs.** Princess thrones (gold frame, velvet cushion, a tall arched back with a jewel on top, in pink, purple, blue, red and green) are scattered round the town (round the fountain, the pond, the windmill, the rainbow arch and more), in the Wardrobe Shop and up in every Sky Lounge. Walk up to one and tap **Sit down** to sit on it; tap an arrow to get up. The chairs in the secret stairs places only appear once you have used their code.
 
 - **Royal palace rooms.** The Wardrobe Shop, VIP Room, VIP Lobby and Backstage (Contest Stage) now look like a royal palace: marble floors, a red carpet ring with gold trim, gold-topped columns, velvet curtains and glowing gold chandeliers.
+
+## The windmill (Ribbon's Dress Up)
+
+The big windmill out in town now has a wooden door with a "Walk in the door!" sign. Walk into it to go inside: a mill room with a great millstone, a turning axle, beams, sacks of flour and barrels. Inside, a 600-high zigzag staircase climbs to the **Windmill Sky Lounge**, with the same sofa, mirror, daily star reward and zip line down as the other lounges. The door back out puts you just outside the windmill.

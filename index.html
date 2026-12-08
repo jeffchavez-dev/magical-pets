@@ -12759,6 +12759,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     myhouse: { n: 'My House', cx: 3200, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 165 }, sky: ['#ffd9b0', '#fff2dc'], fog: '#ffe3c4', floor: '#f5d9b0', wall: '#ffc9a0' },
     backstage: { n: 'Backstage', cx: 6400, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 210 }, sky: ['#3a0f2a', '#a8244a'], fog: '#6a1f3a', floor: '#c9974f', wall: '#8a1f4a' },
     hallroom: { n: 'Star Hall', cx: -3200, cz: 6400, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 215 }, sky: ['#1a0f55', '#6a3fb0'], fog: '#3a2478', floor: '#f4ecff', wall: '#8a5cd8' },
+    windmill: { n: 'Windmill', cx: 3200, cz: -3200, r: 600, wh: 1100, open: true, inner: true, start: { x: 0, z: 200 }, sky: ['#ffd9a0', '#fff2d8'], fog: '#f0d2a0', floor: '#e6cfa0', wall: '#b9783f' },
     ribbon: { n: 'Ribbon Room', cx: -3200, cz: 0, r: 600, wh: 1100, tall: true, code: 'ribbonsDressUp', sky: ['#ff8fc4', '#ffe0f1'], fog: '#ffd0e8', floor: '#fff0f7', wall: '#ff8fc4' }
   };
   /* stairs and raised floors. A ramp is a flight of stairs from (sx,sz) up to (ex,ez); a box is a raised floor.
@@ -12861,7 +12862,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'wardrobe', s: 'skyDeck', k: 'ramp', sx: -220, sz: 110, ex: -220, ez: -140, w: 70, h0: 0, h1: 200, c: ['#ffffff', '#b388ff'] },
     { a: 'wardrobe', n: 'Secret balcony', s: 'skyDeck', k: 'box', x0: -380, x1: -130, z0: -290, z1: -140, h: 200, c: ['#ffe9a8', '#b388ff'] }
   ];
-  ['lobby', 'myhouse', 'backstage', 'hallroom', 'room', 'passage', 'sea', 'grotto', 'ribbon'].forEach(function (room) { RIB_LIFTS.filter(function (q) { return q.a === 'vip'; }).forEach(function (q) { var c = Object.assign({}, q); c.a = room; if (c.n) c.n = RIB_ROOMS[room].n + ' Sky Lounge'; RIB_LIFTS.push(c); }); });
+  ['lobby', 'myhouse', 'backstage', 'hallroom', 'windmill', 'room', 'passage', 'sea', 'grotto', 'ribbon'].forEach(function (room) { RIB_LIFTS.filter(function (q) { return q.a === 'vip'; }).forEach(function (q) { var c = Object.assign({}, q); c.a = room; if (c.n) c.n = RIB_ROOMS[room].n + ' Sky Lounge'; RIB_LIFTS.push(c); }); });
   /* a swing at the top of every staircase */
   var RIB_SWINGS = [
     { a: 'wardrobe', x: 110, z: -190, h: 60 },
@@ -12869,7 +12870,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', s: 'royalCastle', x: -120, z: -1100, h: 300 },
     { a: 'town', s: 'concertStairs', x: 1520, z: 18, h: 600 },
     { a: 'town', s: 'petStairs', x: -1020, z: 295, h: 600 }
-  ].concat(['vip', 'lobby', 'myhouse', 'backstage', 'hallroom', 'room', 'passage', 'sea', 'grotto', 'ribbon'].map(function (r) { return { a: r, x: -270, z: -330, h: 600 }; }));
+  ].concat(['vip', 'lobby', 'myhouse', 'backstage', 'hallroom', 'windmill', 'room', 'passage', 'sea', 'grotto', 'ribbon'].map(function (r) { return { a: r, x: -270, z: -330, h: 600 }; }));
   RIB_SWINGS.forEach(function (w, i) { w.id = 'swing' + i; });
   /* chairs to sit on, round town and up in the lounges. r is the way the chair faces. */
   var RIB_CHAIRS = [
@@ -12892,10 +12893,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { a: 'town', x: -720, z: -150, r: -1.57 },
     { a: 'town', x: -300, z: 430, r: 3.14 },
     { a: 'wardrobe', x: -180, z: 60, r: 3.14 }, { a: 'wardrobe', x: -135, z: 60, r: 3.14 }, { a: 'town', s: 'skyDeck', x: 260, z: 760, r: 3.14 }, { a: 'town', s: 'royalCastle', x: 60, z: -1100, r: 1.57 }, { a: 'town', s: 'concertStairs', x: 1500, z: -50, r: 1.57 }, { a: 'town', s: 'petStairs', x: -1070, z: 280, r: 1.57 }
-  ].concat(['vip', 'lobby', 'myhouse', 'backstage', 'hallroom', 'room', 'passage', 'sea', 'grotto', 'ribbon'].map(function (r) { return { a: r, x: -395, z: -300, r: 1.57 }; }));
+  ].concat(['vip', 'lobby', 'myhouse', 'backstage', 'hallroom', 'windmill', 'room', 'passage', 'sea', 'grotto', 'ribbon'].map(function (r) { return { a: r, x: -395, z: -300, r: 1.57 }; }));
   RIB_CHAIRS.forEach(function (w, i) { w.id = 'chair' + i; });
   var RIB_DOORS = [['vip', 'lobby', 24], ['house', 'myhouse', 18], ['contest', 'backstage', 26], ['hall', 'hallroom', 26]];
-  var RIB_COURSES = { pettop: { n: 'the Pet Garden Sky Lounge', day: 'petDay', stars: 3 }, roomtop: { n: 'the Secret Room Sky Lounge', day: 'roomDay', stars: 3 }, passagetop: { n: 'the Secret Passage Sky Lounge', day: 'passageDay', stars: 3 }, seatop: { n: 'the Secret Sea Sky Lounge', day: 'seaDay', stars: 3 }, grottotop: { n: 'the Pearl Grotto Sky Lounge', day: 'grottoDay', stars: 3 }, ribbontop: { n: 'the Ribbon Room Sky Lounge', day: 'ribbonDay', stars: 3 }, lobbytop: { n: 'the VIP Lobby Sky Lounge', day: 'lobbyDay', stars: 3 }, myhousetop: { n: 'the House Sky Lounge', day: 'myhouseDay', stars: 3 }, backstagetop: { n: 'the Backstage Sky Lounge', day: 'backstageDay', stars: 3 }, hallroomtop: { n: 'the Star Hall Sky Lounge', day: 'hallroomDay', stars: 3 }, concerttop: { n: 'the Concert Sky Stage', day: 'concertDay', stars: 4 }, vipgift: { n: 'the VIP gift', day: 'vipGiftDay', stars: 3 }, castleseat: { n: 'the Royal Seat', day: 'seatDay', stars: 2 }, castlegift: { n: 'the Treasure Room', day: 'giftCDay', stars: 3 }, castlescopeW: { n: 'the telescope', day: 'scopeWDay', stars: 4 }, castlescopeE: { n: 'the telescope', day: 'scopeEDay', stars: 4 }, hurfin: { n: 'Hat Hurdles', day: 'hurDay', stars: 2 }, moonfin: { n: 'Moon Steps', day: 'moonDay', stars: 4 }, beamfin: { n: 'the Balance Beam', day: 'beamDay', stars: 3 } };
+  var RIB_COURSES = { pettop: { n: 'the Pet Garden Sky Lounge', day: 'petDay', stars: 3 }, roomtop: { n: 'the Secret Room Sky Lounge', day: 'roomDay', stars: 3 }, passagetop: { n: 'the Secret Passage Sky Lounge', day: 'passageDay', stars: 3 }, seatop: { n: 'the Secret Sea Sky Lounge', day: 'seaDay', stars: 3 }, grottotop: { n: 'the Pearl Grotto Sky Lounge', day: 'grottoDay', stars: 3 }, ribbontop: { n: 'the Ribbon Room Sky Lounge', day: 'ribbonDay', stars: 3 }, lobbytop: { n: 'the VIP Lobby Sky Lounge', day: 'lobbyDay', stars: 3 }, myhousetop: { n: 'the House Sky Lounge', day: 'myhouseDay', stars: 3 }, backstagetop: { n: 'the Backstage Sky Lounge', day: 'backstageDay', stars: 3 }, hallroomtop: { n: 'the Star Hall Sky Lounge', day: 'hallroomDay', stars: 3 }, windmilltop: { n: 'the Windmill Sky Lounge', day: 'windmillDay', stars: 3 }, concerttop: { n: 'the Concert Sky Stage', day: 'concertDay', stars: 4 }, vipgift: { n: 'the VIP gift', day: 'vipGiftDay', stars: 3 }, castleseat: { n: 'the Royal Seat', day: 'seatDay', stars: 2 }, castlegift: { n: 'the Treasure Room', day: 'giftCDay', stars: 3 }, castlescopeW: { n: 'the telescope', day: 'scopeWDay', stars: 4 }, castlescopeE: { n: 'the telescope', day: 'scopeEDay', stars: 4 }, hurfin: { n: 'Hat Hurdles', day: 'hurDay', stars: 2 }, moonfin: { n: 'Moon Steps', day: 'moonDay', stars: 4 }, beamfin: { n: 'the Balance Beam', day: 'beamDay', stars: 3 } };
   /* trampolines: walk onto one and you bounce, higher if you keep bouncing */
   var RIB_TRAMPS = [
     { a: 'town', x: -70, z: 330, r: 24 }, { a: 'town', x: 0, z: 345, r: 24 }, { a: 'town', x: 70, z: 330, r: 24 },
@@ -12922,6 +12923,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'myhousezip', n: 'House zip line', a: 'myhouse', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'backstagezip', n: 'Backstage zip line', a: 'backstage', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'hallroomzip', n: 'Star Hall zip line', a: 'hallroom', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
+    { id: 'windmillzip', n: 'Windmill zip line', a: 'windmill', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'petzip', n: 'Pet Garden zip line', a: 'town', s: 'petStairs', from: { x: -1000, z: 290, h: 600 }, to: { x: -190, z: 205, h: 0 }, where: 'down to the Pet Garden' },
     { id: 'concertzip', n: 'Concert Sky Stage zip line', a: 'town', s: 'concertStairs', from: { x: 1500, z: 0, h: 600 }, to: { x: 480, z: 70, h: 0 }, where: 'all the way down to the Concert Stage crowd' },
     { id: 'roomzip', n: 'Room zip line', a: 'room', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
@@ -12955,6 +12957,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'lobby') return [{ id: 'vip', n: 'VIP Desk', fx: 0, fz: -95, col: '#b388ff' }, { id: 'lobbyexit', n: 'Door to town', fx: 0, fz: 200, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'myhouse') return [{ id: 'house', n: 'My House door', fx: 0, fz: -140, col: '#ff9b3d' }, { id: 'houseexit', n: 'Door to town', fx: 0, fz: 185, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'backstage') return [{ id: 'backmirror', n: 'Dressing mirrors', fx: -120, fz: -100, col: '#ff7eb6' }, { id: 'backdoor', n: 'Stage door', fx: 0, fz: -190, col: '#ffd34e' }, { id: 'backexit', n: 'Back door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
+    if (a === 'windmill') return [{ id: 'windmillexit', n: 'Door to town', fx: 0, fz: 220, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'hallroom') return [{ id: 'hall', n: 'Star Hall', fx: 0, fz: -120, col: '#c9a0ff' }, { id: 'hallexit', n: 'Door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'vip') return [{ id: 'viplounge', n: 'Sky Lounge closet', fx: -385, fz: -300, col: '#ff7eb6' }, { id: 'vipgift', n: 'VIP gift', fx: -275, fz: -340, col: '#ffd34e' }, { id: 'vipzip', n: 'VIP zip line', fx: -300, fz: -262, col: '#ff4f9a', zip: 'vipzip' }, { id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
     if (a === 'passage') return [{ id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'pool', n: 'Sea pool', fx: -62, fz: -50, col: '#4fd8ff' }];
@@ -13009,14 +13012,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       c.innerHTML = head + '<p>The Concert Stage! Pick a song and sing it on the big stage. The words light up on the big screen, and your doll sings along.</p>' +
         (RIB.sing ? btn('ribsingstop', 'Take a bow (stop)') + later : '<div class="rib-seasons">' + picks.map(function (q) { return '<button class="rib-chip' + (q[0] === pk ? ' on' : '') + '" data-act="ribsingpick" data-v="' + q[0] + '" aria-pressed="' + (q[0] === pk) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div><div class="rib-seasons"><button class="rib-chip' + (RIB.singVoice !== false ? ' on' : '') + '" data-act="ribsingvoice" aria-pressed="' + (RIB.singVoice !== false) + '">Voice: ' + (RIB.singVoice !== false ? 'on' : 'off') + '</button></div>' + (AU.on ? '' : '<p>The sound is off. Turn it on (top right) to hear the song.</p>') + btn('ribsing', 'Sing it!') + later);
     }
-    else if (/^(pet|lobby|myhouse|backstage|hallroom|concert|room|passage|sea|grotto|ribbon)top$/.test(p.id) || p.id === 'vipgift' || p.id === 'castleseat' || p.id === 'castlegift' || p.id === 'castlescopeW' || p.id === 'castlescopeE') {
+    else if (/^(pet|lobby|myhouse|backstage|hallroom|windmill|concert|room|passage|sea|grotto|ribbon)top$/.test(p.id) || p.id === 'vipgift' || p.id === 'castleseat' || p.id === 'castlegift' || p.id === 'castlescopeW' || p.id === 'castlescopeE') {
       var cs2 = RIB_COURSES[p.id], done = d[cs2.day] === ribToday();
       var tx = /top$/.test(p.id) ? 'The Sky Lounge, 600 up! Everything is far, far below. A special reward is waiting for you here every day.' : p.id === 'vipgift' ? 'A VIP gift, left on the sofa for you. A new one comes every day.' : p.id === 'castleseat' ? 'The Royal Seat, made for you. Sit down like a queen or a king!' : p.id === 'castlegift' ? 'The Treasure Room. A royal gift is waiting for you here every day.' : 'A golden telescope. Look through it to see the whole of Ribbon Town far below!';
       c.innerHTML = head + '<p>' + tx + '</p>' + (/scope/.test(p.id) ? btn('ribscope', 'Look at the town') + ' ' : '') + (done ? '<p>Today\'s reward is taken. Come back tomorrow!</p>' + btn('ribclose', 'Okay') : btn('ribcourse', 'Get reward (' + cs2.stars + ' stars)', ' data-c="' + p.id + '"') + later);
     }
     else if (/^chair\d+$/.test(p.id)) c.innerHTML = head + '<p>A comfy chair. Sit down and rest a little.</p>' + btn('ribsitchair', 'Sit down') + later;
     else if (/^swing\d+$/.test(p.id)) c.innerHTML = head + '<p>A swing! Sit down and swing high up in the sky.</p>' + btn('ribswing', 'Swing!') + later;
-    else if (p.id === 'lobbyexit' || p.id === 'houseexit' || p.id === 'backexit' || p.id === 'hallexit') c.innerHTML = head + '<p>Ready to go back out into town?</p>' + btn('ribenter', 'Go outside', ' data-to="town"') + later;
+    else if (p.id === 'lobbyexit' || p.id === 'houseexit' || p.id === 'backexit' || p.id === 'hallexit' || p.id === 'windmillexit') c.innerHTML = head + '<p>Ready to go back out into town?</p>' + btn('ribenter', 'Go outside', ' data-to="town"') + later;
     else if (p.id === 'backmirror') c.innerHTML = head + '<p>Backstage mirrors with round lights, and a rail of costumes. Try on anything you like before the show!</p>' + btn('ribdress', 'Dress up') + later;
     else if (p.id === 'backdoor') c.innerHTML = head + '<p>The stage door. Step out to the stage to enter a contest.</p>' + btn('ribenter', 'Go to the stage', ' data-to="town"') + later;
     else if (p.id === 'viplounge') c.innerHTML = head + '<p>The Sky Lounge. A second closet of VIP things, and a zip line back down.</p>' + btn('ribdress', 'Dress up') + later;
@@ -13097,7 +13100,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (!RIB.on) return;
       var t = RIB.data.town; t.area = to; RIB.snap = true; RIB.quiet = null;
       if (from === 'room' && to !== 'room') RIB.doorOpen = false;   /* the secret door swings shut once you are out */
-      if (to === 'town') { var back = from === 'passage' ? { x: 150, z: -165 } : from === 'ribbon' ? { x: -150, z: -165 } : from === 'vip' ? { x: 160, z: -36 } : from === 'wardrobe' ? { x: -175, z: -45 } : from === 'lobby' ? { x: 175, z: -45 } : from === 'myhouse' ? { x: 235, z: 45 } : from === 'backstage' ? { x: 170, z: 130 } : from === 'hallroom' ? { x: 0, z: 585 } : { x: 0, z: -205 }; t.x = back.x; t.z = back.z; t.face = 0; t.cam = from === 'room' ? 0 : Math.PI; }   /* from the secret room you step out facing the camera, so you can watch the door close behind you */
+      if (to === 'town') { var back = from === 'passage' ? { x: 150, z: -165 } : from === 'ribbon' ? { x: -150, z: -165 } : from === 'vip' ? { x: 160, z: -36 } : from === 'wardrobe' ? { x: -175, z: -45 } : from === 'lobby' ? { x: 175, z: -45 } : from === 'myhouse' ? { x: 235, z: 45 } : from === 'backstage' ? { x: 170, z: 130 } : from === 'hallroom' ? { x: 0, z: 585 } : from === 'windmill' ? { x: 636, z: 472 } : { x: 0, z: -205 }; t.x = back.x; t.z = back.z; t.face = 0; t.cam = from === 'room' ? 0 : Math.PI; }   /* from the secret room you step out facing the camera, so you can watch the door close behind you */
       else { var st0 = RIB_ROOMS[to].start || { x: 0, z: 75 }; t.x = st0.x; t.z = st0.z; t.face = Math.PI; t.cam = 0; }
       RIB.paintPlace(); ribSave();
     }, REDUCE ? 120 : 480);
@@ -13438,7 +13441,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.buildRooms = function (mat) {
     var TH = THREE, sc = RIB.scene;
     RIB.ring = []; RIB.roomG = {};
-    ['room', 'passage', 'sea', 'grotto', 'ribbon', 'vip', 'wardrobe', 'lobby', 'myhouse', 'backstage', 'hallroom'].forEach(function (id) {
+    ['room', 'passage', 'sea', 'grotto', 'ribbon', 'vip', 'wardrobe', 'lobby', 'myhouse', 'backstage', 'hallroom', 'windmill'].forEach(function (id) {
       var A = RIB_ROOMS[id], g = new TH.Group(), i; g.position.set(A.cx, 0, A.cz); sc.add(g); RIB.roomG[id] = g;
       function mesh(geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; }
       function cyl(rt, rb, h, c, x, y, z, seg) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 14), c, x, y, z); }
@@ -13536,6 +13539,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         box(120, 80, 6, '#a8244a', 0, 40, -A.r - 4); [-50, -25, 0, 25, 50].forEach(function (x, k) { cyl(6, 6, 80, k % 2 ? '#c9304f' : '#8a1f4a', x, 40, -A.r + 2, 10); }); box(130, 10, 10, '#ffd34e', 0, 84, -A.r + 2);
         [[0, 24, '#ffd34e'], [-26, 16, '#d8dbe8'], [26, 11, '#d9955a']].forEach(function (q) { box(24, q[1], 22, q[2], q[0], q[1] / 2, 40); });
         box(34, 14, 20, '#fff0f7', 150, 7, 80);
+      }
+      if (id === 'windmill') {
+        /* the mill room: a great millstone, a turning axle, wooden beams, sacks of flour and barrels */
+        cyl(70, 74, 16, '#b7b2a8', 0, 8, 0, 28); cyl(52, 52, 5, '#d4cfc4', 0, 18, 0, 28); cyl(9, 9, 330, '#8a5a2c', 0, 165, 0, 12);
+        for (i = 0; i < 4; i++) { var wb = box(150, 8, 8, '#a8672f', 0, 300, 0); wb.rotation.y = i * Math.PI / 4; }
+        for (i = 0; i < 12; i++) { var wa = i / 12 * 6.283; box(10, 150, 10, '#9a6130', Math.cos(wa) * 330, 75, Math.sin(wa) * 330); if (i % 2) { var bm = box(120, 8, 8, '#8a5a2c', Math.cos(wa) * 330, 150, Math.sin(wa) * 330); bm.rotation.y = -wa; } }
+        for (i = 0; i < 10; i++) { var sa2 = 0.4 + i * 0.5, sx = Math.cos(sa2) * (170 + (i % 3) * 18), sz = Math.sin(sa2) * (170 + (i % 3) * 18); if (sz > 120) continue; var sk = cyl(13, 17, 30, i % 2 ? '#f6ecd2' : '#eadcb8', sx, 15, sz, 10); ball(9, i % 2 ? '#f6ecd2' : '#eadcb8', sx, 32, sz); }
+        for (i = 0; i < 6; i++) { var ba = 3.4 + i * 0.35, bx = Math.cos(ba) * 260, bz = Math.sin(ba) * 260; cyl(15, 17, 34, '#8a5a2c', bx, 17, bz, 12); cyl(16, 16, 3, '#5a3a1c', bx, 12, bz, 12); cyl(16, 16, 3, '#5a3a1c', bx, 26, bz, 12); }
+        box(44, 70, 3, '#7a4a22', 0, 35, A.r + 4 - 8);
       }
       if (id === 'hallroom') {
         var sc2 = mesh(new TH.CircleGeometry(150, 44), '#e6d4ff', 0, 0.25, 0); sc2.rotation.x = -Math.PI / 2; var sc3 = mesh(new TH.RingGeometry(150, 156, 44), '#ffd34e', 0, 0.3, 0); sc3.rotation.x = -Math.PI / 2;
@@ -14342,7 +14354,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -14776,6 +14788,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     /* windmill */
     cyl(26, 38, 120, '#fff4dc', 700, 60, 520, lm, 10); cyl(30, 28, 14, '#c9304f', 700, 127, 520, lm, 10); ball(6, '#ffd34e', 700, 142, 520, lm);
     [0, 1, 2, 3].forEach(function (k) { var bl = box(10, 100, 3, k % 2 ? '#ff7eb6' : '#ffffff', 700, 120, 540, lm); bl.geometry.translate(0, 50, 0); bl.rotation.z = k * Math.PI / 2; RIB.mill = RIB.mill || []; RIB.mill.push(bl); });
+    /* the windmill door: walk in and climb 600 up inside */
+    (function () { var ry = Math.atan2(-0.803, -0.596), dg = new TH.Group(); dg.position.set(670.7, 0, 498.3); dg.rotation.y = ry; lm.add(dg);
+      var fr = new TH.Mesh(new TH.BoxGeometry(30, 56, 3), mat('#ffd34e')); fr.position.set(0, 28, 0); dg.add(fr);
+      var dr2 = new TH.Mesh(new TH.BoxGeometry(24, 50, 3.6), mat('#7a4a22')); dr2.position.set(0, 25, 0.6); dg.add(dr2);
+      var kn = new TH.Mesh(new TH.IcosahedronGeometry(2, 1), mat('#ffd34e')); kn.position.set(7, 25, 3); dg.add(kn);
+      var wi2 = sign('Walk in the door!', '#ffd34e', 663, 76, 492); wi2.scale.set(80, 17, 1); var wn = sign('Windmill', '#fff4dc', 663, 100, 492); wn.scale.set(60, 15, 1); lm.add(wi2); lm.add(wn); })();
     /* rainbow arch */
     ['#ff4f6a', '#ff9b3d', '#ffe36b', '#7ccf6a', '#4fb3ec', '#b388ff'].forEach(function (rc, k) { var tor = mesh(new TH.TorusGeometry(110 - k * 9, 4.5, 8, 36, Math.PI), rc, -650, 0, -540, lm); tor.rotation.y = 0.4; });
     /* flower fountain pond with lily pads */
@@ -14892,7 +14910,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     /* arriving at a place opens its card; walking away closes it */
     var near = null; ribPlaces().forEach(function (p) { if (Math.hypot(t.x - p.fx, t.z - p.fz) < 38) near = p; });
     if (t.area === 'town' && !(RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling) && Math.hypot(t.x - RIB_PLACES[0].x, t.z - RIB_PLACES[0].z) < 26) RIB.travel('wardrobe');
-    if (t.area === 'town' && !(RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || RIB.zip || RIB.slide) && (RIB.gy || 0) < 5) RIB_DOORS.forEach(function (dr) { var pl = RIB_PLACES.filter(function (q) { return q.id === dr[0]; })[0]; if (pl && (pl.lv || 1) <= ribLevel() && Math.hypot(t.x - pl.x, t.z - pl.z) < dr[2]) RIB.travel(dr[1]); });
+    if (t.area === 'town' && !(RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || RIB.zip || RIB.slide) && (RIB.gy || 0) < 5) { if (Math.hypot(t.x - 663, t.z - 493) < 12) RIB.travel('windmill'); RIB_DOORS.forEach(function (dr) { var pl = RIB_PLACES.filter(function (q) { return q.id === dr[0]; })[0]; if (pl && (pl.lv || 1) <= ribLevel() && Math.hypot(t.x - pl.x, t.z - pl.z) < dr[2]) RIB.travel(dr[1]); }); }
     if (RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || RIB.zip || RIB.slide) { /* no place cards while busy */ }
     else if (near && RIB.shown !== near.id && RIB.quiet !== near.id) { RIB.quiet = near.id; RIB.card(near); }
     else if (!near && moved) { RIB.quiet = null; if (RIB.shown && !(document.activeElement && /^rib(Code|VipName|GName)$/.test(document.activeElement.id))) RIB.card(null); }
