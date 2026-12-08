@@ -12604,11 +12604,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { k: 'bag', tab: 'shoes', t: 'Bag', names: ['None', 'Handbag', 'Backpack', 'Basket', 'Jewel purse'], free: 4 }, { k: 'hold', tab: 'shoes', t: 'In my hand', names: ['Nothing', 'Parasol', 'Bouquet', 'Balloon'], free: 1 }, { k: 'bagColor', tab: 'shoes', t: 'Bag color', cols: RIB_COLS },
     { k: 'headband', tab: 'jewels', t: 'On my head', names: ['Ribbon bow', 'Headband', 'Flower crown', 'Nothing', 'Pearl band'], free: 4 }, { k: 'headbandColor', tab: 'jewels', t: 'Head color', cols: RIB_COLS },
     { k: 'necklace', tab: 'jewels', t: 'Necklace', names: ['None', 'Beads', 'Heart', 'Pearls', 'Diamond'], free: 4 }, { k: 'earrings', tab: 'jewels', t: 'Earrings', names: ['None', 'Studs', 'Hoops', 'Stars', 'Diamonds'], free: 4 },
-    { k: 'crown', tab: 'bonus', t: 'Crown', names: ['None', 'Gold crown', 'Crystal tiara'] }, { k: 'wings', tab: 'bonus', t: 'Wings', names: ['None', 'Fairy wings', 'Ribbon wings'] }, { k: 'wand', tab: 'bonus', t: 'Wand', names: ['None', 'Star wand', 'Heart wand'] },
+    { k: 'crown', tab: 'bonus', t: 'Crown', names: ['None', 'Gold crown', 'Crystal tiara', 'Rainbow crown'] }, { k: 'wings', tab: 'bonus', t: 'Wings', names: ['None', 'Fairy wings', 'Ribbon wings', 'Rainbow wings'] }, { k: 'wand', tab: 'bonus', t: 'Wand', names: ['None', 'Star wand', 'Heart wand', 'Magic wand'] }, { k: 'aura', tab: 'bonus', t: 'Magic glow', names: ['None', 'Pink glow', 'Rainbow glow', 'Star halo'] },
     { k: 'makeup', tab: 'face', t: 'Makeup', names: ['None', 'Rosy cheeks', 'Lipstick', 'Sparkly', 'Rainbow'], free: 4 }, { k: 'braces', tab: 'face', t: 'Braces', names: ['None', 'Silver', 'Rainbow', 'Gold'], free: 3 }
   ];
   var RIB_MAXDRESS = 24;
-  function ribHero() { return { name: '', gender: 0, skin: 1, eyes: 0, body: 'normal', tailColor: 6, hairStyle: 0, hairColor: 1, dress: 0, dressColor: 0, top: 0, bottom: 0, shoes: 0, shoesColor: 9, bag: 0, bagColor: 4, headband: 0, headbandColor: 0, necklace: 0, earrings: 0, makeup: 1, braces: 0, crown: 0, wings: 0, wand: 0, hold: 0 }; }
+  function ribHero() { return { name: '', gender: 0, skin: 1, eyes: 0, body: 'normal', tailColor: 6, hairStyle: 0, hairColor: 1, dress: 0, dressColor: 0, top: 0, bottom: 0, shoes: 0, shoesColor: 9, bag: 0, bagColor: 4, headband: 0, headbandColor: 0, necklace: 0, earrings: 0, makeup: 1, braces: 0, crown: 0, wings: 0, wand: 0, aura: 0, hold: 0 }; }
   /* keep only choices that exist; anything odd goes back to the usual one */
   function ribCleanHero(h) {
     var d = ribHero();
@@ -13346,7 +13346,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   /* the magical land: the ground shimmers and fireflies drift round the doll */
   RIB.moveMagic = function (dt) {
-    if (RIB.stairPlates && !REDUCE) { var sh2 = Math.floor(RIB.t * 7); if (sh2 !== RIB.stairShift) { RIB.stairShift = sh2; RIB.stairPlates.forEach(function (sp) { sp.m.material = RIB.stairMats[(sp.k + sh2) % 12]; }); } }
+    if (RIB.stairPlates && !REDUCE) { var sh2 = Math.max(0, Math.floor(RIB.t * 7)); if (sh2 !== RIB.stairShift) { RIB.stairShift = sh2; RIB.stairPlates.forEach(function (sp) { sp.m.material = RIB.stairMats[((sp.k + sh2) % 12 + 12) % 12]; }); } }
     RIB.moveMagicDoll(dt);
     var SK = RIB.skyMagic, tt = RIB.data.town;
     if (SK) { SK.g.visible = tt.area === 'town'; if (SK.g.visible) {
@@ -13542,7 +13542,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   /* the three gifts in the Secret Room: a crown, a wand and wings. Opening one adds that kind of thing to the wardrobe (New! tab). */
   var RIB_GIFTS = { crown: ['giftCrown', 'The Crown'], wand: ['giftWand', 'The Wand'], wings: ['giftWings', 'The Wings'] };
-  function ribBonusOpen(k) { var d = RIB.data; return !!(d.codes.ribbonsDressUp || (RIB_GIFTS[k] && d.secrets[RIB_GIFTS[k][0]])); }
+  function ribBonusOpen(k) { var d = RIB.data; if (k === 'aura') return ribBonusOpen('crown') || ribBonusOpen('wand') || ribBonusOpen('wings'); return !!(d.codes.ribbonsDressUp || (RIB_GIFTS[k] && d.secrets[RIB_GIFTS[k][0]])); }
   RIB.applyGifts = function () { if (!RIB.gifts) return; RIB.gifts.forEach(function (q) { q.g.visible = !RIB.data.secrets[RIB_GIFTS[q.what][0]]; }); };
   RIB.moveGifts = function (dt) {
     var t = RIB.data.town; if (!RIB.gifts || t.area !== 'room') return; RIB.applyGifts(); var d = RIB.data;
@@ -14437,16 +14437,24 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (h.hold === 3) { cyl(arms[1], 0.2, 0.2, 34, '#ffffff', 5, 5.4, 0, 5).rotation.z = -0.12; ball(arms[1], 7.4, '#ff4d6d', 7, 28, 0).scale.y = 1.15; }
     /* the brand-new things unlocked by a secret code */
     if (h.crown === 1) { add(g, new TH.CylinderGeometry(4.6, 4.2, 2.6, 10, 1, false), '#ffd34e', 0, 56.2, -0.6); for (i = 0; i < 5; i++) { var ca = i / 5 * 6.283; add(g, new TH.ConeGeometry(1.2, 4, 6), '#ffd34e', Math.cos(ca) * 3.8, 59, -0.6 + Math.sin(ca) * 3.8); } ball(g, 1, '#ff3d78', 0, 56.2, 3.9); }
+    else if (h.crown === 3) { ['#ff4f6a', '#ff9b3d', '#ffe36b', '#7ccf6a', '#4fb3ec', '#b388ff'].forEach(function (rc, i) { var ca = i / 6 * 6.283, cn = add(g, new TH.ConeGeometry(1.5, 6 + (i % 2) * 2, 6), rc, Math.cos(ca) * 4.2, 59.5, -0.6 + Math.sin(ca) * 4.2); cn.material = new TH.MeshBasicMaterial({ color: rc }); }); add(g, new TH.CylinderGeometry(4.6, 4.2, 2, 12), '#ffffff', 0, 56.4, -0.6).material = new TH.MeshBasicMaterial({ color: '#fff3a8' }); var cs = add(g, new TH.OctahedronGeometry(2.2), '#ffe36b', 0, 63, -0.6); cs.material = new TH.MeshBasicMaterial({ color: '#ffe36b' }); }
     else if (h.crown === 2) { ring(g, 7.4, 0.55, '#dfe8ff', 0, 52, 1.6, Math.PI).rotation.x = 0.5; [-4, 0, 4].forEach(function (x, k) { add(g, new TH.OctahedronGeometry(k === 1 ? 2.4 : 1.6), '#9fe8ff', x, k === 1 ? 59.6 : 58, 4.6); }); }
     if (h.wings) [-1, 1].forEach(function (q) {
       if (h.wings === 1) [[14, 36, 9, 13], [12, 24, 6, 8]].forEach(function (w, k) { var m = add(g, new TH.CircleGeometry(1, 20), k ? '#ffd9ff' : '#bfe8ff', q * w[0], w[1], -8); m.scale.set(w[2], w[3], 1); m.rotation.z = q * (k ? 0.5 : -0.5); m.material = new TH.MeshBasicMaterial({ color: k ? '#ffd9ff' : '#bfe8ff', transparent: true, opacity: 0.82, side: TH.DoubleSide }); });
+      else if (h.wings === 3) ['#ff7eb6', '#ffe36b', '#7fe8ff', '#b388ff'].forEach(function (rc, k) { var m = add(g, new TH.CircleGeometry(1, 20), rc, q * (10 + k * 3), 38 - k * 5, -8 - k * 0.2); m.scale.set(10 - k * 1.4, 15 - k * 2.4, 1); m.rotation.z = q * (-0.55 + k * 0.2); m.material = new TH.MeshBasicMaterial({ color: rc, transparent: true, opacity: 0.7, side: TH.DoubleSide, blending: TH.AdditiveBlending, depthWrite: false }); });
       else { var c = add(g, new TH.ConeGeometry(8, 18, 10), '#ff5fa2', q * 13, 33, -8); c.rotation.z = q * Math.PI / 2; c.scale.z = 0.35; var c2 = add(g, new TH.ConeGeometry(4, 14, 8), '#ff9ec4', q * 8, 23, -8); c2.rotation.z = q * 2.5; c2.scale.z = 0.35; }
     });
     if (h.wings === 2) ball(g, 2.6, '#ffd34e', 0, 32, -8);
     if (h.wand) {
       var st = cyl(arms[0], 0.6, 0.6, 18, '#ffffff', -4.4, -9, 2.4, 8); st.rotation.x = 0.35;
       if (h.wand === 1) add(arms[0], new TH.OctahedronGeometry(3.4), '#ffd34e', -4.4, 0.8, 5.8).scale.z = 0.45;
+      else if (h.wand === 3) { var ws = add(arms[0], new TH.OctahedronGeometry(3.2), '#ffe36b', -4.4, 0.8, 5.8); ws.material = new TH.MeshBasicMaterial({ color: '#ffe36b' }); ws.scale.z = 0.6; var wg = new TH.Sprite(new TH.SpriteMaterial({ map: RIB.glowTex(), color: '#ff9ed8', transparent: true, depthWrite: false, blending: TH.AdditiveBlending, opacity: 0.9 })); wg.scale.set(14, 14, 1); wg.position.set(-4.4, 0.8, 5.8); arms[0].add(wg); }
       else { [-1.5, 1.5].forEach(function (x) { ball(arms[0], 2, '#ff3d78', -4.4 + x, 1.4, 5.9); }); add(arms[0], new TH.ConeGeometry(3, 4, 4), '#ff3d78', -4.4, -1.2, 5.9).rotation.x = Math.PI; }
+    }
+    if (h.aura) {
+      var gls = [['#ff9ed8', 78, 100]]; if (h.aura === 2) gls = [['#ff7eb6', 90, 110], ['#ffe36b', 70, 90], ['#7fe8ff', 52, 70]];
+      gls.forEach(function (gq) { var au = new TH.Sprite(new TH.SpriteMaterial({ map: RIB.glowTex(), color: gq[0], transparent: true, depthWrite: false, depthTest: false, blending: TH.AdditiveBlending, opacity: 0.2 })); au.renderOrder = 3; au.scale.set(gq[1], gq[2], 1); au.position.set(0, 26, -3); g.add(au); });
+      if (h.aura === 3) for (i = 0; i < 6; i++) { var sa = i / 6 * 6.283, so = new TH.Mesh(new TH.OctahedronGeometry(1.6), new TH.MeshBasicMaterial({ color: ['#ff7eb6', '#ffe36b', '#7fe8ff', '#b388ff', '#9be37f', '#ffffff'][i] })); so.position.set(Math.cos(sa) * 8, 64, Math.sin(sa) * 8 - 0.6); g.add(so); }
     }
     g.userData = { legs: legs, arms: arms, tail: tail };
     return g;

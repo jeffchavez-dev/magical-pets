@@ -440,3 +440,5 @@ Each room has a door spot to go back outside.
 - **Magical stairs.** Every step of every staircase glows in a rainbow, and the colors ripple up the stairs. The glowing balls on the railings change color too, and a rainbow trail of lights follows the doll as it climbs.
 
 - **Magical mood.** The Mood button has a new last choice, **Magical** (or type `abracadabra`). The doll gets sparkly rainbow eyes and a glowing aura that changes color. Little colored stars circle it, sparkles pop around it, and a rainbow trail follows it wherever it walks.
+
+- **Magical things in the New! tab.** Four new magical choices: a **Rainbow crown**, glowing **Rainbow wings**, a **Magic wand** with a sparkly star, and a whole new **Magic glow** row (Pink glow, Rainbow glow, Star halo) that makes the doll shine.
