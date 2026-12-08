@@ -13182,6 +13182,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var top = new TH.Mesh(new TH.CylinderGeometry(q.r - 3, q.r - 3, 2, 20), mat('#ff4f9a')); top.position.y = 7; g.add(top);
       var ring = new TH.Mesh(new TH.TorusGeometry(q.r - 1, 1.6, 6, 22), mat('#ffd34e')); ring.rotation.x = Math.PI / 2; ring.position.y = 7.5; g.add(ring);
       var dot = new TH.Mesh(new TH.CylinderGeometry(5, 5, 2.4, 12), mat('#ffffff')); dot.position.y = 7.2; g.add(dot);
+      var tg = new TH.Sprite(new TH.SpriteMaterial({ map: RIB.glowTex(), color: ['#ff7eb6', '#7fe8ff', '#b388ff', '#ffe36b', '#9be37f'][RIB.tramps.length % 5], transparent: true, depthWrite: false, blending: TH.AdditiveBlending, opacity: 0.8 })); tg.scale.set(q.r * 4.2, q.r * 4.2, 1); tg.position.y = 24; g.add(tg); q.glow = tg;
       q.m = top; q.sq = 0; RIB.tramps.push(q);
     });
     RIB_ZIPS.forEach(function (z) {
@@ -13189,7 +13190,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       function add(geo, c, x, y, zz) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, zz); par.add(m); return m; }
       var A = new TH.Vector3(z.from.x, z.from.h + 34, z.from.z), B = new TH.Vector3(z.to.x, z.to.h + 34, z.to.z), len = A.distanceTo(B);
       var cg = new TH.CylinderGeometry(0.9, 0.9, len, 6); cg.rotateX(Math.PI / 2);
-      var cable = new TH.Mesh(cg, mat('#3a1450')); cable.position.copy(A).add(B).multiplyScalar(0.5); cable.lookAt(B); par.add(cable);
+      var cable = new TH.Mesh(cg, new TH.MeshBasicMaterial({ color: '#ff9ed8' })); cable.position.copy(A).add(B).multiplyScalar(0.5); cable.lookAt(B); par.add(cable);
+      [A, B].forEach(function (pt, pi) { var zg = new TH.Sprite(new TH.SpriteMaterial({ map: RIB.glowTex(), color: pi ? '#7fe8ff' : '#ffe36b', transparent: true, depthWrite: false, blending: TH.AdditiveBlending, opacity: 0.9 })); zg.scale.set(70, 70, 1); zg.position.copy(pt); zg.position.y += 4; par.add(zg); });
       [[z.from, 0], [z.to, 0]].forEach(function (e) { add(new TH.CylinderGeometry(1.8, 2.2, 34, 8), '#d9a83a', e[0].x, e[0].h + 17, e[0].z); add(new TH.SphereGeometry(4, 10, 8), '#ff4f9a', e[0].x, e[0].h + 36, e[0].z); });
       add(new TH.BoxGeometry(16, 3, 3), '#ffd34e', z.from.x, z.from.h + 30, z.from.z);
     });
@@ -14854,7 +14856,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       });
       if (RIB.bnV !== 0 || RIB.bnY > 0) { RIB.bnV -= 900 * dt; RIB.bnY += RIB.bnV * dt; if (RIB.bnY <= 0) { RIB.bnY = 0; RIB.bnV = 0; } }
       RIB.doll.position.y += RIB.bnY || 0; hopY += RIB.bnY || 0; RIB.airY = hopY;
-      if (RIB.tramps) RIB.tramps.forEach(function (q) { if (q.sq > 0) { q.sq = Math.max(0, q.sq - dt * 3); q.m.scale.y = 1 - 0.6 * q.sq; } });
+      if (RIB.tramps) RIB.tramps.forEach(function (q) { if (q.glow) { q.glow.material.opacity = 0.55 + (REDUCE ? 0.15 : Math.sin(RIB.t * 3 + q.x) * 0.2) + q.sq * 0.4; q.glow.scale.setScalar(q.r * (4.2 + q.sq * 2)); } if (q.sq > 0.95) RIB.sparkle(12); if (q.sq > 0) { q.sq = Math.max(0, q.sq - dt * 3); q.m.scale.y = 1 - 0.6 * q.sq; } });
       if (RIB.fly && !REDUCE && RIB.doll.userData.wingFlap) RIB.doll.userData.wingFlap(RIB.t);
       RIB.shadow.scale.setScalar(RIB.bigNow * (1 - Math.min(0.5, hopY / (70 * bg))));
       RIB.shadow.position.set(wx, 0.9 + gy, wz); RIB.shadow.visible = t.area !== 'sea'; RIB.mark.visible = !!RIB.target;
@@ -15091,10 +15093,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
   };
   /* a rainbow of little glowing lights follows the doll while it swings */
+  RIB.glowTex = function () {
+    if (!RIB._gt) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.4, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); RIB._gt = new THREE.CanvasTexture(c); }
+    return RIB._gt;
+  };
   RIB.moveTrail = function (dt) {
     var TH = THREE; if (!RIB.scene) return;
     if (!RIB.trail) { var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx2 = gc.getContext('2d'), gg2 = gx2.createRadialGradient(32, 32, 0, 32, 32, 32); gg2.addColorStop(0, 'rgba(255,255,255,1)'); gg2.addColorStop(0.4, 'rgba(255,255,255,.6)'); gg2.addColorStop(1, 'rgba(255,255,255,0)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, 64, 64); var tt = new TH.CanvasTexture(gc); RIB.trail = { i: 0, a: 0, list: [] }; for (var k = 0; k < 40; k++) { var sp = new TH.Sprite(new TH.SpriteMaterial({ map: tt, transparent: true, depthWrite: false, blending: TH.AdditiveBlending })); sp.visible = false; sp.userData.life = 0; RIB.scene.add(sp); RIB.trail.list.push(sp); } }
-    var T = RIB.trail; if (RIB.ride && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (Math.random() < dt * 4) RIB.sparkle(4); }
+    var T = RIB.trail; if ((RIB.ride || RIB.zip || RIB.slide || RIB.hop >= 0 || RIB.fly || (RIB.bnY || 0) > 2) && !REDUCE) { T.a += dt; if (T.a > 0.04) { T.a = 0; var sp2 = T.list[T.i++ % T.list.length]; sp2.position.copy(RIB.doll.position); sp2.position.y += 10; sp2.material.color.setHSL((RIB.t * 0.7 + T.i * 0.06) % 1, 1, 0.65); sp2.userData.life = 1; sp2.visible = true; } if (RIB.ride && Math.random() < dt * 4) RIB.sparkle(4); }
     T.list.forEach(function (sp3) { if (sp3.userData.life > 0) { sp3.userData.life -= dt * 1.1; var l = Math.max(0, sp3.userData.life); sp3.material.opacity = l; sp3.scale.setScalar(26 * (0.4 + l)); if (l <= 0) sp3.visible = false; } });
   };
   handlers.ribswing = function () {
