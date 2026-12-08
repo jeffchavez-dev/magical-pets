@@ -452,3 +452,7 @@ Each room has a door spot to go back outside.
 ## The windmill (Ribbon's Dress Up)
 
 The big windmill out in town now has a wooden door with a "Walk in the door!" sign. Walk into it to go inside: a mill room with a great millstone, a turning axle, beams, sacks of flour and barrels. Inside, a 600-high zigzag staircase climbs to the **Windmill Sky Lounge**, with the same sofa, mirror, daily star reward and zip line down as the other lounges. The door back out puts you just outside the windmill.
+
+## Real singing on the Concert Stage
+
+Singing no longer sounds like reading a poem. Each line of the words is split into syllables and every syllable is sung on a note of the song's own tune, as a vowel with a little vibrato, along with the backing music. The words still show on the big screen. The "Voice" button turns the singing on or off, and Take a bow stops it straight away. If the music is off, the old spoken voice is used instead.

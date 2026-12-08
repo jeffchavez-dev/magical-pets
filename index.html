@@ -11657,6 +11657,52 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       aTone(th, 'triangle', f * 2, t, 0.18, 0.8, vol * 0.12);
     }
   }
+  /* a sung voice: each line of the words is split into syllables, and every syllable is sung on a note of the song's own tune,
+     as a vowel made of three formants, with a little vibrato. The words are on the big screen. */
+  var AU_VOWELS = { ah: [800, 1150, 2900], eh: [600, 1800, 2600], ee: [300, 2300, 3000], oh: [500, 900, 2400], oo: [320, 800, 2300] };
+  function auSyllables(line) {
+    var out = [];
+    String(line).toLowerCase().replace(/[^a-z' ]/g, '').split(/\s+/).forEach(function (w) {
+      w = w.replace(/'/g, ''); if (!w) return;
+      if (/[aeiouy][^aeiouy]+e$/.test(w) || /[aeiouy]{1}[^aeiouy]e$/.test(w)) w = w.replace(/e$/, '');
+      var g = w.match(/[^aeiouy]*[aeiouy]+[^aeiouy]*/g) || [w], i;
+      for (i = 0; i < g.length - 1; i++) { var m = g[i].match(/^(.*[aeiouy])([^aeiouy]+)$/); if (m) { var mv = /(th|sh|ch|ph|ng)$/.test(m[2]) ? 2 : 1; g[i] = m[1] + m[2].slice(0, -mv); g[i + 1] = m[2].slice(-mv) + g[i + 1]; } }
+      g.forEach(function (x) { out.push(x); });
+    });
+    return out;
+  }
+  function auVowel(sy) {
+    var v = (sy.match(/[aeiouy]+/) || ['a'])[0];
+    if (/ee|ea|ie|^y$/.test(v)) return 'ee'; if (/oo|ou|ow|^u$|ue/.test(v)) return 'oo'; if (/^o/.test(v)) return 'oh';
+    if (/^e$/.test(v)) return /^[^aeiouy]*e$/.test(sy) ? 'ee' : 'eh'; if (/ai|ay|ei|ey/.test(v)) return 'eh';
+    if (/^i$/.test(v)) return /i$/.test(sy) ? 'ah' : 'eh'; return 'ah';
+  }
+  function auSingSyl(th, out, sy, midi, t, dur) {
+    var c = AU.ctx, f = midiF(midi), vw = AU_VOWELS[auVowel(sy)], on = sy.charAt(0), soft = /[mnlrwj]/.test(on);
+    if (/[sfzh]/.test(on)) aNoise(th, t, 0.09, 'highpass', 5500, 0.7, 0.05); else if (/[tkpdbgc]/.test(on)) aNoise(th, t, 0.04, 'bandpass', 2500, 0.8, 0.07);
+    var t0 = t + (/[sfzh]/.test(on) ? 0.05 : 0), g = c.createGain(), mix = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.9, t0 + (soft ? 0.07 : 0.035)); g.gain.setValueAtTime(0.9, t0 + Math.max(0.06, dur - 0.1)); g.gain.linearRampToValueAtTime(0.0001, t0 + dur + 0.06);
+    lfo.frequency.value = 5.4; lg.gain.setValueAtTime(0, t0); lg.gain.linearRampToValueAtTime(f * 0.011, t0 + 0.28); lfo.connect(lg);
+    [-7, 7].forEach(function (det) { var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; lg.connect(o.frequency); o.connect(mix); o.start(t0); o.stop(t0 + dur + 0.1); });
+    lfo.start(t0); lfo.stop(t0 + dur + 0.1);
+    vw.forEach(function (fc, k) { var bp = c.createBiquadFilter(), bg = c.createGain(); bp.type = 'bandpass'; bp.frequency.value = fc; bp.Q.value = [7, 9, 11][k]; bg.gain.value = [1, 0.6, 0.35][k] * AU_SING_GAIN; mix.connect(bp); bp.connect(bg); bg.connect(g); });
+    g.connect(out);
+  }
+  var AU_SING_GAIN = 0.5;
+  function auSingLine(th, line, s, bi, k, t) {
+    var c = AU.ctx, per = s.bars[0].m.length, slots = [], syl = auSyllables(line), j, span = k * per, n = syl.length, plan = [];
+    if (!n) return;
+    for (j = 0; j < span; j++) { var m = s.bars[(bi + Math.floor(j / per)) % s.bars.length].m[j % per]; if (m) { while (m > 79) m -= 12; slots.push({ p: j, m: m }); } }
+    if (!slots.length) return;
+    syl.forEach(function (sy, q) {
+      var pos, note;
+      if (n <= slots.length) { var sl = slots[Math.floor(q * slots.length / n)]; pos = sl.p; note = sl.m; }
+      else { pos = q * span / n; note = slots[0].m; slots.forEach(function (sl) { if (sl.p <= pos) note = sl.m; }); }
+      plan.push({ sy: sy, pos: pos, note: note });
+    });
+    var out = c.createGain(); out.gain.value = 1; out.connect(th.bus); RIB.vox = (RIB.vox || []).filter(function (v) { return v.until > c.currentTime; }); RIB.vox.push({ g: out, until: t + span * s.step + 1 });
+    plan.forEach(function (q, qi) { var end = qi < plan.length - 1 ? plan[qi + 1].pos : span; auSingSyl(th, out, q.sy, q.note, t + q.pos * s.step, Math.min(1.4, Math.max(0.14, (end - q.pos) * s.step * 0.94))); });
+  }
   function aPad(th, t, freqs, dur, p) {
     var c = AU.ctx;
     freqs.forEach(function (f) {
@@ -11827,7 +11873,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     (th.def.ev || []).forEach(function (e) { if (Math.random() < e[1]) aEvent(th, e[0], t + Math.random() * s.step, null, 0); });
     if (RIB_LYRICS[id] && i === 0) {
       var nb = s.bars.length, bi = Math.floor(th.n / per) % nb, pass = Math.floor(th.n / total) % 2, wait = Math.max(0, (t - AU.ctx.currentTime) * 1000), ln = RIB_LYRICS[id][pass], lines = ln.length;
-      if ((bi * lines) % nb === 0) setTimeout(function () { RIB.lyric(ln[Math.floor(bi * lines / nb)], id); }, wait);
+      if ((bi * lines) % nb === 0) {
+        var lt = ln[Math.floor(bi * lines / nb)]; setTimeout(function () { RIB.lyric(lt, id); }, wait);
+        if (RIB.sing && RIB.data && RIB.data.song === id && RIB.singVoice !== false) { try { auSingLine(th, lt, s, bi, Math.max(1, Math.floor(nb / lines)), t); } catch (e) { /* the voice is optional */ } }
+      }
       if (bi === nb - 1) setTimeout(function () { RIB.lyric('', id); }, wait + per * s.step * 1000);
     }
     th.n++;
@@ -13334,6 +13383,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   RIB.stopSing = function (msg) {
     var was = RIB.sing; RIB.sing = null; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* optional */ }
+    try { (RIB.vox || []).forEach(function (v) { v.g.gain.cancelScheduledValues(0); v.g.gain.setTargetAtTime(0, AU.ctx.currentTime, 0.04); }); RIB.vox = []; } catch (e) { /* optional */ }
     if (RIB.screen) RIB.screenText('', 'Concert Stage'); if (was && msg) RIB.toast(msg, 2800);
   };
   RIB.buildConcert = function (mat) {
@@ -15163,7 +15213,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.lyric = function (txt, id) {
     var el = $('#ribLyric'); if (!el) return;
     if (!RIB.on || RIB.spa || RIB.show || !RIB.data || RIB.data.song !== id) { txt = ''; if (!RIB.sing) { el.textContent = ''; return; } }
-    if (RIB.sing && RIB.data && RIB.data.song === id) { RIB.screenText(txt); if (txt && RIB.singVoice !== false) RIB.speak(txt); }   /* on the Concert Stage the words also go on the big screen */
+    if (RIB.sing && RIB.data && RIB.data.song === id) { RIB.screenText(txt); if (txt && RIB.singVoice !== false && !(AU.ctx && AU.th)) RIB.speak(txt); }   /* on the Concert Stage the words also go on the big screen */
     el.textContent = txt; el.classList.remove('pop'); if (txt) { void el.offsetWidth; el.classList.add('pop'); }
   };
   RIB.songCard = function () {
