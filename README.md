@@ -431,4 +431,4 @@ Each room has a door spot to go back outside.
 
 - **Sun and moon.** A big golden sun with spinning rays and a pale smiling moon sit low in the sky and slowly circle round the town, always opposite each other.
 
-- **Swings.** There is a swing at the top of every staircase (the Wardrobe upstairs, the Sky Deck, the Royal Castle, the concert and Pet Garden sky stages and every Sky Lounge). Walk up to one and tap Swing! to fly high with a big "Wheeee!". The swings in the hidden places only appear once their code is used.
+- **Swings.** There is a swing at the top of every staircase (the Wardrobe upstairs, the Sky Deck, the Royal Castle, the concert and Pet Garden sky stages and every Sky Lounge). Walk up to one and tap Swing!: the doll sits on the seat and really swings back and forth, higher and higher. Tap an arrow to hop off. The swings in the hidden places only appear once their code is used.

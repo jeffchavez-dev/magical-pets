@@ -13092,7 +13092,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var piv = new TH.Group(); piv.position.set(0, 64, 0); g.add(piv);
       [-12, 12].forEach(function (zz) { add(new TH.CylinderGeometry(0.5, 0.5, 46, 5), '#e8e8f4', 0, -23, zz, piv); });
       add(new TH.BoxGeometry(22, 3, 34), '#ffd34e', 0, -46, 0, piv); add(new TH.BoxGeometry(22, 1, 34).translate(0, 0, 0), '#ff4f9a', 0, -44.2, 0, piv);
-      RIB.swings.push({ piv: piv, k: RIB.swings.length });
+      RIB.swings.push({ piv: piv, k: RIB.swings.length, w: w });
     });
   };
   RIB.buildLifts = function (mat) {
@@ -14783,6 +14783,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       RIB.keys = K = {}; RIB.target = null; t.x = 130; t.z -= 210 * dt; t.face = Math.PI;
       if (t.z <= 296) { RIB.slide = null; t.z = 292; ribSave(); }
     }
+    if (RIB.ride && (K.up || K.down || K.left || K.right || RIB.target)) { var rw = RIB.ride.w; RIB.ride = null; RIB.data.town.x = rw.x; RIB.data.town.z = rw.z + 30; RIB.doll.rotation.z = 0; }
+    if (RIB.ride) { RIB.keys = {}; RIB.target = null; RIB.ride.t += dt; var rt = RIB.ride.t, amp = Math.min(1.15, 0.25 + rt * 0.3); RIB.ride.th = amp * Math.sin(rt * 2.5); }
     var mx = 0, mz = 0, kx = (K.right ? 1 : 0) - (K.left ? 1 : 0), ky = (K.up ? 1 : 0) - (K.down ? 1 : 0), fx = Math.sin(t.cam), fz = -Math.cos(t.cam), moved = false;
     if (kx || ky) { var L = Math.hypot(kx, ky); mx = (fx * ky + Math.cos(t.cam) * kx) / L; mz = (fz * ky + Math.sin(t.cam) * kx) / L; }
     else if (RIB.target) { var dx = RIB.target.x - t.x, dz = RIB.target.z - t.z, d = Math.hypot(dx, dz); if (d < 4) RIB.target = null; else { mx = dx / d; mz = dz / d; } }
@@ -14818,7 +14820,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
-      RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = Math.sin(RIB.t * (RIB.swingT ? 3.2 : 1.3) + sw.k) * (RIB.swingT ? 0.9 : 0.35); });
+      RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = RIB.ride && RIB.ride.sw === sw ? RIB.ride.th : Math.sin(RIB.t * 1.3 + sw.k) * 0.35; });
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
@@ -14832,6 +14834,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
       var gy = RIB.gy;
       RIB.doll.position.set(wx, gy + bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
+      if (RIB.ride) { var rd = RIB.ride, th = rd.th; RIB.doll.position.set(Ar.cx + rd.w.x + 44.5 * Math.sin(th), rd.w.h + 64 - 44.5 * Math.cos(th) - 11, Ar.cz + rd.w.z); RIB.doll.rotation.y = Math.PI / 2; RIB.doll.rotation.z = 0; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.4; wx = RIB.doll.position.x; }
       var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
@@ -15080,9 +15083,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
   };
   handlers.ribswing = function () {
-    if (!RIB.on || !RIB.doll) return; RIB.card(null); RIB.quiet = null; RIB.swingT = 4; RIB.jumpMul = RIB.jumpMul > 1 ? RIB.jumpMul : 2.6; var n = 0;
-    (function go() { if (!RIB.on) return; RIB.hop = 0; RIB.sparkle(16); try { auChime(); } catch (e) { /* sound is optional */ } if (++n < 4) setTimeout(go, 700); else setTimeout(function () { RIB.jumpMul = 1; RIB.swingT = 0; }, 700); })();
-    RIB.toast('Wheeeee!', 2600);
+    if (!RIB.on || !RIB.doll) return; var w = RIB_SWINGS.filter(function (q) { return q.id === RIB.shown; })[0]; if (!w) return;
+    var k = RIB_SWINGS.filter(function (q) { return q.a === w.a; }).indexOf(w), sw = null; RIB.swings.forEach(function (q) { if (q.w === w) sw = q; }); if (!sw) return;
+    var t = RIB.data.town; RIB.card(null); RIB.quiet = w.id; t.x = w.x; t.z = w.z; t.face = 0; RIB.target = null; RIB.keys = {}; RIB.hop = -1;
+    RIB.ride = { w: w, sw: sw, t: 0, th: 0 }; RIB.sparkle(20); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('Wheeeee! Tap an arrow to hop off.', 3000);
   };
   handlers.ribjump = function () { if (RIB.on && RIB.doll) RIB.hop = 0; };
   handlers.ribbig = function () { if (!RIB.on) return; RIB.sizeMul = 0; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
