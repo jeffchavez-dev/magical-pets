@@ -442,3 +442,7 @@ Each room has a door spot to go back outside.
 - **Magical mood.** The Mood button has a new last choice, **Magical** (or type `abracadabra`). The doll gets sparkly rainbow eyes and a glowing aura that changes color. Little colored stars circle it, sparkles pop around it, and a rainbow trail follows it wherever it walks.
 
 - **Magical things in the New! tab.** Four new magical choices: a **Rainbow crown**, glowing **Rainbow wings**, a **Magic wand** with a sparkly star, and a whole new **Magic glow** row (Pink glow, Rainbow glow, Star halo) that makes the doll shine.
+
+## Sitting and chairs
+- **Sit anywhere.** The new **Sit** button (next to Jump) makes the doll sit down right where it is, on the ground or anywhere else. The button turns into **Stand**, and tapping an arrow stands the doll up.
+- **Chairs.** Pretty chairs are scattered round the town (round the fountain, the pond, the windmill, the rainbow arch and more), in the Wardrobe Shop and up in every Sky Lounge. Walk up to one and tap **Sit down** to sit on it; tap an arrow to get up. The chairs in the secret stairs places only appear once you have used their code.
