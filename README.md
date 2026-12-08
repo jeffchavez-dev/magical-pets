@@ -413,3 +413,5 @@ Each room has a door spot to go back outside.
 - **A much bigger town.** Ribbon Town is now about 2.7 times wider: it grows from 1000 to 1400 to 1800 as you earn stars (it was 370, 560 and 740). The ground and fog were stretched to match.
 
 - **Things to find in the big town.** A candy-striped fence marks the edge of each size of town, with soft hills behind it. There are hundreds of new flowers and landmarks to find: a spinning windmill, a rainbow arch, a lily pond, giant lollipops, a crystal garden and a wishing star on a hill. (No trees, since those were taken out.)
+
+- **The fence does not block you.** The fence and hills at the edge of town are just for looking at. You can walk right past them; only the very end of the ground (about 3200 out) stops you.

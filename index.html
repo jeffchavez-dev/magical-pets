@@ -14239,7 +14239,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     d.wardrobe = d.wardrobe.filter(function (w) { return w && typeof w === 'object' && w.outfit; }).slice(0, RIB_MAXDRESS).map(function (w, i) { var o = ribCleanHero(w.outfit); return { id: String(w.id || 'd' + i).slice(0, 24), name: String(w.name || 'My dress ' + (i + 1)).slice(0, 24), slot: 'dress', color: RIB_COLS[o.dressColor], saved: true, outfit: o }; });
     var ar = RIB_ROOMS[d.town.area];
     if (!ar || (d.town.area !== 'town' && !(ar.open || (ar.vip ? Date.now() < Date.parse(d.vip.expiresAt || '') : d.codes[ar.code])))) { d.town.area = 'town'; d.town.x = 0; d.town.z = 150; }
-    if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > RIB_ROOMS[d.town.area].r + 20) { d.town.x = 0; d.town.z = d.town.area === 'town' ? 150 : 75; }
+    if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > (d.town.area === 'town' ? 3200 : RIB_ROOMS[d.town.area].r) + 20) { d.town.x = 0; d.town.z = d.town.area === 'town' ? 150 : 75; }
     if (!isFinite(d.town.face)) d.town.face = Math.PI; if (!isFinite(d.town.cam)) d.town.cam = 0;
     return d;
   }
@@ -14685,7 +14685,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var step = 105 * dt, nx = t.x + mx * step, nz = t.z + mz * step;
       var area = ribArea(), inTown = t.area === 'town';
       /* no invisible walls: the fountain, buildings, lamps and arch no longer push the doll away */
-      var out = Math.hypot(nx, nz), lim = inTown ? area.r : area.r - 22; if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
+      var out = Math.hypot(nx, nz), lim = inTown ? 3200 : area.r - 22;   /* town: walk past the fence; only the end of the ground stops you */ if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
       var gOld = ribGround(t.area, t.x, t.z), gNew = ribGround(t.area, nx, nz), air = RIB.airY || 0;
       if (air > 3 && RIB.safe && RIB.safe.a === t.area && !RIB.zip && !RIB.slide) gOld = Math.max(gOld, RIB.safe.h);   /* in a hop over a gap, you count from the block you left */
       if (gNew - gOld > 9 + air || (gNew - gOld < -70 && air < 12)) { nx = t.x; nz = t.z; }   /* you climb by stairs; with a hop or a bounce you can go up onto low blocks, and cross gaps in the air */
