@@ -424,3 +424,5 @@ Each room has a door spot to go back outside.
 - **A magical land.** The ground shimmers with soft rainbow colors and tiny stars that slowly drift. Glowing mushrooms and magic circles are scattered across the big town, and glowing fireflies float around the doll wherever it walks.
 
 - **Rainbow land.** The ground of the whole town is now a big rainbow, with bands of color spreading out from the middle of town and slowly turning.
+
+- **A magical sky.** The sky is a purple-to-pink-to-gold gradient that slowly drifts, with twinkling stars, a glowing moon, soft green, purple and pink aurora ribbons, pastel clouds floating by, and shooting stars now and then.
