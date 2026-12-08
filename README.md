@@ -430,3 +430,5 @@ Each room has a door spot to go back outside.
 - **Aurora and shooting stars.** Six soft, glowing aurora curtains ring the sky in green, purple, pink and blue. Shooting stars with glowing trails streak across the sky in front of you every few seconds.
 
 - **Sun and moon.** A big golden sun with spinning rays and a pale smiling moon sit low in the sky and slowly circle round the town, always opposite each other.
+
+- **Swings.** There is a swing at the top of every staircase (the Wardrobe upstairs, the Sky Deck, the Royal Castle, the concert and Pet Garden sky stages and every Sky Lounge). Walk up to one and tap Swing! to fly high with a big "Wheeee!". The swings in the hidden places only appear once their code is used.
