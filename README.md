@@ -428,3 +428,5 @@ Each room has a door spot to go back outside.
 - **A magical sky.** The sky is a purple-to-pink-to-gold gradient that slowly drifts, with twinkling stars, a glowing moon, soft green, purple and pink aurora ribbons, pastel clouds floating by, and shooting stars now and then.
 
 - **Aurora and shooting stars.** Six soft, glowing aurora curtains ring the sky in green, purple, pink and blue. Shooting stars with glowing trails streak across the sky in front of you every few seconds.
+
+- **Sun and moon.** A big golden sun with spinning rays and a pale smiling moon sit low in the sky and slowly circle round the town, always opposite each other.
