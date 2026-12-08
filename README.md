@@ -420,3 +420,5 @@ Each room has a door spot to go back outside.
 - **Town is bigger again.** It grows from 1800 to 2400 to 3000 wide as you earn stars (it was 1000, 1400, 1800). More hills, flowers and fence, and you can walk right past the fence.
 - **10 secret finds.** Little twinkling stars are hidden far out in the big town. Walk up to one to keep 2 stars (once each). The Codes book counts how many you found.
 - **New codes:** `treasure map` shows the secret finds on the Map as gold dots. `night time` makes it a snowy night.
+
+- **A magical land.** The ground shimmers with soft rainbow colors and tiny stars that slowly drift. Glowing mushrooms and magic circles are scattered across the big town, and glowing fireflies float around the doll wherever it walks.

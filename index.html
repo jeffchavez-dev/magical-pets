@@ -13304,6 +13304,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if ((RIB.gy || 0) < 20 && Math.hypot(t.x - f.x, t.z - f.z) < 22) { got.push(f.k); RIB.sparkle(30); try { auChime(); } catch (e) { /* sound is optional */ } RIB.addStars(2, 'secret find'); RIB.toast('A secret find! 2 stars. ' + got.length + ' of ' + RIB.finds.length + ' found.', 3600); ribSave(); }
     });
   };
+  /* the magical land: the ground shimmers and fireflies drift round the doll */
+  RIB.moveMagic = function (dt) {
+    var M = RIB.magic, t = RIB.data.town; if (!M) return; var on = t.area === 'town'; M.glow.visible = on; M.pts.visible = on; if (!on) return;
+    if (!REDUCE) { M.tex.offset.x += dt * 0.0016; M.tex.offset.y += dt * 0.0009; M.glow.material.opacity = 0.78 + Math.sin(RIB.t * 0.9) * 0.14; }
+    var base = (RIB.gy || 0), a = M.pos, i;
+    for (i = 0; i < M.off.length; i++) { var o = M.off[i], ang = o.a + (REDUCE ? 0 : RIB.t * 0.12 * o.s); a[i * 3] = t.x + Math.cos(ang) * o.r; a[i * 3 + 2] = t.z + Math.sin(ang) * o.r; a[i * 3 + 1] = base + o.y + (REDUCE ? 0 : Math.sin(RIB.t * o.s * 2 + i) * 9); }
+    M.pts.geometry.attributes.position.needsUpdate = true; M.pts.material.opacity = 0.95;
+  };
   RIB.moveSing = function (dt) {
     var t = RIB.data.town; if (!RIB.concertG) return;
     var near = t.area === 'town' && t.x > 380 && t.x < 900 && t.z > -200 && t.z < 140, S = RIB.sing;
@@ -14662,6 +14670,27 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var hill = ball(110, '#c9e8a0', -820, 0, -150, lm); hill.scale.y = 0.45; var ws = mesh(new TH.OctahedronGeometry(30), '#ffe36b', -820, 110, -150, lm); ws.scale.y = 1.4; RIB.wishStar = ws;
     /* secret finds: little twinkling stars hidden far out in the big town */
     RIB.finds = [[-1500, -900], [1900, -1300], [-2300, 600], [1400, 1900], [-900, 2300], [2700, 300], [300, -2600], [-2900, -1800], [900, -1900], [-1700, 1500]].map(function (q, k) { var fg = new TH.Group(); fg.position.set(q[0], 0, q[1]); sc.add(fg); var st = mesh(new TH.OctahedronGeometry(7), '#ffe36b', 0, 12, 0, fg); st.scale.y = 1.5; cyl(3, 4, 3, '#ffffff', 0, 1.5, 0, fg, 8); return { x: q[0], z: q[1], g: fg, st: st, k: k }; });
+    /* the magical land: a shimmering rainbow glow on the ground, glowing mushrooms, magic circles and drifting fireflies */
+    (function () {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 256; var cx = cv.getContext('2d'), k2;
+      ['255,126,182', '179,136,255', '127,232,255', '255,227,107', '155,227,127', '255,158,216'].forEach(function (rgb, k3) { for (k2 = 0; k2 < 3; k2++) { var bx = (k3 * 97 + k2 * 61) % 256, by = (k3 * 53 + k2 * 113) % 256, gr = cx.createRadialGradient(bx, by, 0, bx, by, 70 + k2 * 14); gr.addColorStop(0, 'rgba(' + rgb + ',.34)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256); } });
+      for (k2 = 0; k2 < 26; k2++) { cx.fillStyle = 'rgba(255,255,255,' + (0.5 + (k2 % 3) * 0.15) + ')'; var sx2 = (k2 * 71) % 256, sy2 = (k2 * 137) % 256; cx.fillRect(sx2, sy2, 2, 2); cx.fillRect(sx2 - 2, sy2 + 0.5, 6, 1); cx.fillRect(sx2 + 0.5, sy2 - 2, 1, 6); }
+      var tex = new TH.CanvasTexture(cv); tex.wrapS = tex.wrapT = TH.RepeatWrapping; tex.repeat.set(70, 70);
+      var glow = new TH.Mesh(new TH.CircleGeometry(6200, 48), new TH.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.08; glow.renderOrder = 1; sc.add(glow);
+      var fc = document.createElement('canvas'); fc.width = fc.height = 64; var fx3 = fc.getContext('2d'), fg2 = fx3.createRadialGradient(32, 32, 0, 32, 32, 32); fg2.addColorStop(0, 'rgba(255,255,255,1)'); fg2.addColorStop(0.25, 'rgba(255,255,255,.7)'); fg2.addColorStop(1, 'rgba(255,255,255,0)'); fx3.fillStyle = fg2; fx3.fillRect(0, 0, 64, 64);
+      var NF = 180, pos = new Float32Array(NF * 3), col = new Float32Array(NF * 3), off = [], pal = [[1, .55, .8], [.7, .55, 1], [.5, .95, 1], [1, .9, .45], [.65, 1, .6]];
+      for (k2 = 0; k2 < NF; k2++) { off.push({ a: k2 * 2.399, r: 30 + (k2 * 47 % 420), y: 6 + (k2 * 29 % 90), s: 0.4 + (k2 % 7) * 0.12 }); var pc = pal[k2 % 5]; col[k2 * 3] = pc[0]; col[k2 * 3 + 1] = pc[1]; col[k2 * 3 + 2] = pc[2]; }
+      var geo = new TH.BufferGeometry(); geo.setAttribute('position', new TH.BufferAttribute(pos, 3)); geo.setAttribute('color', new TH.BufferAttribute(col, 3));
+      var pts = new TH.Points(geo, new TH.PointsMaterial({ size: 15, map: new TH.CanvasTexture(fc), vertexColors: true, transparent: true, depthWrite: false, blending: TH.AdditiveBlending, sizeAttenuation: true })); pts.frustumCulled = false; sc.add(pts);
+      RIB.magic = { tex: tex, glow: glow, pts: pts, off: off, pos: pos };
+      var glowM = function (c2) { return new TH.MeshBasicMaterial({ color: c2 }); };
+      for (i = 0; i < 70; i++) {
+        var ma = i * 2.399 + 1.1, mr = 420 + (i * 131 % 2500), mx3 = Math.cos(ma) * mr, mz3 = Math.sin(ma) * mr; if (Math.abs(mz3) < 170 && mx3 > 480 && mx3 < 1650) continue; if (mx3 > -1130 && mx3 < -300 && mz3 > 180 && mz3 < 340) continue; if (Math.abs(mx3) < 300 && mz3 > 250 && mz3 < 900) continue;
+        var mg = mr < RIB_R1 - 20 ? sc : mr < RIB_R2 - 20 ? lv2 : lv3, mc = ['#ff7eb6', '#7fe8ff', '#b388ff', '#ffe36b'][i % 4], ms2 = 0.8 + (i % 4) * 0.35;
+        for (k2 = 0; k2 < 3; k2++) { var bx2 = mx3 + (k2 - 1) * 14 * ms2, bz2 = mz3 + (k2 % 2) * 9 * ms2, hh2 = (10 + k2 * 5) * ms2; var st2 = new TH.Mesh(new TH.CylinderGeometry(1.6 * ms2, 2.2 * ms2, hh2, 7), glowM('#fff6e8')); st2.position.set(bx2, hh2 / 2, bz2); mg.add(st2); var cap = new TH.Mesh(new TH.SphereGeometry(7 * ms2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), glowM(mc)); cap.position.set(bx2, hh2, bz2); mg.add(cap); }
+        if (i % 5 === 0) { var ring = new TH.Mesh(new TH.RingGeometry(34, 40, 36), new TH.MeshBasicMaterial({ color: mc, transparent: true, opacity: 0.75, side: TH.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(mx3 + 40, 0.3, mz3 + 30); mg.add(ring); var ring2b = new TH.Mesh(new TH.RingGeometry(18, 21, 28), new TH.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6, side: TH.DoubleSide, depthWrite: false })); ring2b.rotation.x = -Math.PI / 2; ring2b.position.set(mx3 + 40, 0.35, mz3 + 30); mg.add(ring2b); }
+      }
+    })();
     /* a welcome arch with a big ribbon bow */
     [-52, 52].forEach(function (x) { cyl(5, 6, 96, '#fff8e6', x, 48, 300); block(x, 300, 8); }); paintable.arch.push(box(116, 12, 10, '#ff7eb6', 0, 100, 300)); bow(0, 120, 300, 1.8);
     RIB.scene = sc; RIB.way = {};
@@ -14726,7 +14755,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
-      RIB.moveFinds(dt);
+      RIB.moveFinds(dt); RIB.moveMagic(dt);
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
