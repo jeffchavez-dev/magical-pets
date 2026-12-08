@@ -14620,6 +14620,35 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     /* lamps and flowers round the town (the trees were taken out) */
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
+    /* the big town: a candy fence round each size of town, soft hills behind it, more flowers and landmarks to find */
+    [[RIB_R1, ring1], [RIB_R2, ring2], [RIB_R3, lv3]].forEach(function (rg, ri) {
+      var R = rg[0], G = rg[1], NP = Math.round(R / 14);
+      for (i = 0; i < NP; i++) {
+        var fa2 = i / NP * 6.283, fx2 = Math.cos(fa2) * (R + 6), fz2 = Math.sin(fa2) * (R + 6);
+        cyl(2.6, 3, 26, i % 2 ? '#ff7eb6' : '#ffffff', fx2, 13, fz2, G, 7); ball(4, i % 3 ? '#ffd34e' : '#b388ff', fx2, 28, fz2, G);
+        if (i % 2 === 0) { var fb = (i + 1) / NP * 6.283, mx2 = Math.cos((fa2 + fb) / 2) * (R + 6), mz2 = Math.sin((fa2 + fb) / 2) * (R + 6), rl = box(2.2, 2.2, 2 * Math.PI * (R + 6) / NP * 1.02, '#ff9ec9', mx2, 20, mz2, G); rl.rotation.y = -(fa2 + fb) / 2; }
+      }
+      for (i = 0; i < 22; i++) {
+        var ha = i / 22 * 6.283 + ri * 0.2, hr = R + 170 + (i * 41 % 90), hs = 150 + (i * 53 % 110), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
+      }
+    });
+    for (i = 0; i < 380; i++) { var f2a = i * 2.399 + 0.5, f2r = 390 + (i * 97 % 1500), f2x = Math.cos(f2a) * f2r, f2z = Math.sin(f2a) * f2r; if (f2r > RIB_R3 - 20) continue; if (Math.abs(f2z) < 150 && f2x > 480 && f2x < 1650) continue; if (f2x > -1130 && f2x < -300 && f2z > 180 && f2z < 340) continue; var fgr = f2r < RIB_R1 - 20 ? sc : f2r < RIB_R2 - 20 ? lv2 : lv3; cyl(0.8, 0.8, 8, '#3f9d4a', f2x, 4, f2z, fgr, 5); ball(4.4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#4fd8ff'][i % 5], f2x, 9.5, f2z, fgr); }
+    /* landmarks out in the big town */
+    var lm = new TH.Group(); sc.add(lm);
+    /* windmill */
+    cyl(26, 38, 120, '#fff4dc', 700, 60, 520, lm, 10); cyl(30, 28, 14, '#c9304f', 700, 127, 520, lm, 10); ball(6, '#ffd34e', 700, 142, 520, lm);
+    [0, 1, 2, 3].forEach(function (k) { var bl = box(10, 100, 3, k % 2 ? '#ff7eb6' : '#ffffff', 700, 120, 540, lm); bl.geometry.translate(0, 50, 0); bl.rotation.z = k * Math.PI / 2; RIB.mill = RIB.mill || []; RIB.mill.push(bl); });
+    /* rainbow arch */
+    ['#ff4f6a', '#ff9b3d', '#ffe36b', '#7ccf6a', '#4fb3ec', '#b388ff'].forEach(function (rc, k) { var tor = mesh(new TH.TorusGeometry(110 - k * 9, 4.5, 8, 36, Math.PI), rc, -650, 0, -540, lm); tor.rotation.y = 0.4; });
+    /* flower fountain pond with lily pads */
+    var pond = mesh(new TH.CircleGeometry(95, 36), '#7fd8ff', -560, 0.4, 600, lm); pond.rotation.x = -Math.PI / 2;
+    for (i = 0; i < 7; i++) { var la = i * 0.9; var lp = mesh(new TH.CircleGeometry(12, 12), '#5fbf8a', -560 + Math.cos(la) * (30 + i * 7), 0.8, 600 + Math.sin(la) * (30 + i * 7), lm); lp.rotation.x = -Math.PI / 2; ball(4, '#ffc2dd', -560 + Math.cos(la) * (30 + i * 7), 3, 600 + Math.sin(la) * (30 + i * 7), lm); }
+    /* giant lollipops and a candy garden */
+    [[420, -620], [470, -660], [380, -690], [-300, -420], [-250, -470]].forEach(function (q, k) { cyl(3, 3, 90, '#ffffff', q[0], 45, q[1], lm, 7); var lol = mesh(new TH.CylinderGeometry(24, 24, 5, 24), ['#ff5fa2', '#b388ff', '#4fd8ff', '#ffd34e', '#7ccf6a'][k], q[0], 96, q[1], lm); lol.rotation.x = Math.PI / 2; });
+    /* crystal garden */
+    for (i = 0; i < 9; i++) { var ca = i * 0.7, cr = 20 + (i * 17 % 50), cc = mesh(new TH.OctahedronGeometry(14 + (i * 7 % 14)), ['#b388ff', '#7fe8ff', '#ff9ed8'][i % 3], 820 + Math.cos(ca) * cr, 22, -480 + Math.sin(ca) * cr, lm); cc.scale.y = 2; }
+    /* a big wishing star on a hill */
+    var hill = ball(110, '#c9e8a0', -820, 0, -150, lm); hill.scale.y = 0.45; var ws = mesh(new TH.OctahedronGeometry(30), '#ffe36b', -820, 110, -150, lm); ws.scale.y = 1.4; RIB.wishStar = ws;
     /* a welcome arch with a big ribbon bow */
     [-52, 52].forEach(function (x) { cyl(5, 6, 96, '#fff8e6', x, 48, 300); block(x, 300, 8); }); paintable.arch.push(box(116, 12, 10, '#ff7eb6', 0, 100, 300)); bow(0, 120, 300, 1.8);
     RIB.scene = sc; RIB.way = {};
@@ -14684,6 +14713,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
+      if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
       if (RIB.hinge) RIB.hinge.rotation.y += ((RIB.doorOpen ? -1.9 : 0) - RIB.hinge.rotation.y) * (REDUCE ? 1 : Math.min(1, dt * 2));
