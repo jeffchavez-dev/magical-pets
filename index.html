@@ -12583,7 +12583,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'pond', n: 'Star Pond', lv: 2, x: 420, z: 290, fx: 365, fz: 250, col: '#7fd8ff', text: 'A pretty pond with a rainbow over it. More to do here soon.' }
   ];
   /* stars are earned by playing; the town grows when you have enough (the numbers are trial values for Mira) */
-  var RIB_LV2 = 30, RIB_LV3 = 80, RIB_R1 = 1000, RIB_R2 = 1400, RIB_R3 = 1800;
+  var RIB_LV2 = 30, RIB_LV3 = 80, RIB_R1 = 1800, RIB_R2 = 2400, RIB_R3 = 3000;
   function ribLevelOf(n) { return n >= RIB_LV3 ? 3 : n >= RIB_LV2 ? 2 : 1; }
   function ribLevel() { return RIB.data ? ribLevelOf(RIB.data.stars) : 1; }
   var RIB_HALL_COINS = 24, RIB_HALL_STARS = 5, RIB_HALL_SECS = 1800;
@@ -12738,6 +12738,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     'super tiny': function () { if (RIB.big) handlers.ribbig(); RIB.sizeMul = 0.4; return 'Super tiny! You are teeny. (Tiny puts you back to normal.)'; },
     'super jump': function () { RIB.jumpMul = RIB.jumpMul > 1 ? 1 : 2.2; handlers.ribjump(); return RIB.jumpMul > 1 ? 'Super jump on! Press Jump. (Say it again to turn it off.)' : 'Super jump off.'; },
     twirl: function () { RIB.twirl = 1; return 'Twirl, twirl, twirl!'; },
+    'treasure map': function () { RIB.data.codes.treasureMap = true; ribSave(); return 'A treasure map! Open the Map to see where the secret finds are hiding.'; },
+    'night time': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Twinkle, twinkle. It is a snowy night.'; },
     'let it snow': function () { RIB.data.season = 'winter'; RIB.applySeason(); return 'Snow is falling in the town.'; },
     'summer time': function () { RIB.data.season = 'summer'; RIB.applySeason(); return 'Sunshine in the town.'; },
     surprise: function () { var m = RIB_MOODS[1 + Math.floor(Math.random() * (RIB_MOODS.length - 1))]; ribSetMood(m[0]); return 'Surprise! Your doll feels ' + m[1].toLowerCase() + '.'; }
@@ -13292,6 +13294,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var psp = new TH.Sprite(new TH.SpriteMaterial({ map: new TH.CanvasTexture(psc), transparent: true, depthWrite: false })); psp.scale.set(100, 19, 1); psp.position.set(-1020, PY + 150, 260); g.add(psp);
     var petG = new TH.Group(); g.children.slice(pk0).forEach(function (m) { petG.add(m); }); g.add(petG); RIB.petGs.props = petG; petG.visible = !!RIB.data.codes.petStairs;
     /* the stage is made of lifts; show it as a place on the map */
+  };
+  /* secret finds: walk up to a twinkling star to keep its stars, once */
+  RIB.moveFinds = function (dt) {
+    var t = RIB.data.town, got = RIB.data.found; if (!RIB.finds || t.area !== 'town') return;
+    RIB.finds.forEach(function (f) {
+      var done = got.indexOf(f.k) >= 0; f.g.visible = !done; if (done) return;
+      f.st.rotation.y += dt * 2; f.st.position.y = 12 + (REDUCE ? 0 : Math.sin(RIB.t * 3 + f.k) * 2);
+      if ((RIB.gy || 0) < 20 && Math.hypot(t.x - f.x, t.z - f.z) < 22) { got.push(f.k); RIB.sparkle(30); try { auChime(); } catch (e) { /* sound is optional */ } RIB.addStars(2, 'secret find'); RIB.toast('A secret find! 2 stars. ' + got.length + ' of ' + RIB.finds.length + ' found.', 3600); ribSave(); }
+    });
   };
   RIB.moveSing = function (dt) {
     var t = RIB.data.town; if (!RIB.concertG) return;
@@ -14212,8 +14223,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_SONGS = [['both', 'Take turns'], ['friends', 'Always Best Friends'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.filter(function (q) { return q[0] !== 'friends'; }).map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
-      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -14239,7 +14250,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     d.wardrobe = d.wardrobe.filter(function (w) { return w && typeof w === 'object' && w.outfit; }).slice(0, RIB_MAXDRESS).map(function (w, i) { var o = ribCleanHero(w.outfit); return { id: String(w.id || 'd' + i).slice(0, 24), name: String(w.name || 'My dress ' + (i + 1)).slice(0, 24), slot: 'dress', color: RIB_COLS[o.dressColor], saved: true, outfit: o }; });
     var ar = RIB_ROOMS[d.town.area];
     if (!ar || (d.town.area !== 'town' && !(ar.open || (ar.vip ? Date.now() < Date.parse(d.vip.expiresAt || '') : d.codes[ar.code])))) { d.town.area = 'town'; d.town.x = 0; d.town.z = 150; }
-    if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > (d.town.area === 'town' ? 3200 : RIB_ROOMS[d.town.area].r) + 20) { d.town.x = 0; d.town.z = d.town.area === 'town' ? 150 : 75; }
+    if (!isFinite(d.town.x) || !isFinite(d.town.z) || Math.hypot(d.town.x, d.town.z) > (d.town.area === 'town' ? 5800 : RIB_ROOMS[d.town.area].r) + 20) { d.town.x = 0; d.town.z = d.town.area === 'town' ? 150 : 75; }
     if (!isFinite(d.town.face)) d.town.face = Math.PI; if (!isFinite(d.town.cam)) d.town.cam = 0;
     return d;
   }
@@ -14532,10 +14543,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); tex.needsUpdate = true; });
       return sp;
     }
-    sc.fog = new TH.Fog('#ffd9ec', 900, 2400);
+    sc.fog = new TH.Fog('#ffd9ec', 1100, 3200);
     sc.add(new TH.HemisphereLight(0xffffff, 0xb890cc, 0.74)); var sun = new TH.DirectionalLight(0xfff0dd, 0.42); sun.position.set(-200, 500, 250); sc.add(sun);
     /* ground: lawn, the round plaza and a path to every place */
-    RIB.lawn = disc(3400, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
+    RIB.lawn = disc(6400, '#a8e0a0', 0, -0.4, 0); RIB.canopy = []; RIB.deco = null;
     var lv2 = new TH.Group(), ring1 = new TH.Group(), lv3 = new TH.Group(), ring2 = new TH.Group(); sc.add(lv2, ring1, lv3, ring2); RIB.lv2 = lv2; RIB.ring1 = ring1; RIB.lv3 = lv3; RIB.ring2 = ring2;
     function lvg(p) { return p.lv === 3 ? lv3 : p.lv ? lv2 : sc; }
     var lvDisc3 = new TH.Mesh(new TH.CircleGeometry(RIB_R3 + 30, 72), mat('#c8ecb4')); lvDisc3.rotation.x = -Math.PI / 2; lvDisc3.position.y = -0.1; lv3.add(lvDisc3);
@@ -14622,17 +14633,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
     /* the big town: a candy fence round each size of town, soft hills behind it, more flowers and landmarks to find */
     [[RIB_R1, ring1], [RIB_R2, ring2], [RIB_R3, lv3]].forEach(function (rg, ri) {
-      var R = rg[0], G = rg[1], NP = Math.round(R / 14);
+      var R = rg[0], G = rg[1], NP = Math.round(R / 18);
       for (i = 0; i < NP; i++) {
         var fa2 = i / NP * 6.283, fx2 = Math.cos(fa2) * (R + 6), fz2 = Math.sin(fa2) * (R + 6);
         cyl(2.6, 3, 26, i % 2 ? '#ff7eb6' : '#ffffff', fx2, 13, fz2, G, 7); ball(4, i % 3 ? '#ffd34e' : '#b388ff', fx2, 28, fz2, G);
         if (i % 2 === 0) { var fb = (i + 1) / NP * 6.283, mx2 = Math.cos((fa2 + fb) / 2) * (R + 6), mz2 = Math.sin((fa2 + fb) / 2) * (R + 6), rl = box(2.2, 2.2, 2 * Math.PI * (R + 6) / NP * 1.02, '#ff9ec9', mx2, 20, mz2, G); rl.rotation.y = -(fa2 + fb) / 2; }
       }
-      for (i = 0; i < 22; i++) {
-        var ha = i / 22 * 6.283 + ri * 0.2, hr = R + 170 + (i * 41 % 90), hs = 150 + (i * 53 % 110), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
+      for (i = 0; i < 34; i++) {
+        var ha = i / 34 * 6.283 + ri * 0.2, hr = R + 240 + (i * 41 % 120), hs = 240 + (i * 53 % 160), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
       }
     });
-    for (i = 0; i < 380; i++) { var f2a = i * 2.399 + 0.5, f2r = 390 + (i * 97 % 1500), f2x = Math.cos(f2a) * f2r, f2z = Math.sin(f2a) * f2r; if (f2r > RIB_R3 - 20) continue; if (Math.abs(f2z) < 150 && f2x > 480 && f2x < 1650) continue; if (f2x > -1130 && f2x < -300 && f2z > 180 && f2z < 340) continue; var fgr = f2r < RIB_R1 - 20 ? sc : f2r < RIB_R2 - 20 ? lv2 : lv3; cyl(0.8, 0.8, 8, '#3f9d4a', f2x, 4, f2z, fgr, 5); ball(4.4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#4fd8ff'][i % 5], f2x, 9.5, f2z, fgr); }
+    for (i = 0; i < 900; i++) { var f2a = i * 2.399 + 0.5, f2r = 390 + (i * 97 % 2700), f2x = Math.cos(f2a) * f2r, f2z = Math.sin(f2a) * f2r; if (f2r > RIB_R3 - 20) continue; if (Math.abs(f2z) < 150 && f2x > 480 && f2x < 1650) continue; if (f2x > -1130 && f2x < -300 && f2z > 180 && f2z < 340) continue; var fgr = f2r < RIB_R1 - 20 ? sc : f2r < RIB_R2 - 20 ? lv2 : lv3; cyl(0.8, 0.8, 8, '#3f9d4a', f2x, 4, f2z, fgr, 5); ball(4.4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#4fd8ff'][i % 5], f2x, 9.5, f2z, fgr); }
     /* landmarks out in the big town */
     var lm = new TH.Group(); sc.add(lm);
     /* windmill */
@@ -14649,6 +14660,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     for (i = 0; i < 9; i++) { var ca = i * 0.7, cr = 20 + (i * 17 % 50), cc = mesh(new TH.OctahedronGeometry(14 + (i * 7 % 14)), ['#b388ff', '#7fe8ff', '#ff9ed8'][i % 3], 820 + Math.cos(ca) * cr, 22, -480 + Math.sin(ca) * cr, lm); cc.scale.y = 2; }
     /* a big wishing star on a hill */
     var hill = ball(110, '#c9e8a0', -820, 0, -150, lm); hill.scale.y = 0.45; var ws = mesh(new TH.OctahedronGeometry(30), '#ffe36b', -820, 110, -150, lm); ws.scale.y = 1.4; RIB.wishStar = ws;
+    /* secret finds: little twinkling stars hidden far out in the big town */
+    RIB.finds = [[-1500, -900], [1900, -1300], [-2300, 600], [1400, 1900], [-900, 2300], [2700, 300], [300, -2600], [-2900, -1800], [900, -1900], [-1700, 1500]].map(function (q, k) { var fg = new TH.Group(); fg.position.set(q[0], 0, q[1]); sc.add(fg); var st = mesh(new TH.OctahedronGeometry(7), '#ffe36b', 0, 12, 0, fg); st.scale.y = 1.5; cyl(3, 4, 3, '#ffffff', 0, 1.5, 0, fg, 8); return { x: q[0], z: q[1], g: fg, st: st, k: k }; });
     /* a welcome arch with a big ribbon bow */
     [-52, 52].forEach(function (x) { cyl(5, 6, 96, '#fff8e6', x, 48, 300); block(x, 300, 8); }); paintable.arch.push(box(116, 12, 10, '#ff7eb6', 0, 100, 300)); bow(0, 120, 300, 1.8);
     RIB.scene = sc; RIB.way = {};
@@ -14685,7 +14698,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var step = 105 * dt, nx = t.x + mx * step, nz = t.z + mz * step;
       var area = ribArea(), inTown = t.area === 'town';
       /* no invisible walls: the fountain, buildings, lamps and arch no longer push the doll away */
-      var out = Math.hypot(nx, nz), lim = inTown ? 3200 : area.r - 22;   /* town: walk past the fence; only the end of the ground stops you */ if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
+      var out = Math.hypot(nx, nz), lim = inTown ? 5800 : area.r - 22;   /* town: walk past the fence; only the end of the ground stops you */ if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
       var gOld = ribGround(t.area, t.x, t.z), gNew = ribGround(t.area, nx, nz), air = RIB.airY || 0;
       if (air > 3 && RIB.safe && RIB.safe.a === t.area && !RIB.zip && !RIB.slide) gOld = Math.max(gOld, RIB.safe.h);   /* in a hop over a gap, you count from the block you left */
       if (gNew - gOld > 9 + air || (gNew - gOld < -70 && air < 12)) { nx = t.x; nz = t.z; }   /* you climb by stairs; with a hop or a bounce you can go up onto low blocks, and cross gaps in the air */
@@ -14713,6 +14726,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
+      RIB.moveFinds(dt);
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
       if (RIB.art && RIB.data.secrets.paintingMoved) RIB.art.position.x += (-80 - RIB.art.position.x) * (REDUCE ? 1 : Math.min(1, dt * 2.5));
@@ -14829,6 +14843,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       lifts = lifts.filter(function (q) { return view === 'sky' ? q.s === 'skyDeck' : view === 'castle' ? q.s === 'royalCastle' : false; });
       if (view === 'ground') { if (c.skyDeck) places.push({ id: '_stairs', n: 'Stairs to the Sky Deck', fx: 230, fz: 310, col: '#ff9ec9' }); if (c.royalCastle) places.push({ id: '_cstairs', n: 'Stairs to the Castle', fx: 0, fz: -345, col: '#ffd34e' }); }
     }
+    if (a === 'town' && view === 'ground' && c.treasureMap && RIB.finds) RIB.finds.forEach(function (f) { if (RIB.data.found.indexOf(f.k) < 0) places.push({ id: '_find' + f.k, n: 'Secret find', fx: f.x, fz: f.z, col: '#ffe36b' }); });
     var x0 = sky ? 1e9 : -r, x1 = sky ? -1e9 : r, z0 = sky ? 1e9 : -r, z1 = sky ? -1e9 : r;
     if (sky) lifts = lifts.filter(function (q) { return !(q.k === 'ramp' && (q.slide || q.h0 === 0)); });   /* the long climb and the slide are not drawn up here */
     lifts.forEach(function (q) { var xs = q.k === 'box' ? [q.x0, q.x1] : [q.sx, q.ex], zs = q.k === 'box' ? [q.z0, q.z1] : [q.sz, q.ez]; x0 = Math.min(x0, xs[0], xs[1]); x1 = Math.max(x1, xs[0], xs[1]); z0 = Math.min(z0, zs[0], zs[1]); z1 = Math.max(z1, zs[0], zs[1]); });
@@ -14859,11 +14874,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['Hidden code', [c.petStairs ? ['pet stairs', 'petStairs', 'A staircase up from the Pet Garden to the Pet Garden Sky Lounge, 600 high. (garden stairs works too)'] : ['? ? ?', null, 'HIDDEN. A secret word is waiting for you somewhere near the Pet Garden.']]],
       ['Passage codes', [['mermaid', 'mermaid', 'The secret passage, the Secret Sea and the Pearl Grotto.'], ['ribbons dress up', 'ribbonsDressUp', 'The Ribbon gate, and new things in your wardrobe.']]],
       ['Star gifts (once each)', [['sparkle', 'sparkle', '2 stars.'], ['star shower', 'starShower', '5 stars.'], ['golden ticket', 'goldenTicket', '10 stars.']]],
-      ['Fun codes', [['rainbow', null, 'Your doll is in love with the day.'], ['giant', null, 'You become a giant.'], ['tiny', null, 'Back to normal size.'], ['super big', null, 'SUPER BIG!'], ['super tiny', null, 'Super tiny.'], ['super jump', null, 'Jump much higher (say it again to turn it off).'], ['twirl', null, 'Twirl, twirl, twirl!'], ['let it snow', null, 'Snow falls in town.'], ['summer time', null, 'Sunshine in town.'], ['surprise', null, 'A surprise mood.']]]
+      ['Treasure code', [['treasure map', 'treasureMap', 'Shows where the secret finds are hiding on the Map. There are 10 twinkling stars far out in the big town (2 stars each).']]],
+      ['Fun codes', [['night time', null, 'A snowy night.'], ['rainbow', null, 'Your doll is in love with the day.'], ['giant', null, 'You become a giant.'], ['tiny', null, 'Back to normal size.'], ['super big', null, 'SUPER BIG!'], ['super tiny', null, 'Super tiny.'], ['super jump', null, 'Jump much higher (say it again to turn it off).'], ['twirl', null, 'Twirl, twirl, twirl!'], ['let it snow', null, 'Snow falls in town.'], ['summer time', null, 'Sunshine in town.'], ['surprise', null, 'A surprise mood.']]]
     ], h = '';
     groups.forEach(function (gp) { h += '<h4>' + esc(gp[0]) + '</h4><ul class="rib-book">' + gp[1].map(function (q) { return '<li><b>' + esc(q[0]) + '</b>' + (q[1] && c[q[1]] ? ' <i>(done)</i>' : '') + '<span>' + esc(q[2]) + '</span></li>'; }).join('') + '</ul>'; });
     var d = document.createElement('div'); d.className = 'rib-map'; d.id = 'ribMap';
-    d.innerHTML = '<div role="dialog" aria-label="Codes book" class="rib-bookbox"><b>Codes book</b><p>Type a word in the code box (the Big Painting). Only a Common or Rainbow pet knows how to use magic words.</p>' + h + '<button class="btn small primary" data-act="ribmapclose">Close book</button></div>';
+    d.innerHTML = '<div role="dialog" aria-label="Codes book" class="rib-bookbox"><b>Codes book</b><p>Secret finds: ' + (RIB.data.found || []).length + ' of 10. Type a word in the code box (the Big Painting). Only a Common or Rainbow pet knows how to use magic words.</p>' + h + '<button class="btn small primary" data-act="ribmapclose">Close book</button></div>';
     el.appendChild(d); RIB.keys = {};
   };
   handlers.ribmap = function () { if (RIB.on) { RIB.mapView = null; RIB.mapOpen(); } };
@@ -14871,9 +14887,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribmapclose = function () { var m = $('#ribMap'); if (m && m.parentNode) m.parentNode.removeChild(m); };
   handlers.ribmapgo = function (b) {
     if (!RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling) { handlers.ribmapclose(); return; }
-    var p = b.dataset.id === '_cstairs' ? { id: 'castlestairs', n: 'Stairs to the Castle', fx: 0, fz: -345, col: '#ffd34e' } : b.dataset.id === '_stairs' ? { id: 'deckstairs', n: 'Stairs to the Sky Deck', fx: 230, fz: 310, col: '#ff9ec9' } : ribPlaces().filter(function (q) { return q.id === b.dataset.id; })[0]; handlers.ribmapclose(); if (!p) return;
+    var p = /^_find/.test(b.dataset.id) ? { id: 'find', n: 'Secret find', fx: RIB.finds[+b.dataset.id.slice(5)].x - 40, fz: RIB.finds[+b.dataset.id.slice(5)].z, col: '#ffe36b' } : b.dataset.id === '_cstairs' ? { id: 'castlestairs', n: 'Stairs to the Castle', fx: 0, fz: -345, col: '#ffd34e' } : b.dataset.id === '_stairs' ? { id: 'deckstairs', n: 'Stairs to the Sky Deck', fx: 230, fz: 310, col: '#ff9ec9' } : ribPlaces().filter(function (q) { return q.id === b.dataset.id; })[0]; handlers.ribmapclose(); if (!p) return;
     var t = RIB.data.town; RIB.closeShop(); RIB.slide = null; t.x = p.fx; t.z = p.fz; t.face = Math.atan2(-p.fx, -p.fz); t.cam = Math.atan2(-p.fx, p.fz); if (t.area !== 'town') { t.face = Math.PI; t.cam = 0; }
-    RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p.id === 'deckstairs' || p.id === 'castlestairs' ? null : p); ribSave();
+    RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p.id === 'deckstairs' || p.id === 'castlestairs' || p.id === 'find' ? null : p); ribSave();
   };
   handlers.ribdress = function () { RIB.deckVip = false; RIB.openWard(); };
   handlers.ribdeckdress = function () { RIB.openWard(); RIB.deckVip = true; RIB.renderWard(); };
