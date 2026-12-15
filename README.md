@@ -520,3 +520,5 @@ There is a new **Vehicle Shop** in the middle of the town, just past the fountai
 | Fire truck | 100 | 20 | 60 |
 
 (These prices are trial numbers for Mira.) Not enough coins gives a message with the price. The **Drive** button now only lists the vehicles you own or have rented (a rented one shows its time left). With none, it tells you to visit the shop. When a rental runs out you are stopped and told so; you can rent it again or buy it. What you own is saved.
+
+**The Vehicle Shop is now a walk-in shop.** Walk through the garage door (the "Walk in the door!" sign shows the way) and you are inside a bright showroom with a checker floor. The bike, car, tractor, bus and fire truck sit on round stands, each with a sign showing its price to buy, rent for 5 minutes and rent for a month. Walk up to the **counter** at the back to open the shop card and buy or rent. The **door to town** is at the back of the room (or use Back to town). Outside, the shop's card now just says "Go inside".
