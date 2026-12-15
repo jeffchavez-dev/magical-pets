@@ -13664,14 +13664,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         });
         /* the Today's Games board: big, with the six open games written on it */
         cyl(60, 60, 1.6, '#ffd34e', 0, 1.4, 980, 40); cyl(48, 48, 1.8, '#fff3a8', 0, 1.6, 980, 40);
-        cyl(4, 4, 70, '#ffffff', -68, 35, 980, 8); cyl(4, 4, 70, '#ffffff', 68, 35, 980, 8); ball(8, '#ffd34e', -68, 74, 980); ball(8, '#ffd34e', 68, 74, 980);
-        var bcv = document.createElement('canvas'); bcv.width = 768; bcv.height = 640; var bcx = bcv.getContext('2d');
+        cyl(4, 4, 150, '#ffffff', -68, 75, 980, 8); cyl(4, 4, 150, '#ffffff', 68, 75, 980, 8); ball(8, '#ffd34e', -68, 154, 980); ball(8, '#ffd34e', 68, 154, 980);
+        var bcv = document.createElement('canvas'); bcv.width = 768; bcv.height = 1010; var bcx = bcv.getContext('2d');
         function drawBoard() {
-          var open3 = ribChalActive(); bcx.clearRect(0, 0, 768, 640); bcx.fillStyle = '#2a1a55'; bcx.fillRect(0, 0, 768, 640); bcx.lineWidth = 18; bcx.strokeStyle = '#ffd34e'; bcx.strokeRect(9, 9, 750, 622);
-          bcx.textAlign = 'center'; bcx.fillStyle = '#ffd34e'; bcx.font = '800 70px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText("TODAY'S GAMES", 384, 100); bcx.fillStyle = '#ffffff'; bcx.font = '600 34px Nunito, system-ui, sans-serif'; bcx.fillText('Six games are open. Walk up to read more!', 384, 150);
+          var open3 = ribChalActive(); bcx.clearRect(0, 0, 768, 1010); bcx.fillStyle = '#2a1a55'; bcx.fillRect(0, 0, 768, 1010); bcx.lineWidth = 18; bcx.strokeStyle = '#ffd34e'; bcx.strokeRect(9, 9, 750, 992);
+          bcx.textAlign = 'center'; bcx.fillStyle = '#ffd34e'; bcx.font = '800 70px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText("TODAY'S GAMES", 384, 100); bcx.fillStyle = '#ffffff'; bcx.font = '600 34px Nunito, system-ui, sans-serif'; bcx.fillText('Open today. Walk up to read more!', 384, 150);
           bcx.textAlign = 'left'; open3.forEach(function (k, i) { var y = 225 + i * 66, fresh = ribChalFresh(k); bcx.fillStyle = ['#ff7eb6', '#ffd34e', '#4fb3ec', '#8ed17a', '#b06bff', '#ff9b3d'][i]; bcx.beginPath(); bcx.arc(70, y - 14, 16, 0, 6.283); bcx.fill(); bcx.fillStyle = '#ffffff'; bcx.font = '700 46px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText(RIB_CHALS[k].n, 110, y); if (fresh) { bcx.fillStyle = '#ff4f9a'; bcx.fillRect(560, y - 40, 150, 52); bcx.fillStyle = '#ffffff'; bcx.font = '800 36px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText('NEW!', 585, y - 1); } });
+          var shut3 = Object.keys(RIB_CHALS).filter(function (k) { return open3.indexOf(k) < 0; });
+          bcx.fillStyle = '#ffd34e'; bcx.fillRect(40, 600, 688, 6); bcx.textAlign = 'center'; bcx.font = '800 48px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText('RESTING TODAY', 384, 665);
+          bcx.textAlign = 'left'; bcx.fillStyle = '#b9aee0'; bcx.font = '600 31px Nunito, system-ui, sans-serif'; shut3.forEach(function (k, i) { bcx.fillText(RIB_CHALS[k].n, i < 7 ? 60 : 410, 725 + (i % 7) * 40); });
         }
-        drawBoard(); var btex = new TH.CanvasTexture(bcv), bsp = new TH.Sprite(new TH.SpriteMaterial({ map: btex, transparent: true })); bsp.scale.set(130, 108, 1); bsp.position.set(0, 100, 980); g.add(bsp);
+        drawBoard(); var btex = new TH.CanvasTexture(bcv), bsp = new TH.Sprite(new TH.SpriteMaterial({ map: btex, transparent: true })); bsp.scale.set(130, 171, 1); bsp.position.set(0, 150, 980); g.add(bsp);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawBoard(); btex.needsUpdate = true; });
         RIB_COLORS.forEach(function (cc, k) { var sb = ribBox2('simon'); cyl(20, 20, 1.4, cc[1], sb.x + (k % 2 ? 1 : -1) * sb.hw * 0.55, 1.2, sb.z + (k < 2 ? -1 : 1) * sb.hd * 0.45, 24); });
         RIB_COLORS.forEach(function (cc, k) { cyl(24, 24, 1.4, cc[1], RIB_ROW2.colors + (k % 2 ? 100 : -100), 1.2, RIB_ROW2Z + (k < 2 ? -50 : 50), 24); });
