@@ -465,3 +465,7 @@ Singing no longer sounds like reading a poem. Each line of the words is split in
 - **Codes book:** it only writes down codes you have found. Codes you do not know yet show as `? ? ?` with a small riddle, so not every kid knows every code. The top says how many you know.
 - **New songs:** *Magic in the Air* and *Secrets* (with words you can sing on the Concert Stage).
 - **Daily challenges** (west of the town center, each also has a button on the left): **Ice Rink** (slippery skating, collect 10 stars in 45 seconds), **Swimming Pool** (swim through 8 rings in 40 seconds) and **Race Track** (race three rivals; steer and hit the glowing pads). Each pays stars once a day (3 stars, or 3/2/1 for first, second and third in the race). Do all three in a day for 4 bonus stars. You can always play again for fun.
+
+## The Challenge Arena (Ribbon's Dress Up)
+
+The daily challenges now have a huge room of their own with no stairs: the **Challenge Arena**. Walk into the big arch on the west side of town (there is also a Challenge Arena button on the left) and you are inside. It is much bigger than the old spots in town: a large ice rink, a big swimming pool and a long race track with stands. The challenges work the same as before (skating 50 seconds, swimming 55 seconds, and the race), just with more room. The door at the back of the arena takes you outside again.
