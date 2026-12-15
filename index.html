@@ -13651,6 +13651,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         box(230, 34, 44, '#4fb3ec', 0, 17, -290); box(240, 6, 54, '#ffd34e', 0, 37, -290); box(40, 22, 30, '#2a2447', 50, 51, -290); box(34, 16, 2, '#bfe8ff', 50, 54, -274); ball(8, '#ff4f9a', -60, 46, -290);
         label('VEHICLE SHOP', 'Buy or rent a ride!', '#ffd34e', 0, 150, -310, 220, 69);
         [-330, 330].forEach(function (x) { cyl(10, 11, 200, '#fff8e6', x, 100, -180, 14); ball(9, '#ffd34e', x, 205, -180); cyl(10, 11, 200, '#fff8e6', x, 100, 200, 14); ball(9, '#ffd34e', x, 205, 200); });
+        /* the shopkeeper stands behind the counter, waves, and turns to look at you */
+        var kh = ribHero(); kh.name = 'Vicky'; kh.skin = 2; kh.hairStyle = 2; kh.hairColor = 3; kh.top = 3; kh.bottom = 2; kh.dress = 0; kh.shoes = 0; kh.earrings = 1; kh.headband = 0;
+        var keeper = ribDoll(kh, mat); box(80, 14, 44, '#4fb3ec', 0, 7, -330); keeper.position.set(0, 14, -326); keeper.scale.setScalar(1.15); g.add(keeper); RIB.keeper = keeper;
+        label('Vicky', 'Shop keeper', '#ff9ec4', 0, 122, -326, 60, 19);
         box(70, 100, 4, '#3a1d5c', 0, 50, 492); box(56, 88, 2, '#ffd34e', 0, 46, 489.5); ball(3.4, '#ffffff', 18, 46, 487);
       }
       if (id === 'arena') {
@@ -15190,6 +15194,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
+      if (RIB.keeper && t.area === 'carshop') { var kd = RIB.keeper, ku = kd.userData, ky2 = Math.atan2(t.x, t.z + 326); kd.rotation.y += (Math.max(-1.1, Math.min(1.1, ky2)) - kd.rotation.y) * Math.min(1, dt * 4); if (ku.arms && ku.arms.length > 1 && !REDUCE) { ku.arms[1].rotation.z = -2.5 + Math.sin(RIB.t * 6) * 0.3; ku.arms[1].rotation.x = 0; } }
       RIB.moveFx(dt); RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = RIB.ride && RIB.ride.sw === sw ? RIB.ride.th : Math.sin(RIB.t * 1.3 + sw.k) * 0.35; sw.halo.rotation.y = RIB.t * 1.5; sw.halo.rotation.x = Math.PI / 2 + Math.sin(RIB.t + sw.k) * 0.25; sw.orbs.forEach(function (ob, oi) { var oa = RIB.t * 0.9 + oi / 6 * 6.2832; ob.position.set(Math.cos(oa) * 34, 50 + Math.sin(RIB.t * 1.6 + oi * 1.7) * 16, Math.sin(oa) * 34); ob.rotation.y = RIB.t * 2; }); }); RIB.moveTrail(dt);
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
@@ -15935,7 +15940,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribClock(sec) { if (sec >= 86400) return Math.ceil(sec / 86400) + ' days left'; if (sec >= 3600) return Math.ceil(sec / 3600) + ' hours left'; return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2) + ' left'; }
   RIB.vehCard = function (c, p) {
     var d = RIB.data;
-    c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Buy a vehicle to keep it for good, or rent it for 5 minutes or a whole month (like the VIP card) for less. You have <b>' + d.coins + ' coins</b>.</p><ul class="rib-board">' + RIB_VEHICLES.map(function (v) {
+    c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Hi, I am Vicky! Buy a vehicle to keep it for good, or rent it for 5 minutes or a whole month (like the VIP card) for less. You have <b>' + d.coins + ' coins</b>.</p><ul class="rib-board">' + RIB_VEHICLES.map(function (v) {
       var l = ribVehLeft(v.id);
       return '<li>' + esc(v.n) + ': ' + (l === 'own' ? '<b>yours</b>' : (l ? 'rented, ' + ribClock(l) + ' ' : '') + '<button class="btn small primary" data-act="ribbuyveh" data-v="' + v.id + '">Buy ' + v.buy + '</button> ' + (l ? '' : '<button class="btn small" data-act="ribrentveh" data-v="' + v.id + '">Rent 5 min ' + v.rent + '</button> ') + (l > 86400 ? '' : '<button class="btn small" data-act="ribmonthveh" data-v="' + v.id + '">Rent 1 month ' + v.month + '</button>')) + '</li>';
     }).join('') + '</ul><button class="btn small rib-later" data-act="ribclose">Okay</button>';
