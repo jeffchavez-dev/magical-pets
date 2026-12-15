@@ -513,11 +513,11 @@ There is a new **Vehicle Shop** in the middle of the town, just past the fountai
 
 | Vehicle | Buy | Rent 5 minutes | Rent 1 month |
 |---|---|---|---|
-| Bike | 20 | 4 | 12 |
-| Car | 50 | 10 | 30 |
-| Tractor | 60 | 12 | 36 |
-| Bus | 80 | 15 | 48 |
-| Fire truck | 100 | 20 | 60 |
+| Bike | 10 | 2 | 6 |
+| Car | 25 | 5 | 15 |
+| Tractor | 30 | 6 | 18 |
+| Bus | 40 | 8 | 24 |
+| Fire truck | 50 | 10 | 30 |
 
 (These prices are trial numbers for Mira.) Not enough coins gives a message with the price. The **Drive** button now only lists the vehicles you own or have rented (a rented one shows its time left). With none, it tells you to visit the shop. When a rental runs out you are stopped and told so; you can rent it again or buy it. What you own is saved.
 
