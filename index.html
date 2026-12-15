@@ -13095,7 +13095,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (RIB_CHAL_IDS.indexOf(p.id) >= 0) {
       var ck = Object.keys(RIB_CHAL_PLACE).filter(function (k) { return RIB_CHAL_PLACE[k] === p.id; })[0], CC = RIB_CHALS[ck], dn = d.chalDay[ck] === ribToday(), cnt = ribChalActive().filter(function (k) { return d.chalDay[k] === ribToday(); }).length;
       if (!ribChalOpen(ck)) c.innerHTML = head + '<p>' + esc(CC.desc) + '</p><p><b>This game is resting today.</b> Come back another day. Check the board near the door to see which games are open!</p>' + btn('ribclose', 'Okay');
-      else c.innerHTML = head + (ribChalFresh(ck) ? '<p><b>NEW today!</b></p>' : '') + '<p>' + esc(CC.desc) + '</p><p><b>Today\'s challenge</b> (a new twist every day)<br>' + ribChalToday(ck) + '</p><p>' + (dn ? 'Done today! Come back tomorrow for a new twist. You can still play for fun.' : '') + '</p><p>Challenges done today: ' + cnt + ' of ' + ribChalActive().length + '. Do them all for 10 bonus stars!</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
+      else c.innerHTML = head + (ribChalFresh(ck) ? '<p><b>NEW today!</b></p>' : '') + '<p>' + esc(CC.desc) + '</p><p><b>Today\'s challenge</b> (a new twist every day)<br>' + ribChalToday(ck) + '</p><p>' + (dn ? 'Done today! Come back tomorrow for a new twist. You can still play for fun.' : '') + '</p><p>Challenges done today: ' + cnt + ' of ' + ribChalActive().length + '. Do them all for 6 bonus stars!</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
     }
     else if (p.id === 'warddash') c.innerHTML = head + '<p>The Dress Dash! Hop from block to block with Jump, all the way to the golden finish block.</p>' + btn('ribclose', 'Okay');
     else if (p.id === 'concert') {
@@ -15357,9 +15357,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (type === 'race') bits.push('rivals ' + (c.rv < 1 ? 'a bit slower' : c.rv > 1 ? 'faster' : 'normal speed'));
     return '<b>' + c.tw.n + ':</b> ' + bits.join(', ') + '. ' + (type === 'race' ? 'First place wins ' + c.stars + ' stars!' : 'Win ' + c.stars + ' stars!');
   }
-  /* the games rotate: each day 10 of the 20 games are open, picked from the date. A game that was resting yesterday is NEW today. */
+  /* the games rotate: each day 6 of the 20 games are open, picked from the date. A game that was resting yesterday is NEW today. */
   function ribDayHash(day, key) { var h = 0, k = day + key, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h; }
-  function ribChalActiveOn(day) { return Object.keys(RIB_CHALS).sort(function (a, b) { return ribDayHash(day, a) - ribDayHash(day, b); }).slice(0, 10); }
+  function ribChalActiveOn(day) { return Object.keys(RIB_CHALS).sort(function (a, b) { return ribDayHash(day, a) - ribDayHash(day, b); }).slice(0, 6); }
   function ribChalYesterday() { return new Date(Date.now() - 864e5).toISOString().slice(0, 10); }
   function ribChalActive() { return ribChalActiveOn(ribToday()); }
   function ribChalOpen(k) { return ribChalActive().indexOf(k) >= 0; }
@@ -15674,7 +15674,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (win) { RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } }
     if (stars && d.chalDay[ch.type] !== today) {
       d.chalDay[ch.type] = today; RIB.addStars(stars, 'daily challenge'); msg = (ch.type === 'race' ? 'You came ' + ['', 'first', 'second', 'third'][rank] + '! ' : 'You did it! ') + stars + ' stars for you.';
-      if (ribChalActive().every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(10, 'all daily challenges'); msg += ' Every game of the day is done! 10 bonus stars!'; }
+      if (ribChalActive().every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(6, 'all daily challenges'); msg += ' Every game of the day is done! 6 bonus stars!'; }
     } else if (stars) msg = (ch.type === 'race' ? 'You came ' + ['', 'first', 'second', 'third'][rank] + '! ' : 'You did it! ') + "Today's stars were already taken, so this one is just for fun.";
     else msg = ch.type === 'walls' ? 'Bonk! You hit a wall. Try again!' : ch.type === 'shrink' ? 'Splash! You fell in the water. Try again!' : ch.type === 'meteors' ? 'Ouch! A meteor got you. Try again!' : (ch.type === 'simon' && ch.hearts <= 0) ? 'Oops! Too many wrong pads. Try again!' : (ch.type === 'fruit' && ch.hearts <= 0) ? 'Yuck! Too many rotten ones. Try again!' : ch.type === 'follow' ? 'You lost your friend! Try again!' : ch.type === 'dodge' ? 'Ouch! The balls got you. Try again!' : ch.type === 'hotfloor' ? 'Ouch! The floor got you. Try again!' : ch.type === 'race' ? 'You came ' + (rank === 4 ? 'fourth' : 'last') + '. Try again!' : "Time's up! You got " + ch.got + ' of ' + (ch.goal || ch.items.length) + '. Try again!';
     ch.result = msg; RIB.chalHud(); ribSave();
