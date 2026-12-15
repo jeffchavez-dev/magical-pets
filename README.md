@@ -503,4 +503,4 @@ Nothing is resting for the day any more: **all 20 games are open all the time**.
 **Easy to tell the places apart:** every game place now has its own big colored sign floating above it with a picture and its name (skates for the Ice Rink, a duck for the Duck Pond, a flame for Hot Floor, and so on).
 
 ### Look up and down (Ribbon's Dress Up)
-The view can now tip up to see the sky and down to see the land. **Drag up or down** on the world to tip the view (drag down to look up at the sky, drag up to look at the ground), or tap the **Look up** and **Look down** buttons next to Skate. Dragging left and right still spins the view round. It works in the town and in all the rooms.
+The view can now tip up to see the sky and down to see the land. **Drag up or down** on the world to tip the view (drag down to look up at the sky, drag up to look at the ground). There are no buttons for it. Dragging left and right still spins the view round. It works in the town and in all the rooms.
