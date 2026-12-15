@@ -14541,7 +14541,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-lyric" id="ribLyric" aria-live="off"></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
   };
@@ -14713,7 +14713,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.doll = ribDoll(RIB.liveHero(), RIB.mat); RIB.scene.add(RIB.doll);
   };
   /* the saved hero plus the mood picked right now (the mood is not saved) */
-  RIB.liveHero = function () { var h = RIB.data.hero, ex = {}; if (RIB.chal) { var cshoe = { skate: 9, swim: 11 }[RIB.chal.type]; if (cshoe !== undefined) ex.shoes = cshoe; } if (RIB.mood && RIB.mood !== 'normal') ex.mood = RIB.mood; if (RIB.fly && !h.wings) ex.wings = 1; return Object.keys(ex).length ? Object.assign({}, h, ex) : h; };
+  RIB.liveHero = function () { var h = RIB.data.hero, ex = {}; if (RIB.chal) { var cshoe = { skate: 9, swim: 11 }[RIB.chal.type]; if (cshoe !== undefined) ex.shoes = cshoe; } else if (RIB.skating) ex.shoes = 9; if (RIB.mood && RIB.mood !== 'normal') ex.mood = RIB.mood; if (RIB.fly && !h.wings) ex.wings = 1; return Object.keys(ex).length ? Object.assign({}, h, ex) : h; };
   /* ----- the wardrobe ----- */
   RIB.openWard = function () {
     var p = RIB_PLACES[0], t = RIB.data.town, back = RIB.contest ? RIB.contest.c.id : null, inTown = t.area === 'town' && !back;
@@ -15095,15 +15095,24 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (kx || ky) { var L = Math.hypot(kx, ky); mx = (fx * ky + Math.cos(t.cam) * kx) / L; mz = (fz * ky + Math.sin(t.cam) * kx) / L; }
     else if (RIB.target) { var dx = RIB.target.x - t.x, dz = RIB.target.z - t.z, d = Math.hypot(dx, dz); if (d < 4) RIB.target = null; else { mx = dx / d; mz = dz / d; } }
     if (RIB.chal) { if (RIB.chalTick(dt, mx, mz)) moved = true; mx = 0; mz = 0; }
+    /* free skating, anywhere: the ice skates go on and the doll glides, slippery, until it slows to a stop */
+    var skSp = 1;
+    if (RIB.skating && !RIB.chal && !RIB.zip && !RIB.slide && !RIB.ride && !RIB.sit && !RIB.fly) {
+      var SS = RIB.skS; if (SS.a !== t.area) { SS.a = t.area; SS.vx = 0; SS.vz = 0; }
+      SS.push = !!(mx || mz); SS.vx += mx * 300 * dt; SS.vz += mz * 300 * dt; var sfr = Math.pow(0.55, dt); SS.vx *= sfr; SS.vz *= sfr;
+      var ssv = Math.hypot(SS.vx, SS.vz); if (ssv > 175) { SS.vx *= 175 / ssv; SS.vz *= 175 / ssv; ssv = 175; }
+      if (ssv < 6 && !SS.push) { SS.vx = 0; SS.vz = 0; ssv = 0; }
+      if (ssv > 0) { mx = SS.vx / ssv; mz = SS.vz / ssv; skSp = ssv / 105; } else { mx = 0; mz = 0; }
+    }
     if (mx || mz) {
-      var step = 105 * dt, nx = t.x + mx * step, nz = t.z + mz * step;
+      var step = 105 * dt * skSp, nx = t.x + mx * step, nz = t.z + mz * step;
       var area = ribArea(), inTown = t.area === 'town';
       /* no invisible walls: the fountain, buildings, lamps and arch no longer push the doll away */
       var out = Math.hypot(nx, nz), lim = inTown ? 5800 : area.r - 22;   /* town: walk past the fence; only the end of the ground stops you */ if (out > lim && Math.hypot(t.x, t.z) <= lim + 1 && !ribGround(t.area, nx, nz) && !ribGround(t.area, t.x, t.z)) { nx *= lim / out; nz *= lim / out; }
       var gOld = ribGround(t.area, t.x, t.z), gNew = ribGround(t.area, nx, nz), air = RIB.airY || 0;
       if (air > 3 && RIB.safe && RIB.safe.a === t.area && !RIB.zip && !RIB.slide) gOld = Math.max(gOld, RIB.safe.h);   /* in a hop over a gap, you count from the block you left */
       if (gNew - gOld > 9 + air || (gNew - gOld < -70 && air < 12)) { nx = t.x; nz = t.z; }   /* you climb by stairs; with a hop or a bounce you can go up onto low blocks, and cross gaps in the air */
-      var gone = Math.hypot(nx - t.x, nz - t.z); moved = gone > step * 0.15;
+      var gone = Math.hypot(nx - t.x, nz - t.z); moved = gone > step * 0.15; if (skSp !== 1 && gone < step * 0.3) { RIB.skS.vx = 0; RIB.skS.vz = 0; }
       if (RIB.target) { RIB.target.stuck = gone < step * 0.4 ? RIB.target.stuck + dt : 0; if (RIB.target.stuck > 0.6) RIB.target = null; }
       t.x = nx; t.z = nz;
       var want = Math.atan2(mx, mz), df = Math.atan2(Math.sin(want - t.face), Math.cos(want - t.face)); t.face += df * Math.min(1, dt * 12);
@@ -15124,7 +15133,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (w && h && (w !== RIB.w || h !== RIB.h)) { RIB.w = w; RIB.h = h; RIB.r.setSize(w, h, false); RIB.r.domElement.style.width = w + 'px'; RIB.r.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.fov = w < h ? 66 : 50; cam.updateProjectionMatrix(); }
       var bob = moved && !REDUCE ? Math.abs(Math.sin(RIB.t * 11)) * 1.6 : 0, swing = moved ? Math.sin(RIB.t * 11) * 0.6 : 0, u = RIB.doll.userData;
       if (RIB.sing && !moved && !REDUCE) { bob = Math.abs(Math.sin(RIB.t * 5)) * 2.4; swing = Math.sin(RIB.t * 5) * 0.8; }   /* singing: bounce and sway */
-      if (RIB.chal) { if (RIB.chal.type === 'skate') { bob = 0; swing = moved && !REDUCE ? Math.sin(RIB.t * 3) * 0.3 : 0; } else if (RIB.chal.type === 'swim') { bob = REDUCE ? 0 : Math.sin(RIB.t * 3) * 1.2; swing = REDUCE ? 0 : moved ? Math.sin(RIB.t * 8) * 1.5 : Math.sin(RIB.t * 2) * 0.3; } }
+      if (RIB.skating && !RIB.chal) { bob = 0; swing = 0; } if (RIB.chal) { if (RIB.chal.type === 'skate') { bob = 0; swing = moved && !REDUCE ? Math.sin(RIB.t * 3) * 0.3 : 0; } else if (RIB.chal.type === 'swim') { bob = REDUCE ? 0 : Math.sin(RIB.t * 3) * 1.2; swing = REDUCE ? 0 : moved ? Math.sin(RIB.t * 8) * 1.5 : Math.sin(RIB.t * 2) * 0.3; } }
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
@@ -15145,7 +15154,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (RIB.ride) { var rd = RIB.ride, th = rd.th; RIB.doll.position.set(Ar.cx + rd.w.x + 44.5 * Math.sin(th), rd.w.h + 64 - 44.5 * Math.cos(th) - 11, Ar.cz + rd.w.z); RIB.doll.rotation.y = Math.PI / 2; RIB.doll.rotation.z = 0; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.4; wx = RIB.doll.position.x; }
       if (RIB.sit && !RIB.ride) { var sq = RIB.sit; if (sq.chair) { RIB.doll.position.set(Ar.cx + sq.chair.x, sq.chair.h + 19 - 11, Ar.cz + sq.chair.z); RIB.doll.rotation.y = sq.chair.r; wx = RIB.doll.position.x; wz = RIB.doll.position.z; } else RIB.doll.position.y = gy - 11; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.35; }
       /* the challenge poses: swimming (face down, front crawl), skating (lean forward, push and glide) and racing (sprint, leaning in) */
-      var LG = u.legs.length ? u.legs : [{ rotation: {} }, { rotation: {} }], CH = RIB.chal, SD = RIB.doll, pz = CH && CH.phase !== 'done' ? CH.type : null;
+      var LG = u.legs.length ? u.legs : [{ rotation: {} }, { rotation: {} }], CH = RIB.chal || (RIB.skating && RIB.skS && !RIB.fly && !RIB.ride && !RIB.sit && !RIB.zip && !RIB.slide ? RIB.skS : null), SD = RIB.doll, pz = CH && CH.phase !== 'done' ? CH.type : null;
       if (pz === 'swim' && CH.phase === 'go') {
         SD.rotation.order = 'YXZ'; RIB.swimTilt = Math.min(1.5, (RIB.swimTilt || 0) + (REDUCE ? 9 : dt * 5)); var sk = RIB.swimTilt / 1.5, sph = REDUCE ? 0 : RIB.t * (moved ? 7 : 2.5), sa = moved ? 0.45 : 0.18;
         SD.rotation.x = RIB.swimTilt; SD.rotation.y = t.face;
@@ -15798,8 +15807,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribenter = function (b) { if (b.dataset.to === 'room' && RIB.on && RIB.data.town.area === 'town') RIB.doorOpen = true; RIB.travel(b.dataset.to); };
   var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love'], ['magic', 'Magical']];
   RIB.hop = -1;
+  handlers.ribskate = function () {
+    if (!RIB.on) return; RIB.skating = !RIB.skating; RIB.skS = { type: 'skate', phase: 'go', vx: 0, vz: 0, push: false, a: null };
+    if (RIB.skating && RIB.fly) { RIB.fly = false; var fb = $('#ribFlyBtn'); if (fb) { fb.textContent = 'Fly'; fb.classList.remove('on'); fb.setAttribute('aria-pressed', 'false'); } }
+    RIB.dressDoll();
+    var sb2 = $('#ribSkateBtn'); if (sb2) { sb2.textContent = RIB.skating ? 'Shoes off' : 'Skate'; sb2.classList.toggle('on', RIB.skating); sb2.setAttribute('aria-pressed', String(RIB.skating)); }
+    RIB.toast(RIB.skating ? 'Ice skates on! Glide anywhere. Tap Shoes off to stop.' : 'Back to your own shoes.', 2400);
+  };
   handlers.ribfly = function () {
-    if (!RIB.on) return; RIB.fly = !RIB.fly; RIB.dressDoll();
+    if (!RIB.on) return; RIB.fly = !RIB.fly; if (RIB.fly && RIB.skating) handlers.ribskate(); RIB.dressDoll();
     var b = $('#ribFlyBtn'); if (b) { b.textContent = RIB.fly ? 'Land' : 'Fly'; b.classList.toggle('on', RIB.fly); b.setAttribute('aria-pressed', String(RIB.fly)); }
     RIB.toast(RIB.fly ? 'You are flying! Tap Land to come down.' : 'Back on the ground.', 2200);
   };
