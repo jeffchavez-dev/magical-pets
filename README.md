@@ -525,4 +525,4 @@ There is a new **Vehicle Shop** in the middle of the town, just past the fountai
 
 **Vicky the shopkeeper.** A person now stands behind the counter in the Vehicle Shop. She has a name sign ("Vicky, Shop keeper"), waves, and turns to look at you as you walk around the showroom. When you walk up to the counter the card opens with "Hi, I am Vicky!".
 
-**Violet at the VIP desk.** The VIP room (the lobby) now has a clerk too: **Violet**, with purple hair and a name sign ("Violet, VIP desk"). She waves, and turns to look at you as you walk around. She stands on a small gold podium by the front corner of the desk, so you can see her from the door and she is not hidden by the curtains or the desk.
+**Violet at the VIP desk.** The VIP room (the lobby) now has a clerk too: **Violet**, with purple hair and a name sign ("Violet, VIP desk"). She waves, and turns to look at you as you walk around. She stands on a small gold podium by the front corner of the big desk, with a little desk of her own in front of her (a purple desk with a gold top, a bell and a screen). That way you can see her from the door and she is not hidden by the curtains.
