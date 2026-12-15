@@ -15906,22 +15906,27 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   handlers.ribjump = function () { if (RIB.on && RIB.doll && !RIB.drive) RIB.hop = 0; };
   /* ---------- vehicles you can drive around the town ---------- */
-  var RIB_VEHICLES = [{ id: 'bike', n: 'Bike', max: 200, acc: 150, turn: 2.6, seatY: 26, seatZ: -2, pedal: true, buy: 20, rent: 4 }, { id: 'car', n: 'Car', max: 300, acc: 220, turn: 2.2, seatY: 14, seatZ: -4, buy: 50, rent: 10 }, { id: 'tractor', n: 'Tractor', max: 130, acc: 90, turn: 1.8, seatY: 36, seatZ: -12, buy: 60, rent: 12 }, { id: 'bus', n: 'Bus', max: 190, acc: 110, turn: 1.4, seatY: 28, seatZ: 30, buy: 80, rent: 15 }, { id: 'fire', n: 'Fire truck', max: 250, acc: 150, turn: 1.7, seatY: 30, seatZ: 12, buy: 100, rent: 20 }];
-  var RIB_RENT_MS = 300000;
+  var RIB_VEHICLES = [{ id: 'bike', n: 'Bike', max: 200, acc: 150, turn: 2.6, seatY: 26, seatZ: -2, pedal: true, buy: 20, rent: 4, month: 12 }, { id: 'car', n: 'Car', max: 300, acc: 220, turn: 2.2, seatY: 14, seatZ: -4, buy: 50, rent: 10, month: 30 }, { id: 'tractor', n: 'Tractor', max: 130, acc: 90, turn: 1.8, seatY: 36, seatZ: -12, buy: 60, rent: 12, month: 36 }, { id: 'bus', n: 'Bus', max: 190, acc: 110, turn: 1.4, seatY: 28, seatZ: 30, buy: 80, rent: 15, month: 48 }, { id: 'fire', n: 'Fire truck', max: 250, acc: 150, turn: 1.7, seatY: 30, seatZ: 12, buy: 100, rent: 20, month: 60 }];
+  var RIB_RENT_MS = 300000, RIB_MONTH_MS = 30 * 86400000;   /* a month, like the VIP card */
   /* what you have of a vehicle: 'own' (bought), seconds left (rented for 5 minutes) or 0 (none) */
   function ribVehLeft(id) { var v = RIB.data && RIB.data.vehicles && RIB.data.vehicles[id]; if (v === true) return 'own'; return typeof v === 'number' && v > Date.now() ? Math.ceil((v - Date.now()) / 1000) : 0; }
-  function ribClock(sec) { return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2) + ' left'; }
+  function ribClock(sec) { if (sec >= 86400) return Math.ceil(sec / 86400) + ' days left'; if (sec >= 3600) return Math.ceil(sec / 3600) + ' hours left'; return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2) + ' left'; }
   RIB.vehCard = function (c, p) {
     var d = RIB.data;
-    c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Buy a vehicle to keep it for good, or rent it for 5 minutes for less. You have <b>' + d.coins + ' coins</b>.</p><ul class="rib-board">' + RIB_VEHICLES.map(function (v) {
+    c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Buy a vehicle to keep it for good, or rent it for 5 minutes or a whole month (like the VIP card) for less. You have <b>' + d.coins + ' coins</b>.</p><ul class="rib-board">' + RIB_VEHICLES.map(function (v) {
       var l = ribVehLeft(v.id);
-      return '<li>' + esc(v.n) + ': ' + (l === 'own' ? '<b>yours</b>' : (l ? 'rented, ' + ribClock(l) + ' ' : '') + '<button class="btn small primary" data-act="ribbuyveh" data-v="' + v.id + '">Buy ' + v.buy + '</button> ' + (l ? '' : '<button class="btn small" data-act="ribrentveh" data-v="' + v.id + '">Rent ' + v.rent + '</button>')) + '</li>';
+      return '<li>' + esc(v.n) + ': ' + (l === 'own' ? '<b>yours</b>' : (l ? 'rented, ' + ribClock(l) + ' ' : '') + '<button class="btn small primary" data-act="ribbuyveh" data-v="' + v.id + '">Buy ' + v.buy + '</button> ' + (l ? '' : '<button class="btn small" data-act="ribrentveh" data-v="' + v.id + '">Rent 5 min ' + v.rent + '</button> ') + (l > 86400 ? '' : '<button class="btn small" data-act="ribmonthveh" data-v="' + v.id + '">Rent 1 month ' + v.month + '</button>')) + '</li>';
     }).join('') + '</ul><button class="btn small rib-later" data-act="ribclose">Okay</button>';
   };
   handlers.ribbuyveh = function (b) {
     var v = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], d = RIB.data; if (!v || !RIB.on || ribVehLeft(v.id) === 'own') return;
     if (d.coins < v.buy) { RIB.toast('You need ' + v.buy + ' coins for the ' + v.n.toLowerCase() + '. You have ' + d.coins + '.', 2800); return; }
     d.coins -= v.buy; if (!d.vehicles) d.vehicles = {}; d.vehicles[v.id] = true; RIB.sparkle(24); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The ' + v.n.toLowerCase() + ' is yours! Tap Drive to take it out.', 3000); RIB.bag(); ribSave(); RIB.card({ id: 'vehicleshop', n: 'Vehicle Shop', col: '#4fb3ec' });
+  };
+  handlers.ribmonthveh = function (b) {
+    var v = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], d = RIB.data; if (!v || !RIB.on) return; var l = ribVehLeft(v.id); if (l === 'own' || l > 86400) return;
+    if (d.coins < v.month) { RIB.toast('You need ' + v.month + ' coins to rent the ' + v.n.toLowerCase() + ' for a month. You have ' + d.coins + '.', 2800); return; }
+    d.coins -= v.month; if (!d.vehicles) d.vehicles = {}; d.vehicles[v.id] = Date.now() + RIB_MONTH_MS; RIB.sparkle(20); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('You rented the ' + v.n.toLowerCase() + ' for one month!', 3000); RIB.bag(); ribSave(); RIB.card({ id: 'vehicleshop', n: 'Vehicle Shop', col: '#4fb3ec' });
   };
   handlers.ribrentveh = function (b) {
     var v = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], d = RIB.data; if (!v || !RIB.on || ribVehLeft(v.id)) return;

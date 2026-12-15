@@ -509,14 +509,14 @@ The view can now tip up to see the sky and down to see the land. **Drag up or do
 A **Drive** button sits next to Skate. Tap it in the town and pick a vehicle: **Car** (fast and zippy), **Bus** (open-top tour bus), **Bike** (the doll pedals), **Tractor** (slow and chunky) or **Fire truck** (with a ladder and a siren light). The doll sits in it with her hands on the wheel. **Up** goes forward, **down** brakes and then backs up, **left and right** steer, and the wheels spin. The camera swings round behind you as you go. Buildings, steep steps and the edge of the town stop you. The button turns into **Get out**; Fly, Skate and Sit also get you out. Place cards and doors stay quiet while you drive. It works in the town only, not inside the rooms.
 
 ### Vehicle Shop (Ribbon's Dress Up)
-There is a new **Vehicle Shop** in the middle of the town, just past the fountain, with a garage door and a car and a bike parked out front (it is also in the list of places on the left). Walk up and its card opens. You pay in **coins** and can **buy** each vehicle to keep for good, or **rent** it for 5 minutes for less:
+There is a new **Vehicle Shop** in the middle of the town, just past the fountain, with a garage door and a car and a bike parked out front (it is also in the list of places on the left). Walk up and its card opens. You pay in **coins** and can **buy** each vehicle to keep for good, or **rent** it for 5 minutes, or for a whole **month** (30 days, like the VIP card), for less:
 
-| Vehicle | Buy | Rent (5 min) |
-|---|---|---|
-| Bike | 20 | 4 |
-| Car | 50 | 10 |
-| Tractor | 60 | 12 |
-| Bus | 80 | 15 |
-| Fire truck | 100 | 20 |
+| Vehicle | Buy | Rent 5 minutes | Rent 1 month |
+|---|---|---|---|
+| Bike | 20 | 4 | 12 |
+| Car | 50 | 10 | 30 |
+| Tractor | 60 | 12 | 36 |
+| Bus | 80 | 15 | 48 |
+| Fire truck | 100 | 20 | 60 |
 
 (These prices are trial numbers for Mira.) Not enough coins gives a message with the price. The **Drive** button now only lists the vehicles you own or have rented (a rented one shows its time left). With none, it tells you to visit the shop. When a rental runs out you are stopped and told so; you can rent it again or buy it. What you own is saved.
