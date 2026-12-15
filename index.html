@@ -14549,9 +14549,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-lyric" id="ribLyric" aria-live="off"></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button><button data-act="riblookup">Look up</button><button data-act="riblookdown">Look down</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
-      '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around.</p></section>';
+      '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around, up and down too.</p></section>';
   };
   /* the doll: a small low-poly 3D girl or boy, dressed from the hero's choices. It faces +z; feet at height 0. */
   function ribDoll(h, mat) {
@@ -14850,8 +14850,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     function ribZoomBy(f) { RIB.zoom = Math.max(0.4, Math.min(2.6, (RIB.zoom || 1) * f)); }
     function pinchDist() { var k = Object.keys(ptrs); return k.length === 2 ? Math.hypot(ptrs[k[0]].x - ptrs[k[1]].x, ptrs[k[0]].y - ptrs[k[1]].y) : 0; }
     view.addEventListener('wheel', function (ev) { if (RIB.ward) return; ev.preventDefault(); ribZoomBy(Math.exp(ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0016))); }, { passive: false });   /* a pinch on a trackpad arrives as a wheel with ctrl held */
-    view.addEventListener('pointerdown', function (e) { ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; if (Object.keys(ptrs).length === 2) { pinch0 = { d: pinchDist(), z: RIB.zoom || 1 }; if (down) down.moved = true; return; } down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, spin: RIB.ward ? RIB.ward.spin : 0, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
-    view.addEventListener('pointermove', function (e) { if (ptrs[e.pointerId]) { ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY; } if (pinch0 && Object.keys(ptrs).length === 2) { var d = pinchDist(); if (d > 10 && pinch0.d > 10 && !RIB.ward) RIB.zoom = Math.max(0.4, Math.min(2.6, pinch0.z * pinch0.d / d)); return; } if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (RIB.ward) RIB.ward.spin = down.spin + (e.clientX - down.x) * 0.012; else RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; } });
+    view.addEventListener('pointerdown', function (e) { ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; if (Object.keys(ptrs).length === 2) { pinch0 = { d: pinchDist(), z: RIB.zoom || 1 }; if (down) down.moved = true; return; } down = { x: e.clientX, y: e.clientY, cam: RIB.data.town.cam, pitch: RIB.pitch || 0, spin: RIB.ward ? RIB.ward.spin : 0, moved: false }; try { view.setPointerCapture(e.pointerId); } catch (x) { /* optional */ } });
+    view.addEventListener('pointermove', function (e) { if (ptrs[e.pointerId]) { ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY; } if (pinch0 && Object.keys(ptrs).length === 2) { var d = pinchDist(); if (d > 10 && pinch0.d > 10 && !RIB.ward) RIB.zoom = Math.max(0.4, Math.min(2.6, pinch0.z * pinch0.d / d)); return; } if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (RIB.ward) RIB.ward.spin = down.spin + (e.clientX - down.x) * 0.012; else { RIB.data.town.cam = down.cam - (e.clientX - down.x) * 0.008; RIB.pitch = Math.max(-0.55, Math.min(1.2, down.pitch + (e.clientY - down.y) * 0.006)); } } });
     view.addEventListener('pointerup', function (e) {
       delete ptrs[e.pointerId]; if (pinch0) { if (Object.keys(ptrs).length < 2) pinch0 = null; down = null; return; }
       if (!down) return; var tap = !down.moved; down = null; if (!tap || !RIB.cam3 || RIB.ward || RIB.spa || RIB.contest || RIB.travelling) return;
@@ -15225,6 +15225,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         var narrow2 = w < 700, panel = $('#ribWard'), far = narrow2 ? 400 : 300;
         cam.position.set(RIB_SHOW.x + (narrow2 ? 8 : 10), narrow2 ? 130 : 105, RIB_SHOW.z + far); lx = RIB_SHOW.x + (narrow2 ? 8 : 10); ly = 14; lz = RIB_SHOW.z + 34;
         if (panel) cam.setViewOffset(w, h, narrow2 ? 0 : panel.offsetWidth / 2, narrow2 ? panel.offsetHeight / 2 - 10 : 0, w, h);
+      }
+      /* look up at the sky or down at the land: tip the view up or down from where the camera is */
+      RIB.pitchS = (RIB.pitchS || 0) + ((RIB.pitch || 0) - (RIB.pitchS || 0)) * (REDUCE ? 1 : Math.min(1, dt * 8));
+      if (Math.abs(RIB.pitchS) > 0.003 && !RIB.ward && !RIB.show && !RIB.spa) {
+        var pdx = lx - cam.position.x, pdy = ly - cam.position.y, pdz = lz - cam.position.z, phd = Math.hypot(pdx, pdz) || 1, pdist = Math.hypot(phd, pdy), pang = Math.max(-1.5, Math.min(1.45, Math.atan2(pdy, phd) + RIB.pitchS));
+        ly = cam.position.y + Math.sin(pang) * pdist; lx = cam.position.x + pdx / phd * Math.cos(pang) * pdist; lz = cam.position.z + pdz / phd * Math.cos(pang) * pdist;
       }
       cam.lookAt(lx, ly, lz);
       if (RIB.spa) RIB.spaCamera(cam, w || RIB.w, h || RIB.h, dt);
@@ -15818,6 +15824,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribenter = function (b) { if (b.dataset.to === 'room' && RIB.on && RIB.data.town.area === 'town') RIB.doorOpen = true; RIB.travel(b.dataset.to); };
   var RIB_MOODS = [['normal', 'Normal'], ['happy', 'Happy'], ['sad', 'Sad'], ['angry', 'Angry'], ['sleepy', 'Sleepy'], ['surprised', 'Surprised'], ['silly', 'Silly'], ['love', 'In love'], ['magic', 'Magical']];
   RIB.hop = -1;
+  handlers.riblookup = function () { if (!RIB.on) return; RIB.pitch = Math.min(1.2, (RIB.pitch || 0) + 0.35); };
+  handlers.riblookdown = function () { if (!RIB.on) return; RIB.pitch = Math.max(-0.55, (RIB.pitch || 0) - 0.275); };
   handlers.ribskate = function () {
     if (!RIB.on) return; RIB.skating = !RIB.skating; RIB.skS = { type: 'skate', phase: 'go', vx: 0, vz: 0, push: false, a: null };
     if (RIB.skating && RIB.fly) { RIB.fly = false; var fb = $('#ribFlyBtn'); if (fb) { fb.textContent = 'Fly'; fb.classList.remove('on'); fb.setAttribute('aria-pressed', 'false'); } }

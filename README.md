@@ -501,3 +501,6 @@ A **Skate** button sits next to **Fly** above the walking arrows. Tap it and the
 Nothing is resting for the day any more: **all 20 games are open all the time**. After you play a game (win or lose) it **rests for 100 seconds**, and trying to start it early tells you how many seconds are left. Other games can be played right away. Each game still pays its stars **once a day**, and finishing all 20 in a day gives **10 bonus stars**. The 20-plays-a-day limit is gone, and so are the NEW! tags and the Resting list. The board lists all 20 games in two columns.
 
 **Easy to tell the places apart:** every game place now has its own big colored sign floating above it with a picture and its name (skates for the Ice Rink, a duck for the Duck Pond, a flame for Hot Floor, and so on).
+
+### Look up and down (Ribbon's Dress Up)
+The view can now tip up to see the sky and down to see the land. **Drag up or down** on the world to tip the view (drag down to look up at the sky, drag up to look at the ground), or tap the **Look up** and **Look down** buttons next to Skate. Dragging left and right still spins the view round. It works in the town and in all the rooms.
