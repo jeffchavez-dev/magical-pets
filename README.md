@@ -496,3 +496,8 @@ Six more games joined the pool: **Bubble Pop** (pop the bubbles before they vani
 
 ### Ice skating anywhere (Ribbon's Dress Up)
 A **Skate** button sits next to **Fly** above the walking arrows. Tap it and the doll puts on ice skates and glides anywhere in the town or the rooms, not just at the rink. The ground is slippery: push with the arrows (or tap the ground) to speed up, let go and the doll keeps gliding, then slowly stops. She leans forward, pushes and glides like in the Ice Skating challenge, with a sparkle trail when she is fast. Stairs and walls stop her. Tap **Shoes off** to take the skates off. Fly and Skate switch each other off, and the Ice Skating challenge still works as before.
+
+### All games open, with a 100-second rest (Challenge Arena)
+Nothing is resting for the day any more: **all 20 games are open all the time**. After you play a game (win or lose) it **rests for 100 seconds**, and trying to start it early tells you how many seconds are left. Other games can be played right away. Each game still pays its stars **once a day**, and finishing all 20 in a day gives **10 bonus stars**. The 20-plays-a-day limit is gone, and so are the NEW! tags and the Resting list. The board lists all 20 games in two columns.
+
+**Easy to tell the places apart:** every game place now has its own big colored sign floating above it with a picture and its name (skates for the Ice Rink, a duck for the Duck Pond, a flame for Hot Floor, and so on).

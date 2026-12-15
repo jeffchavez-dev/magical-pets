@@ -13089,13 +13089,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (p.id === 'deckhop') c.innerHTML = head + '<p>The Cloud Hop Course! Hop across the floating clouds to the golden finish. Press Jump just before the edge. If you fall, you go back to the last cloud.</p>' + btn('ribclose', 'Okay');
     else if (p.id === 'deckhopfin') c.innerHTML = head + '<p>You made it across the Cloud Hop Course!</p>' + (d.deckHopDay === ribToday() ? '<p>Today\'s stars are taken. Come back tomorrow!</p>' + btn('ribclose', 'Okay') : btn('ribhopwin', 'Claim 3 stars') + later);
     else if (p.id === 'chalboard') {
-      var open2 = ribChalActive(), shut = Object.keys(RIB_CHALS).filter(function (k) { return open2.indexOf(k) < 0; });
-      c.innerHTML = head + '<p>Games open today. A new set opens every day!</p><ul class="rib-board">' + open2.map(function (k) { return '<li>' + esc(RIB_CHALS[k].n) + (ribChalFresh(k) ? ' <b>NEW!</b>' : '') + (d.chalDay[k] === ribToday() ? ' (done)' : '') + '</li>'; }).join('') + '</ul><p>Resting today: ' + shut.map(function (k) { return esc(RIB_CHALS[k].n); }).join(', ') + '.</p>' + btn('ribclose', 'Okay');
+      c.innerHTML = head + '<p>All the games are open every day! After you play a game it rests for 100 seconds. Each game pays its stars once a day.</p><ul class="rib-board">' + RIB_CHAL_LIST.map(function (k) { var rl = ribChalRestLeft(k); return '<li>' + esc(RIB_CHALS[k].n) + (d.chalDay[k] === ribToday() ? ' (done)' : '') + (rl > 0 ? ' (resting ' + rl + 's)' : '') + '</li>'; }).join('') + '</ul>' + btn('ribclose', 'Okay');
     }
     else if (RIB_CHAL_IDS.indexOf(p.id) >= 0) {
-      var ck = Object.keys(RIB_CHAL_PLACE).filter(function (k) { return RIB_CHAL_PLACE[k] === p.id; })[0], CC = RIB_CHALS[ck], dn = d.chalDay[ck] === ribToday(), cnt = ribChalActive().filter(function (k) { return d.chalDay[k] === ribToday(); }).length;
-      if (!ribChalOpen(ck)) c.innerHTML = head + '<p>' + esc(CC.desc) + '</p><p><b>This game is resting today.</b> Come back another day. Check the board near the door to see which games are open!</p>' + btn('ribclose', 'Okay');
-      else c.innerHTML = head + (ribChalFresh(ck) ? '<p><b>NEW today!</b></p>' : '') + '<p>' + esc(CC.desc) + '</p><p><b>Today\'s challenge</b> (a new twist every day)<br>' + ribChalToday(ck) + '</p><p>' + (dn ? 'Stars done today! You can still play for fun. ' : 'Win to earn stars! ') + 'Plays today: ' + ribPlaysUsed() + ' of 20. ' + (ribPlaysUsed() >= 20 ? 'No plays left today.' : '') + '</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
+      var ck = Object.keys(RIB_CHAL_PLACE).filter(function (k) { return RIB_CHAL_PLACE[k] === p.id; })[0], CC = RIB_CHALS[ck], dn = d.chalDay[ck] === ribToday(), rl2 = ribChalRestLeft(ck);
+      c.innerHTML = head + '<p>' + esc(CC.desc) + '</p><p><b>Today\'s challenge</b> (a new twist every day)<br>' + ribChalToday(ck) + '</p><p>' + (dn ? 'Stars done today! You can still play for fun. ' : 'Win to earn stars! ') + (rl2 > 0 ? '<b>Resting for ' + rl2 + ' more seconds.</b>' : 'Ready to play!') + '</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
     }
     else if (p.id === 'warddash') c.innerHTML = head + '<p>The Dress Dash! Hop from block to block with Jump, all the way to the golden finish block.</p>' + btn('ribclose', 'Okay');
     else if (p.id === 'concert') {
@@ -13667,15 +13665,25 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         cyl(4, 4, 150, '#ffffff', -68, 75, 980, 8); cyl(4, 4, 150, '#ffffff', 68, 75, 980, 8); ball(8, '#ffd34e', -68, 154, 980); ball(8, '#ffd34e', 68, 154, 980);
         var bcv = document.createElement('canvas'); bcv.width = 768; bcv.height = 1010; var bcx = bcv.getContext('2d');
         function drawBoard() {
-          var open3 = ribChalActive(); bcx.clearRect(0, 0, 768, 1010); bcx.fillStyle = '#2a1a55'; bcx.fillRect(0, 0, 768, 1010); bcx.lineWidth = 18; bcx.strokeStyle = '#ffd34e'; bcx.strokeRect(9, 9, 750, 992);
-          bcx.textAlign = 'center'; bcx.fillStyle = '#ffd34e'; bcx.font = '800 70px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText("TODAY'S GAMES", 384, 100); bcx.fillStyle = '#ffffff'; bcx.font = '600 34px Nunito, system-ui, sans-serif'; bcx.fillText('Open today. Walk up to read more!', 384, 150);
-          bcx.textAlign = 'left'; open3.forEach(function (k, i) { var y = 225 + i * 66, fresh = ribChalFresh(k); bcx.fillStyle = ['#ff7eb6', '#ffd34e', '#4fb3ec', '#8ed17a', '#b06bff', '#ff9b3d'][i]; bcx.beginPath(); bcx.arc(70, y - 14, 16, 0, 6.283); bcx.fill(); bcx.fillStyle = '#ffffff'; bcx.font = '700 46px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText(RIB_CHALS[k].n, 110, y); if (fresh) { bcx.fillStyle = '#ff4f9a'; bcx.fillRect(560, y - 40, 150, 52); bcx.fillStyle = '#ffffff'; bcx.font = '800 36px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText('NEW!', 585, y - 1); } });
-          var shut3 = Object.keys(RIB_CHALS).filter(function (k) { return open3.indexOf(k) < 0; });
-          bcx.fillStyle = '#ffd34e'; bcx.fillRect(40, 600, 688, 6); bcx.textAlign = 'center'; bcx.font = '800 48px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText('RESTING TODAY', 384, 665);
-          bcx.textAlign = 'left'; bcx.fillStyle = '#b9aee0'; bcx.font = '600 31px Nunito, system-ui, sans-serif'; shut3.forEach(function (k, i) { bcx.fillText(RIB_CHALS[k].n, i < 7 ? 60 : 410, 725 + (i % 7) * 40); });
+          var open3 = RIB_CHAL_LIST; bcx.clearRect(0, 0, 768, 1010); bcx.fillStyle = '#2a1a55'; bcx.fillRect(0, 0, 768, 1010); bcx.lineWidth = 18; bcx.strokeStyle = '#ffd34e'; bcx.strokeRect(9, 9, 750, 992);
+          bcx.textAlign = 'center'; bcx.fillStyle = '#ffd34e'; bcx.font = '800 70px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText('ALL GAMES OPEN', 384, 100); bcx.fillStyle = '#ffffff'; bcx.font = '600 32px Nunito, system-ui, sans-serif'; bcx.fillText('Each game rests 100 seconds after you play', 384, 150);
+          bcx.textAlign = 'left'; open3.forEach(function (k, i) { var col = i < 10 ? 0 : 1, y = 250 + (i % 10) * 70, x0 = col ? 396 : 40; bcx.fillStyle = RIB_CHAL_COL[k]; bcx.beginPath(); bcx.arc(x0 + 20, y - 13, 16, 0, 6.283); bcx.fill(); bcx.fillStyle = '#ffffff'; bcx.font = '700 36px Fredoka, Nunito, system-ui, sans-serif'; bcx.fillText(RIB_CHALS[k].n, x0 + 48, y); });
+          bcx.textAlign = 'center'; bcx.fillStyle = '#b9aee0'; bcx.font = '600 30px Nunito, system-ui, sans-serif'; bcx.fillText('Walk up to a game to read how to play', 384, 960);
         }
         drawBoard(); var btex = new TH.CanvasTexture(bcv), bsp = new TH.Sprite(new TH.SpriteMaterial({ map: btex, transparent: true })); bsp.scale.set(130, 171, 1); bsp.position.set(0, 150, 980); g.add(bsp);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawBoard(); btex.needsUpdate = true; });
+        /* every game place gets a big colored sign with its own picture, so they are easy to tell apart */
+        RIB_CHAL_LIST.forEach(function (k) {
+          var cen = k === 'skate' ? RIB_RINK : k === 'swim' ? RIB_POOL : k === 'race' ? { x: T0.cx, z: T0.cz } : k === 'balloon' ? BF : k === 'slalom' ? SF : k === 'dodge' ? DF : ribBox2(k), sh = k === 'race' ? 135 : k === 'skate' ? 110 : 85;
+          var sc = document.createElement('canvas'); sc.width = 640; sc.height = 200; var sx = sc.getContext('2d');
+          function drawSign() {
+            sx.clearRect(0, 0, 640, 200); sx.fillStyle = '#ffffff'; sx.beginPath(); sx.roundRect ? sx.roundRect(6, 6, 628, 188, 40) : sx.rect(6, 6, 628, 188); sx.fill(); sx.fillStyle = RIB_CHAL_COL[k]; sx.beginPath(); sx.roundRect ? sx.roundRect(20, 20, 600, 160, 30) : sx.rect(20, 20, 600, 160); sx.fill();
+            sx.textAlign = 'center'; sx.font = '90px sans-serif'; sx.fillStyle = '#000'; sx.fillText(RIB_CHAL_ICON[k], 96, 128);
+            sx.fillStyle = '#2a1a55'; var nm = RIB_CHALS[k].n, fs = nm.length > 14 ? 50 : 62; sx.font = '800 ' + fs + 'px Fredoka, Nunito, system-ui, sans-serif'; sx.textAlign = 'left'; sx.fillText(nm, 160, 122);
+          }
+          drawSign(); var stx = new TH.CanvasTexture(sc), ssp = new TH.Sprite(new TH.SpriteMaterial({ map: stx, transparent: true })); ssp.scale.set(120, 37.5, 1); ssp.position.set(cen.x, sh + 25, cen.z); g.add(ssp);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawSign(); stx.needsUpdate = true; });
+        });
         RIB_COLORS.forEach(function (cc, k) { var sb = ribBox2('simon'); cyl(20, 20, 1.4, cc[1], sb.x + (k % 2 ? 1 : -1) * sb.hw * 0.55, 1.2, sb.z + (k < 2 ? -1 : 1) * sb.hd * 0.45, 24); });
         RIB_COLORS.forEach(function (cc, k) { cyl(24, 24, 1.4, cc[1], RIB_ROW2.colors + (k % 2 ? 100 : -100), 1.2, RIB_ROW2Z + (k < 2 ? -50 : 50), 24); });
         for (ak = 0; ak < 6; ak++) { var hx = RIB_ROW2.hotfloor - RIB_ROW2HW + RIB_ROW2HW * 2 / 6 * (ak + 0.5); for (var hz = 0; hz < 3; hz++) box(RIB_ROW2HW * 2 / 6 - 5, 0.4, RIB_ROW2HD * 2 / 3 - 5, '#bfe3ff', hx, 0.9, RIB_ROW2Z - RIB_ROW2HD + RIB_ROW2HD * 2 / 3 * (hz + 0.5)); }
@@ -14502,7 +14510,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalPlayDay: '', chalPlayN: 0, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -15379,17 +15387,21 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (type === 'race') bits.push('rivals ' + (c.rv < 1 ? 'a bit slower' : c.rv > 1 ? 'faster' : 'normal speed'));
     return '<b>' + c.tw.n + ':</b> ' + bits.join(', ') + '. ' + (type === 'race' ? 'First place wins ' + c.stars + ' stars!' : 'Win ' + c.stars + ' stars!');
   }
-  /* the games rotate: each day 6 of the 20 games are open, picked from the date. A game that was resting yesterday is NEW today. */
+  /* every game is open all day. After you play one it rests for 100 seconds. */
   function ribDayHash(day, key) { var h = 0, k = day + key, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h; }
-  function ribChalActiveOn(day) { return Object.keys(RIB_CHALS).sort(function (a, b) { return ribDayHash(day, a) - ribDayHash(day, b); }).slice(0, 6); }
+  function ribChalActiveOn(day) { return Object.keys(RIB_CHALS).sort(function (a, b) { return ribDayHash(day, a) - ribDayHash(day, b); }).slice(0, 99); }
   function ribChalYesterday() { return new Date(Date.now() - 864e5).toISOString().slice(0, 10); }
   function ribChalActive() { return ribChalActiveOn(ribToday()); }
   function ribChalOpen(k) { return ribChalActive().indexOf(k) >= 0; }
-  function ribChalFresh(k) { return ribChalOpen(k) && ribChalActiveOn(ribChalYesterday()).indexOf(k) < 0; }
-  /* six games are open each day, each pays stars once, and you can play 20 times a day in all */
+  function ribChalFresh(k) { return false; }
+  var RIB_REST_MS = 100000;
+  function ribChalRestLeft(k) { var u = (RIB.data.chalRest || {})[k] || 0; return Math.max(0, Math.ceil((u - Date.now()) / 1000)); }
+  /* each game pays stars once a day */
   function ribPlaysUsed() { var d = RIB.data; return d.chalPlayDay === ribToday() ? d.chalPlayN : 0; }
   function ribHurt(ch) { if (ch.inv <= 0) { ch.hearts--; ch.inv = 1.6; RIB.sparkle(10); } }
   var RIB_CHAL_PLACE = { skate: 'rink', swim: 'pool', race: 'track', balloon: 'balloons', slalom: 'slalom', dodge: 'dodge', starrain: 'starfield', bunny: 'bunnyfield', hotfloor: 'hotfloor', colors: 'colorpads', peek: 'peekfield', treasure: 'treasurefield', follow: 'followfield', fruit: 'fruitfield', bubble: 'bubblefield', ducks: 'duckfield', walls: 'wallfield', shrink: 'shrinkfield', meteors: 'meteorfield', simon: 'simonfield' }, RIB_CHAL_LIST = Object.keys(RIB_CHAL_PLACE), RIB_CHAL_IDS = RIB_CHAL_LIST.map(function (k) { return RIB_CHAL_PLACE[k]; });
+  var RIB_CHAL_COL = { skate: '#7fd8ff', swim: '#4fb3ec', race: '#ff9b3d', balloon: '#ff4f9a', slalom: '#2a60c8', dodge: '#ff4d6d', starrain: '#ffe36b', bunny: '#8ed17a', hotfloor: '#ff7a3d', colors: '#b06bff', peek: '#ff7eb6', treasure: '#ffb13d', follow: '#9b7bff', fruit: '#e8453c', bubble: '#8fd3ff', ducks: '#ffd93d', walls: '#d63a8a', shrink: '#d9bf86', meteors: '#8a6bb0', simon: '#3fcf6b' };
+  var RIB_CHAL_ICON = { skate: '\u26F8\uFE0F', swim: '\uD83C\uDFCA', race: '\uD83C\uDFC1', balloon: '\uD83C\uDF88', slalom: '\uD83C\uDFBF', dodge: '\u26BD', starrain: '\u2B50', bunny: '\uD83D\uDC30', hotfloor: '\uD83D\uDD25', colors: '\uD83C\uDFA8', peek: '\uD83D\uDC3E', treasure: '\uD83D\uDCB0', follow: '\uD83D\uDC63', fruit: '\uD83C\uDF4E', bubble: '\uD83E\uDEE7', ducks: '\uD83E\uDD86', walls: '\uD83E\uDDF1', shrink: '\uD83C\uDFDD\uFE0F', meteors: '\u2604\uFE0F', simon: '\uD83D\uDC31' };
   var RIB_ROW2 = { starrain: -570, bunny: -190, hotfloor: 190, colors: 570 }, RIB_ROW2Z = -1030, RIB_ROW2HW = 170, RIB_ROW2HD = 100, RIB_COLORS = [['Red', '#ff4d4d'], ['Blue', '#3d8bff'], ['Green', '#3fcf6b'], ['Yellow', '#ffd34e']];
   var RIB_FPOS = { peek: [-700, 330], treasure: [-700, 640], follow: [700, 330], fruit: [700, 640], bubble: [-1045, 150, 140, 90], ducks: [-1045, 450, 140, 90], walls: [1045, 150, 140, 90], shrink: [1045, 450, 140, 90], meteors: [-600, 930, 140, 90], simon: [600, 930, 140, 90] };
   function ribBox2(k) { return RIB_FPOS[k] ? { x: RIB_FPOS[k][0], z: RIB_FPOS[k][1], hw: RIB_FPOS[k][2] || RIB_ROW2HW, hd: RIB_FPOS[k][3] || RIB_ROW2HD } : { x: RIB_ROW2[k], z: RIB_ROW2Z, hw: RIB_ROW2HW, hd: RIB_ROW2HD }; }
@@ -15402,11 +15414,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.chalStart = function (type) {
     var C = RIB_CHALS[type], t = RIB.data.town, TH = THREE; if (!C || !RIB.on || !RIB.scene || RIB.chal || RIB.travelling || t.area !== 'arena') return;
     if (RIB.fly || RIB.zip || RIB.slide || RIB.ride || RIB.sit || (RIB.gy || 0) > 5 || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.sing) { RIB.toast('Stand on the ground first, then start.', 2200); return; }
-    if (ribPlaysUsed() >= 20) { RIB.toast('You have played 20 times today. Come back tomorrow for more!', 3000); return; }
-    if (!ribChalOpen(type)) { RIB.toast('This game is resting today. Check the board for the games that are open.', 3000); return; }
+    var rl = ribChalRestLeft(type); if (rl > 0) { RIB.toast('This game is resting. It is ready again in ' + rl + ' seconds.', 2600); return; }
     RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.snap = true;
     var ch = RIB.chal = { type: type, phase: 'count', cd: 3.4, cn: 4, t: 0, got: 0, left: C.time, vx: 0, vz: 0, boost: 0, items: [], rivals: [], pads: [], g: new TH.Group(), hud: 0, hudS: '', msg: '', result: '' }, i, CF;
-    CF = ch.cfg = ribChalCfg(type); ch.left = CF.time; RIB.data.chalPlayDay = ribToday(); RIB.data.chalPlayN = ribPlaysUsed() + 1;
+    CF = ch.cfg = ribChalCfg(type); ch.left = CF.time;
     ch.g.position.set(RIB_ROOMS.arena.cx, 0, RIB_ROOMS.arena.cz); RIB.scene.add(ch.g); RIB.quiet = RIB_CHAL_PLACE[type];
     if (type === 'skate') {
       t.x = RIB_RINK.x - (RIB_RINK.r - 40); t.z = RIB_RINK.z; t.face = Math.PI / 2; t.cam = Math.PI / 2;
@@ -15694,13 +15705,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   RIB.chalEnd = function (win, rank) {
     var ch = RIB.chal; if (!ch || ch.phase === 'done') return; var C = RIB_CHALS[ch.type], d = RIB.data, today = ribToday(), stars = 0, msg;
-    ch.phase = 'done'; RIB.keys = {}; RIB.target = null; RIB.doll.visible = true;
+    ch.phase = 'done'; RIB.keys = {}; RIB.target = null; RIB.doll.visible = true; if (!d.chalRest) d.chalRest = {}; d.chalRest[ch.type] = Date.now() + RIB_REST_MS;
     var cs0 = ch.cfg.stars; if (ch.type === 'race') { stars = rank >= 1 && rank <= 3 ? Math.max(1, cs0 - (rank - 1)) : 0; win = stars > 0; } else stars = win ? cs0 : 0;
     if (win) { RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } }
     var said = (ch.type === 'race' ? 'You came ' + ['', 'first', 'second', 'third'][rank] + '! ' : 'You did it! ');
     if (stars && d.chalDay[ch.type] !== today) {
       d.chalDay[ch.type] = today; RIB.addStars(stars, 'daily challenge'); msg = said + stars + ' stars for you.';
-      if (ribChalActive().every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(6, 'all daily challenges'); msg += ' Every game of the day is done! 6 bonus stars!'; }
+      if (ribChalActive().every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(10, 'all daily challenges'); msg += ' Every game of the day is done! 10 bonus stars!'; }
     } else if (stars) msg = said + "Today's stars for this game were already taken, so this one is just for fun.";
     else msg = ch.type === 'walls' ? 'Bonk! You hit a wall. Try again!' : ch.type === 'shrink' ? 'Splash! You fell in the water. Try again!' : ch.type === 'meteors' ? 'Ouch! A meteor got you. Try again!' : (ch.type === 'simon' && ch.hearts <= 0) ? 'Oops! Too many wrong pads. Try again!' : (ch.type === 'fruit' && ch.hearts <= 0) ? 'Yuck! Too many rotten ones. Try again!' : ch.type === 'follow' ? 'You lost your friend! Try again!' : ch.type === 'dodge' ? 'Ouch! The balls got you. Try again!' : ch.type === 'hotfloor' ? 'Ouch! The floor got you. Try again!' : ch.type === 'race' ? 'You came ' + (rank === 4 ? 'fourth' : 'last') + '. Try again!' : "Time's up! You got " + ch.got + ' of ' + (ch.goal || ch.items.length) + '. Try again!';
     ch.result = msg; RIB.chalHud(); ribSave();
@@ -15709,7 +15720,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var ch = RIB.chal, root = $('.rib'); if (!ch || !root) return;
     var el = $('#ribChal'); if (!el) { el = document.createElement('div'); el.id = 'ribChal'; el.className = 'rib-chal'; el.setAttribute('role', 'status'); root.appendChild(el); }
     var C = RIB_CHALS[ch.type], h;
-    if (ch.phase === 'done') h = '<b>' + C.n + '</b><p>' + esc(ch.result) + '</p><div><button class="btn small primary" data-act="ribchalagain" data-t="' + ch.type + '">Try again</button><button class="btn small" data-act="ribchalstop">Done</button></div>';
+    if (ch.phase === 'done') h = '<b>' + C.n + '</b><p>' + esc(ch.result) + '</p><p>This game now rests for 100 seconds. Try another one!</p><div><button class="btn small primary" data-act="ribchalstop">Done</button></div>';
     else if (ch.phase === 'count') h = '<b>' + C.n + '</b><p class="big">' + (ch.cn > 0 ? ch.cn : 'GO!') + '</p><p>' + (ch.type === 'race' ? 'Steer left and right. Hit the glowing pads!' : ({ skate: 'Collect all ' + ch.cfg.n + ' stars. Careful, it is slippery!', swim: 'Swim through all ' + ch.cfg.n + ' rings.', balloon: 'Pop all ' + ch.cfg.n + ' balloons!', slalom: 'Go through the gold gate each time.', dodge: 'Keep away from the balls!', starrain: 'Catch ' + ch.cfg.n + ' falling stars. Follow the shadows!', bunny: 'Catch the bunny ' + ch.cfg.n + ' times!', hotfloor: 'Get off the flashing tiles!', colors: 'Run to the color it shouts. ' + ch.cfg.n + ' times!', peek: 'Touch ' + ch.cfg.n + ' pets before they hide!', treasure: 'Find ' + ch.cfg.n + ' buried treasure. Follow hot and cold!', follow: 'Stay close to your friend!', fruit: 'Catch ' + ch.cfg.n + ' yummy fruits. Dodge the purple ones!', bubble: 'Pop ' + ch.cfg.n + ' bubbles before they vanish!', ducks: 'Catch all ' + ch.cfg.n + ' ducks!', walls: 'Go through the gap in each wall!', shrink: 'Stay on the island!', meteors: 'Keep out of the dark shadows!', simon: 'Watch, then copy the pads. ' + ch.cfg.n + ' rounds!' })[ch.type] + ' <em>' + ch.cfg.tw.n + '</em>') + '</p><button class="btn small" data-act="ribchalstop">Quit</button>';
     else h = '<b>' + C.n + '</b> ' + (ch.type === 'race' ? '<span>Place ' + (ch.place || 1) + ' of 4</span>' : '<span>' + (ch.type === 'follow' ? 'Together ' + Math.round(ch.meter * 100) + '%' : ch.hearts !== undefined ? 'Hearts ' + '\u2665'.repeat(Math.max(0, ch.hearts)) + (ch.goal ? (ch.type === 'simon' ? ' Round ' : ' Fruit ') + ch.got + '/' + ch.goal : '') : (ch.type === 'colors' ? 'Run to <b style="color:' + RIB_COLORS[ch.tgt][1] + '">' + RIB_COLORS[ch.tgt][0].toUpperCase() + '</b> ' : '') + { skate: 'Stars ', swim: 'Rings ', balloon: 'Balloons ', slalom: 'Gates ', starrain: 'Stars ', bunny: 'Caught ', colors: '', peek: 'Pets ', treasure: 'Treasure ', bubble: 'Bubbles ', ducks: 'Ducks ' }[ch.type] + ch.got + '/' + (ch.goal || ch.items.length)) + '</span> <span>' + Math.max(0, Math.ceil(ch.left)) + 's</span>') + (ch.hint ? ' <em>' + ch.hint + '</em>' : '') + (ch.t < 0.8 ? ' <em>GO!</em>' : '') + '<button class="btn small" data-act="ribchalstop">Quit</button>';
     if (h !== ch.hudS) { ch.hudS = h; el.innerHTML = h; }
