@@ -15104,6 +15104,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       RIB.doll.position.set(wx, gy + bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
       if (RIB.ride) { var rd = RIB.ride, th = rd.th; RIB.doll.position.set(Ar.cx + rd.w.x + 44.5 * Math.sin(th), rd.w.h + 64 - 44.5 * Math.cos(th) - 11, Ar.cz + rd.w.z); RIB.doll.rotation.y = Math.PI / 2; RIB.doll.rotation.z = 0; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.4; wx = RIB.doll.position.x; }
       if (RIB.sit && !RIB.ride) { var sq = RIB.sit; if (sq.chair) { RIB.doll.position.set(Ar.cx + sq.chair.x, sq.chair.h + 19 - 11, Ar.cz + sq.chair.z); RIB.doll.rotation.y = sq.chair.r; wx = RIB.doll.position.x; wz = RIB.doll.position.z; } else RIB.doll.position.y = gy - 11; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.35; }
+      /* swimming: the doll lies face down on the water, kicks its legs and pulls with its arms (front crawl) */
+      if (RIB.chal && RIB.chal.type === 'swim' && RIB.chal.phase === 'go') {
+        var SD = RIB.doll; SD.rotation.order = 'YXZ'; RIB.swimTilt = Math.min(1.5, (RIB.swimTilt || 0) + (REDUCE ? 9 : dt * 5)); var sk = RIB.swimTilt / 1.5, sph = REDUCE ? 0 : RIB.t * (moved ? 7 : 2.5), sa = moved ? 0.45 : 0.18;
+        SD.rotation.x = RIB.swimTilt; SD.rotation.y = t.face;
+        SD.position.set(wx - Math.sin(t.face) * 28 * sk, 15 - 3 * sk + (REDUCE ? 0 : Math.sin(RIB.t * 3) * 0.8), wz - Math.cos(t.face) * 28 * sk);
+        if (u.arms.length) { u.arms[0].rotation.x = -(Math.PI * 0.55 + Math.PI * sa * Math.sin(sph)) * sk; u.arms[1].rotation.x = -(Math.PI * 0.55 + Math.PI * sa * Math.sin(sph + Math.PI)) * sk; }
+        if (u.legs.length) { u.legs[0].rotation.x = Math.sin(sph * 2.2) * 0.4; u.legs[1].rotation.x = -Math.sin(sph * 2.2) * 0.4; }
+        if (moved && !REDUCE && Math.random() < 0.12) RIB.sparkle(2);
+      } else if (RIB.doll.rotation.order === 'YXZ') { RIB.doll.rotation.order = 'XYZ'; RIB.doll.rotation.x = 0; RIB.swimTilt = 0; }
       var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);

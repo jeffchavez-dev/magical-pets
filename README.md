@@ -469,3 +469,5 @@ Singing no longer sounds like reading a poem. Each line of the words is split in
 ## The Challenge Arena (Ribbon's Dress Up)
 
 The daily challenges now have a huge room of their own with no stairs: the **Challenge Arena**. Walk into the big arch on the west side of town (there is also a Challenge Arena button on the left) and you are inside. It is much bigger than the old spots in town: a large ice rink, a big swimming pool and a long race track with stands. The challenges work the same as before (skating 50 seconds, swimming 55 seconds, and the race), just with more room. The door at the back of the arena takes you outside again.
+
+While you swim, the doll now lies face down on the water, kicks its legs and swings its arms in a front crawl, and stands up again when the swim ends.
