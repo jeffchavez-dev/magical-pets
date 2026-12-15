@@ -487,3 +487,9 @@ There are now **ten** daily challenges in the Challenge Arena. New: **Star Rain*
 Every challenge changes every day. Each day, each one is a **Chill day** (easier: more time, fewer things to find, 2 stars), a **Classic day** (3 stars) or a **Champion day** (harder: less time, more to do, faster rivals, 5 stars). The twists are picked from the date. The place cards and the challenge bar show today's twist and the numbers.
 
 Four more games in the Challenge Arena make fourteen: **Peek-a-Pet** (touch the pets that pop out of holes before they hide), **Treasure Hunt** (find buried treasure with hot and cold hints), **Follow the Leader** (stay close to a friend to fill the Together bar) and **Fruit Catch** (catch the yummy fruit, dodge the rotten purple ones, 3 hearts). Doing all fourteen in one day gives 10 bonus stars.
+
+### New games every day, and a games board
+
+The Challenge Arena now has **twenty** games, and a new set opens every day. Each day ten of the twenty are open (picked from the date). The other ten are resting, and a game that was resting yesterday is marked **NEW today!** on its card. The **Today's Games Board** by the arena door lists what is open, what is new and what is resting. Do every open game in a day for 10 bonus stars.
+
+Six more games joined the pool: **Bubble Pop** (pop the bubbles before they vanish), **Duck Pond** (catch every swimming duck), **Wall Rush** (find the gap in each sliding wall), **Shrinking Island** (stay on an island that shrinks and drifts), **Meteor Shower** (keep out of the shadows of falling rocks) and **Copy Cat** (watch the pads light up, then step on them in the same order). Walls, island, meteors and Copy Cat use 3 hearts, like the earlier survival games. The Chill, Classic and Champion twists still apply to every game.
