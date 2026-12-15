@@ -476,4 +476,8 @@ The race track is now a round track: you and three rivals run once around it, le
 
 ### Three more daily challenges
 
-The Challenge Arena now has six daily challenges (3 stars each, once a day): Ice Skating, Swimming, Race, plus **Balloon Pop** (pop 12 balloons in 35 seconds), **Slalom** (run through 10 gates in order, the next one glows gold, in 30 seconds) and **Dodge the Balls** (keep away from six bouncing balls for 30 seconds, you have 3 hearts). Finish all six in one day for 6 bonus stars.
+The Challenge Arena now has six daily challenges (3 stars each, once a day): Ice Skating, Swimming, Race, plus **Balloon Pop** (pop 12 balloons in 35 seconds), **Slalom** (run through 10 gates in order, the next one glows gold, in 30 seconds) and **Dodge the Balls** (keep away from six bouncing balls for 30 seconds, you have 3 hearts). Finish all six in one day for 6 bonus stars (now see below: there are ten).
+
+### Four more: ten daily challenges
+
+There are now **ten** daily challenges in the Challenge Arena. New: **Star Rain** (catch 12 falling stars, shadows show where they land), **Bunny Chase** (catch the running bunny 4 times), **Hot Floor** (get off the tiles that flash orange and turn red, 3 hearts, 30 seconds) and **Color Rush** (run to the pad of the color shown, 8 times). Each pays 3 stars once a day. Doing all ten in one day gives 8 bonus stars.
