@@ -13038,7 +13038,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'lobby') return [{ id: 'vip', n: 'VIP Desk', fx: 0, fz: -95, col: '#b388ff' }, { id: 'lobbyexit', n: 'Door to town', fx: 0, fz: 200, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'myhouse') return [{ id: 'house', n: 'My House door', fx: 0, fz: -140, col: '#ff9b3d' }, { id: 'houseexit', n: 'Door to town', fx: 0, fz: 185, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'backstage') return [{ id: 'backmirror', n: 'Dressing mirrors', fx: -120, fz: -100, col: '#ff7eb6' }, { id: 'backdoor', n: 'Stage door', fx: 0, fz: -190, col: '#ffd34e' }, { id: 'backexit', n: 'Back door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
-    if (a === 'arena') return [{ id: 'rink', n: 'Ice Rink', x: RIB_RINK.x, z: RIB_RINK.z, fx: RIB_RINK.x + RIB_RINK.r + 90, fz: RIB_RINK.z, col: '#7fd8ff' }, { id: 'pool', n: 'Swimming Pool', x: RIB_POOL.x, z: RIB_POOL.z, fx: RIB_POOL.x - RIB_POOL.hw - 80, fz: RIB_POOL.z, col: '#4fb3ec' }, { id: 'track', n: 'Race Track', x: RIB_TRACK.x0, z: RIB_TRACK.z, fx: RIB_TRACK.x0 + 50, fz: RIB_TRACK.z + 90, col: '#ff9b3d' }, { id: 'arenaexit', n: 'Door to town', fx: 0, fz: 1330, col: '#ffd34e' }];
+    if (a === 'arena') return [{ id: 'rink', n: 'Ice Rink', x: RIB_RINK.x, z: RIB_RINK.z, fx: RIB_RINK.x + RIB_RINK.r + 90, fz: RIB_RINK.z, col: '#7fd8ff' }, { id: 'pool', n: 'Swimming Pool', x: RIB_POOL.x, z: RIB_POOL.z, fx: RIB_POOL.x - RIB_POOL.hw - 80, fz: RIB_POOL.z, col: '#4fb3ec' }, { id: 'track', n: 'Race Track', x: RIB_TRACK.cx, z: RIB_TRACK.cz, fx: RIB_TRACK.cx, fz: RIB_TRACK.cz + RIB_TRACK.rout + 70, col: '#ff9b3d' }, { id: 'arenaexit', n: 'Door to town', fx: 0, fz: 1330, col: '#ffd34e' }];
     if (a === 'windmill') return [{ id: 'windmillexit', n: 'Door to town', fx: 0, fz: 220, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'hallroom') return [{ id: 'hall', n: 'Star Hall', fx: 0, fz: -120, col: '#c9a0ff' }, { id: 'hallexit', n: 'Door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'vip') return [{ id: 'viplounge', n: 'Sky Lounge closet', fx: -385, fz: -300, col: '#ff7eb6' }, { id: 'vipgift', n: 'VIP gift', fx: -275, fz: -340, col: '#ffd34e' }, { id: 'vipzip', n: 'VIP zip line', fx: -300, fz: -262, col: '#ff4f9a', zip: 'vipzip' }, { id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
@@ -13638,13 +13638,17 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         [-0.5, 0.5].forEach(function (f) { for (var rx = -P0.hw + 5; rx < P0.hw - 5; rx += 12) ball(2.4, Math.round(rx / 12) % 2 ? '#ff4d6d' : '#ffffff', P0.x + rx, 14.6, P0.z + f * P0.hd); });
         cyl(1.6, 1.6, 64, '#ffffff', P0.x + P0.hw + 50, 32, P0.z - 40, 8); var um = mesh(new TH.ConeGeometry(32, 16, 10), '#ff5fa2', P0.x + P0.hw + 50, 70, P0.z - 40); um.rotation.y = 0.4;
         [-1, 1].forEach(function (q) { cyl(1.2, 1.2, 22, '#c3cad6', P0.x - P0.hw - 4, 20, P0.z + q * 14, 6); mesh(new TH.TorusGeometry(6, 1.2, 6, 12, Math.PI), '#c3cad6', P0.x - P0.hw - 4, 32, P0.z); });
-        var tl = T0.x1 - T0.x0, tm = (T0.x0 + T0.x1) / 2; box(tl + 30, 1, T0.hw * 2 + 10, '#d9674a', tm, 0.5, T0.z);
-        for (ak = -2; ak <= 2; ak++) box(tl + 30, 1.3, 1.8, '#ffffff', tm, 0.65, T0.z + ak * 20);
-        box(4, 1.5, T0.hw * 2 + 10, '#ffffff', T0.x0, 0.75, T0.z);
-        for (ak = 0; ak < 8; ak++) for (var cj = 0; cj < 2; cj++) box(5, 1.6, 10, (ak + cj) % 2 ? '#2a2447' : '#ffffff', T0.x1 + cj * 5, 0.8, T0.z - 40 + ak * 10 + 5);
-        [-1, 1].forEach(function (q) { cyl(3, 3, 72, '#ff4f9a', T0.x1, 36, T0.z + q * 50, 8); }); box(10, 14, 116, '#ffd34e', T0.x1, 74, T0.z);
-        [-1, 1].forEach(function (q) { for (var fk = 1; fk < 10; fk++) { cyl(1.2, 1.2, 26, '#ffffff', T0.x0 + fk * 100, 13, T0.z + q * 58, 6); ball(4.5, fk % 2 ? '#ff4f9a' : '#4fb3ec', T0.x0 + fk * 100, 28, T0.z + q * 58); } });
-        for (ak = 0; ak < 4; ak++) box(1000 - ak * 40, 12, 22, ak % 2 ? '#ffffff' : '#ff9ec4', tm, 6 + ak * 12, T0.z - 90 - ak * 22);   /* the stands, on the far side of the track */
+        var tcx = T0.cx, tcz = T0.cz, gr = mesh(new TH.CircleGeometry(T0.rin, 56), '#8ed17a', tcx, 0.3, tcz); gr.rotation.x = -Math.PI / 2;
+        var tr = mesh(new TH.RingGeometry(T0.rin, T0.rout, 80), '#d9674a', tcx, 0.5, tcz); tr.rotation.x = -Math.PI / 2;
+        [T0.rin + 1, 160, 180, 200, 220, 240, T0.rout - 1].forEach(function (lr) { var ln = mesh(new TH.RingGeometry(lr - 0.9, lr + 0.9, 80), '#ffffff', tcx, 0.7, tcz); ln.rotation.x = -Math.PI / 2; });
+        function radial(th, rr, tOff, w, h, d, c, y) { var b = box(w, h, d, c, tcx + rr * Math.cos(th) - tOff * Math.sin(th), y, tcz + rr * Math.sin(th) + tOff * Math.cos(th)); b.rotation.y = -th; return b; }
+        radial(T0.th0, 200, 0, 100, 1.5, 3, '#ffffff', 0.75);
+        for (ak = 0; ak < 10; ak++) for (var cj = 0; cj < 2; cj++) radial(T0.th1, T0.rin + 5 + ak * 10, (cj - 0.5) * 5, 10, 1.6, 5, (ak + cj) % 2 ? '#2a2447' : '#ffffff', 0.85);
+        [T0.rin - 8, T0.rout + 8].forEach(function (rr) { var pp = ribTrackPt(T0.th1, rr); cyl(3, 3, 72, '#ff4f9a', pp.x, 36, pp.z, 8); });
+        radial(T0.th1, 200, 0, 124, 14, 10, '#ffd34e', 74);
+        for (ak = 0; ak < 18; ak++) { var fa = ak / 18 * 6.283, fp = ribTrackPt(fa, T0.rout + 14); cyl(1.2, 1.2, 26, '#ffffff', fp.x, 13, fp.z, 6); ball(4.5, ak % 2 ? '#ff4f9a' : '#4fb3ec', fp.x, 28, fp.z); }
+        cyl(2, 2, 90, '#ffffff', tcx, 45, tcz, 8); box(40, 24, 2, '#ff9b3d', tcx + 21, 78, tcz);
+        for (var sk = 0; sk < 8; sk++) for (ak = 0; ak < 4; ak++) { var sth = Math.PI + 0.25 + sk * ((Math.PI - 0.5) / 7); radial(sth, T0.rout + 40 + ak * 22, 0, 112, 12, 22, ak % 2 ? '#ffffff' : '#ff9ec4', 6 + ak * 12).rotation.y = -(sth + Math.PI / 2); }   /* the stands, round the far side of the track */
         for (ak = 0; ak < 16; ak++) { var pa = ak / 16 * 6.283, pr = A.r - 40; cyl(9, 10, 300, '#fff8e6', Math.cos(pa) * pr, 150, Math.sin(pa) * pr, 14); cyl(13, 13, 8, '#ffd34e', Math.cos(pa) * pr, 304, Math.sin(pa) * pr, 14); box(36, 120, 3, ak % 2 ? '#ff9b3d' : '#4fb3ec', Math.cos(pa) * (pr - 16), 220, Math.sin(pa) * (pr - 16)).rotation.y = -pa + Math.PI / 2; }
         box(60, 80, 3, '#ff9b3d', 0, 40, A.r - 12);
       }
@@ -14673,7 +14677,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.doll = ribDoll(RIB.liveHero(), RIB.mat); RIB.scene.add(RIB.doll);
   };
   /* the saved hero plus the mood picked right now (the mood is not saved) */
-  RIB.liveHero = function () { var h = RIB.data.hero, ex = {}; if (RIB.mood && RIB.mood !== 'normal') ex.mood = RIB.mood; if (RIB.fly && !h.wings) ex.wings = 1; return Object.keys(ex).length ? Object.assign({}, h, ex) : h; };
+  RIB.liveHero = function () { var h = RIB.data.hero, ex = {}; if (RIB.chal) { var cshoe = { skate: 9, swim: 11 }[RIB.chal.type]; if (cshoe !== undefined) ex.shoes = cshoe; } if (RIB.mood && RIB.mood !== 'normal') ex.mood = RIB.mood; if (RIB.fly && !h.wings) ex.wings = 1; return Object.keys(ex).length ? Object.assign({}, h, ex) : h; };
   /* ----- the wardrobe ----- */
   RIB.openWard = function () {
     var p = RIB_PLACES[0], t = RIB.data.town, back = RIB.contest ? RIB.contest.c.id : null, inTown = t.area === 'town' && !back;
@@ -15104,15 +15108,30 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       RIB.doll.position.set(wx, gy + bob + (u.tail ? 3 : 0) + (t.area === 'sea' ? 22 + (REDUCE ? 0 : Math.sin(RIB.t * 2.2) * 3) : 0), wz); RIB.doll.rotation.y = t.face + (RIB.ward ? RIB.ward.spin : 0); if (u.legs.length) { u.legs[0].rotation.x = swing; u.legs[1].rotation.x = -swing; } u.arms[0].rotation.x = -swing * 0.8; u.arms[1].rotation.x = swing * 0.8; if (u.tail) u.tail.rotation.x = REDUCE ? 0 : Math.sin(RIB.t * (moved ? 8 : 2)) * (moved ? 0.22 : 0.06);
       if (RIB.ride) { var rd = RIB.ride, th = rd.th; RIB.doll.position.set(Ar.cx + rd.w.x + 44.5 * Math.sin(th), rd.w.h + 64 - 44.5 * Math.cos(th) - 11, Ar.cz + rd.w.z); RIB.doll.rotation.y = Math.PI / 2; RIB.doll.rotation.z = 0; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.4; wx = RIB.doll.position.x; }
       if (RIB.sit && !RIB.ride) { var sq = RIB.sit; if (sq.chair) { RIB.doll.position.set(Ar.cx + sq.chair.x, sq.chair.h + 19 - 11, Ar.cz + sq.chair.z); RIB.doll.rotation.y = sq.chair.r; wx = RIB.doll.position.x; wz = RIB.doll.position.z; } else RIB.doll.position.y = gy - 11; if (u.legs.length) { u.legs[0].rotation.x = -1.45; u.legs[1].rotation.x = -1.45; } u.arms[0].rotation.x = u.arms[1].rotation.x = -0.35; }
-      /* swimming: the doll lies face down on the water, kicks its legs and pulls with its arms (front crawl) */
-      if (RIB.chal && RIB.chal.type === 'swim' && RIB.chal.phase === 'go') {
-        var SD = RIB.doll; SD.rotation.order = 'YXZ'; RIB.swimTilt = Math.min(1.5, (RIB.swimTilt || 0) + (REDUCE ? 9 : dt * 5)); var sk = RIB.swimTilt / 1.5, sph = REDUCE ? 0 : RIB.t * (moved ? 7 : 2.5), sa = moved ? 0.45 : 0.18;
+      /* the challenge poses: swimming (face down, front crawl), skating (lean forward, push and glide) and racing (sprint, leaning in) */
+      var LG = u.legs.length ? u.legs : [{ rotation: {} }, { rotation: {} }], CH = RIB.chal, SD = RIB.doll, pz = CH && CH.phase !== 'done' ? CH.type : null;
+      if (pz === 'swim' && CH.phase === 'go') {
+        SD.rotation.order = 'YXZ'; RIB.swimTilt = Math.min(1.5, (RIB.swimTilt || 0) + (REDUCE ? 9 : dt * 5)); var sk = RIB.swimTilt / 1.5, sph = REDUCE ? 0 : RIB.t * (moved ? 7 : 2.5), sa = moved ? 0.45 : 0.18;
         SD.rotation.x = RIB.swimTilt; SD.rotation.y = t.face;
         SD.position.set(wx - Math.sin(t.face) * 28 * sk, 15 - 3 * sk + (REDUCE ? 0 : Math.sin(RIB.t * 3) * 0.8), wz - Math.cos(t.face) * 28 * sk);
         if (u.arms.length) { u.arms[0].rotation.x = -(Math.PI * 0.55 + Math.PI * sa * Math.sin(sph)) * sk; u.arms[1].rotation.x = -(Math.PI * 0.55 + Math.PI * sa * Math.sin(sph + Math.PI)) * sk; }
-        if (u.legs.length) { u.legs[0].rotation.x = Math.sin(sph * 2.2) * 0.4; u.legs[1].rotation.x = -Math.sin(sph * 2.2) * 0.4; }
+        { LG[0].rotation.x = Math.sin(sph * 2.2) * 0.4; LG[1].rotation.x = -Math.sin(sph * 2.2) * 0.4; }
         if (moved && !REDUCE && Math.random() < 0.12) RIB.sparkle(2);
-      } else if (RIB.doll.rotation.order === 'YXZ') { RIB.doll.rotation.order = 'XYZ'; RIB.doll.rotation.x = 0; RIB.swimTilt = 0; }
+      } else if (pz === 'race' || pz === 'skate') {
+        SD.rotation.order = 'YXZ'; var lw = pz === 'race' ? (CH.phase === 'go' ? 0.34 : 0.22) : 0.24; RIB.leanX = (RIB.leanX || 0) + (lw - (RIB.leanX || 0)) * (REDUCE ? 1 : Math.min(1, dt * 8)); SD.rotation.x = RIB.leanX; SD.rotation.y = t.face;
+        if (pz === 'race' && CH.phase === 'go') {
+          var rp = REDUCE ? 0 : RIB.t * 15; LG[0].rotation.x = Math.sin(rp) * 1.15; LG[1].rotation.x = -Math.sin(rp) * 1.15; u.arms[0].rotation.x = -Math.sin(rp) * 1.3; u.arms[1].rotation.x = Math.sin(rp) * 1.3; SD.position.y += Math.abs(Math.sin(rp)) * 3;
+        } else if (pz === 'skate' && CH.phase === 'go') {
+          var ssp = Math.hypot(CH.vx, CH.vz), ph = REDUCE ? 0 : RIB.t * 4.5;
+          if (CH.push) { LG[0].rotation.x = Math.sin(ph) * 0.55; LG[1].rotation.x = -Math.sin(ph) * 0.55; LG[0].rotation.z = Math.max(0, Math.sin(ph)) * 0.45; LG[1].rotation.z = -Math.max(0, -Math.sin(ph)) * 0.45; u.arms[0].rotation.x = -Math.sin(ph) * 0.5; u.arms[1].rotation.x = Math.sin(ph) * 0.5; u.arms[0].rotation.z = -0.45; u.arms[1].rotation.z = 0.45; }
+          else if (ssp > 20) { LG[0].rotation.x = -0.8; LG[0].rotation.z = 0; LG[1].rotation.x = 0.08; LG[1].rotation.z = 0; u.arms[0].rotation.x = -0.25; u.arms[1].rotation.x = -0.25; u.arms[0].rotation.z = -1; u.arms[1].rotation.z = 1; }
+          else { LG[0].rotation.x = LG[1].rotation.x = 0; LG[0].rotation.z = LG[1].rotation.z = 0; u.arms[0].rotation.z = u.arms[1].rotation.z = 0; }
+          if (ssp > 60 && !REDUCE && Math.random() < 0.15) RIB.sparkle(2);
+        }
+      } else if (SD.rotation.order === 'YXZ') {
+        SD.rotation.order = 'XYZ'; SD.rotation.x = 0; RIB.swimTilt = 0; RIB.leanX = 0;
+        [u.arms, u.legs].forEach(function (grp) { grp.forEach(function (lm) { lm.rotation.z = 0; }); });
+      }
       var bg = RIB.sizeMul || (RIB.big ? 1.6 : 1), hopY = 0;
       if (RIB.hop >= 0) { RIB.hop += dt / 0.62; if (RIB.hop >= 1) RIB.hop = -1; else { hopY = Math.sin(RIB.hop * Math.PI) * 34 * bg * (RIB.jumpMul || 1); RIB.doll.position.y += hopY; } }
       RIB.bigNow = (RIB.bigNow || 1) + (bg - (RIB.bigNow || 1)) * (REDUCE ? 1 : Math.min(1, dt * 8)); RIB.doll.scale.setScalar(RIB.bigNow);
@@ -15280,10 +15299,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   var RIB_CHALS = {
     skate: { n: 'Ice Skating', desc: 'Glide round the ice rink and collect all 10 stars before the time runs out. The ice is slippery, so plan your turns!', reward: 'Collect all 10 stars to win 3 stars.', time: 50 },
     swim: { n: 'Swimming', desc: 'Swim through all 8 floating rings in the pool before the time runs out. Swimming is a bit slower than walking.', reward: 'Swim through every ring to win 3 stars.', time: 55 },
-    race: { n: 'Race', desc: 'Race three rivals down the track! You run by yourself: steer left and right, and run over the glowing pads for a speed boost.', reward: 'Come first to win 3 stars, second for 2, third for 1.', time: 0 }
+    race: { n: 'Race', desc: 'Race three rivals once around the round track! You run by yourself: steer left and right, and run over the glowing pads for a speed boost.', reward: 'Come first to win 3 stars, second for 2, third for 1.', time: 0 }
   };
   /* all in the Challenge Arena: x and z are measured from the middle of that room */
-  var RIB_RINK = { x: -640, z: -150, r: 170 }, RIB_POOL = { x: 640, z: -150, hw: 160, hd: 85 }, RIB_TRACK = { x0: -520, x1: 520, z: 520, hw: 40 };
+  var RIB_RINK = { x: -640, z: -150, r: 170 }, RIB_POOL = { x: 640, z: -150, hw: 160, hd: 85 }, RIB_TRACK = { cx: 0, cz: 520, rin: 150, rout: 250, lanes: [170, 190, 210, 230], th0: Math.PI / 2 - 5.65, th1: Math.PI / 2 };
+  /* the race track is a circle: a point on it, and which way a runner faces going round (anticlockwise) */
+  function ribTrackPt(th, r) { return { x: RIB_TRACK.cx + r * Math.cos(th), z: RIB_TRACK.cz + r * Math.sin(th) }; }
+  function ribTrackFace(th) { return Math.atan2(-Math.sin(th), Math.cos(th)); }
   function ribClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   RIB.chalStart = function (type) {
     var C = RIB_CHALS[type], t = RIB.data.town, TH = THREE; if (!C || !RIB.on || !RIB.scene || RIB.chal || RIB.travelling || t.area !== 'arena') return;
@@ -15306,32 +15328,32 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         var rg = new TH.Mesh(new TH.TorusGeometry(8, 1.8, 8, 20), new TH.MeshBasicMaterial({ color: i % 2 ? '#ffd34e' : '#ff7eb6' })); rg.rotation.x = Math.PI / 2; rg.position.set(qx, 17, qz); ch.g.add(rg); ch.items.push({ x: qx, z: qz, m: rg, got: false });
       }
     } else {
-      var lanes = [-30, -10, 10, 30], mine = Math.floor(Math.random() * 4), ri = 0;
-      t.x = RIB_TRACK.x0 + 6; t.z = RIB_TRACK.z + lanes[mine]; t.face = Math.PI / 2; t.cam = Math.PI / 2;
-      lanes.forEach(function (lz, k) {
+      var T = RIB_TRACK, lanes = T.lanes, mine = Math.floor(Math.random() * 4), ri = 0;
+      ch.th = T.th0; ch.r = lanes[mine]; var sp0 = ribTrackPt(ch.th, ch.r); t.x = sp0.x; t.z = sp0.z; t.face = ribTrackFace(ch.th); t.cam = ch.th + Math.PI;
+      lanes.forEach(function (lr, k) {
         if (k === mine) return;
         var hr = ribRandomHero(); hr.body = 'normal'; var dl = ribDoll(hr, RIB.mat); ch.g.add(dl);
-        ch.rivals.push({ doll: dl, x: RIB_TRACK.x0 + 6, z: RIB_TRACK.z + lz, v: 98 + Math.random() * 24, k: ri++, fin: null });
+        ch.rivals.push({ doll: dl, th: T.th0, r: lr, w: (98 + Math.random() * 24) / 200, k: ri++, fin: null });
       });
       for (i = 0; i < 6; i++) {
         var pd = new TH.Group(), pc = new TH.Mesh(new TH.ConeGeometry(8, 14, 3), new TH.MeshBasicMaterial({ color: '#fff3a8' })); pc.rotation.z = -Math.PI / 2; pd.add(pc);
         var pg = new TH.Mesh(new TH.CircleGeometry(11, 20), new TH.MeshBasicMaterial({ color: '#ffb13d', transparent: true, opacity: 0.55 })); pg.rotation.x = -Math.PI / 2; pg.position.y = -0.2; pd.add(pg);
-        var pxx = RIB_TRACK.x0 + 150 + i * 140, pzz = RIB_TRACK.z + lanes[Math.floor(Math.random() * 4)]; pd.position.set(pxx, 2, pzz); ch.g.add(pd); ch.pads.push({ x: pxx, z: pzz, m: pd, cool: 0 });
+        var pth = T.th0 + 0.7 + i * 0.75, ppt = ribTrackPt(pth, lanes[Math.floor(Math.random() * 4)]); pd.position.set(ppt.x, 2, ppt.z); pd.rotation.y = -(pth + Math.PI / 2); ch.g.add(pd); ch.pads.push({ x: ppt.x, z: ppt.z, m: pd, cool: 0 });
       }
     }
-    RIB.chalHud();
+    RIB.dressDoll(); RIB.chalHud();
   };
   RIB.chalTick = function (dt, mx, mz) {
     var ch = RIB.chal, t = RIB.data.town, moved = false, C = RIB_CHALS[ch.type];
     if (ch.phase === 'count') {
       ch.cd -= dt; var n = Math.ceil(ch.cd); if (n !== ch.cn) { ch.cn = n; }
       if (ch.cd <= 0) ch.phase = 'go';
-      if (ch.type !== 'skate') t.cam = Math.PI / 2;
+      if (ch.type === 'race') t.cam = ch.th + Math.PI; else if (ch.type !== 'skate') t.cam = Math.PI / 2;
     } else if (ch.phase === 'go') {
       ch.t += dt;
       if (ch.type === 'skate') {
         ch.left -= dt;
-        ch.vx += mx * 320 * dt; ch.vz += mz * 320 * dt; var fr = Math.pow(0.5, dt); ch.vx *= fr; ch.vz *= fr;
+        ch.push = !!(mx || mz); ch.vx += mx * 320 * dt; ch.vz += mz * 320 * dt; var fr = Math.pow(0.5, dt); ch.vx *= fr; ch.vz *= fr;
         var sp = Math.hypot(ch.vx, ch.vz); if (sp > 170) { ch.vx *= 170 / sp; ch.vz *= 170 / sp; sp = 170; }
         var nx = t.x + ch.vx * dt, nz = t.z + ch.vz * dt, dx = nx - RIB_RINK.x, dz = nz - RIB_RINK.z, dd = Math.hypot(dx, dz), R = RIB_RINK.r - 8;
         if (dd > R) { var ux = dx / dd, uz = dz / dd, vn = ch.vx * ux + ch.vz * uz; if (vn > 0) { ch.vx -= 1.7 * vn * ux; ch.vz -= 1.7 * vn * uz; } nx = RIB_RINK.x + ux * R; nz = RIB_RINK.z + uz * R; }
@@ -15342,16 +15364,18 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         ch.left -= dt;
         if (mx || mz) { t.x = ribClamp(t.x + mx * 62 * dt, RIB_POOL.x - RIB_POOL.hw + 6, RIB_POOL.x + RIB_POOL.hw - 6); t.z = ribClamp(t.z + mz * 62 * dt, RIB_POOL.z - RIB_POOL.hd + 6, RIB_POOL.z + RIB_POOL.hd - 6); var wn = Math.atan2(mx, mz), dn = Math.atan2(Math.sin(wn - t.face), Math.cos(wn - t.face)); t.face += dn * Math.min(1, dt * 10); moved = true; }
       } else {
-        t.cam = Math.PI / 2; ch.boost -= dt;
+        var T = RIB_TRACK, lat = mx * Math.cos(t.cam) + mz * Math.sin(t.cam); ch.boost -= dt;
         var spd = 105 * (ch.boost > 0 ? 1.4 : 1);
-        t.x += spd * dt; t.z = ribClamp(t.z + ribClamp(mz, -1, 1) * 85 * dt, RIB_TRACK.z - RIB_TRACK.hw + 6, RIB_TRACK.z + RIB_TRACK.hw - 6); t.face = Math.atan2(1, ribClamp(mz, -1, 1) * 0.5); moved = true;
+        ch.r = ribClamp(ch.r + ribClamp(lat, -1, 1) * 70 * dt, T.lanes[0] - 10, T.lanes[3] + 10); ch.th += spd / ch.r * dt;
+        var pp = ribTrackPt(ch.th, ch.r); t.x = pp.x; t.z = pp.z; t.face = ribTrackFace(ch.th); t.cam = ch.th + Math.PI; moved = true;
         ch.pads.forEach(function (pd) { pd.cool -= dt; if (pd.cool <= 0 && Math.hypot(t.x - pd.x, t.z - pd.z) < 12) { pd.cool = 0.8; ch.boost = 1.1; RIB.sparkle(10); } pd.m.scale.setScalar(1 + (REDUCE ? 0 : 0.15 * Math.sin(RIB.t * 6 + pd.x))); });
         ch.rivals.forEach(function (r) {
-          if (r.fin === null) { r.x += r.v * (1 + (REDUCE ? 0 : 0.07 * Math.sin(RIB.t * 2 + r.k * 2))) * dt; if (r.x >= RIB_TRACK.x1) { r.fin = ch.t; r.x = RIB_TRACK.x1; } }
-          var rd = r.doll; rd.position.set(r.x, 0, r.z); rd.rotation.y = Math.PI / 2; var sw = r.fin === null ? Math.sin(RIB.t * 11 + r.k) * 0.6 : 0, u2 = rd.userData; if (u2.legs.length) { u2.legs[0].rotation.x = sw; u2.legs[1].rotation.x = -sw; } u2.arms[0].rotation.x = -sw * 0.8; u2.arms[1].rotation.x = sw * 0.8;
+          if (r.fin === null) { r.th += r.w * (1 + (REDUCE ? 0 : 0.07 * Math.sin(RIB.t * 2 + r.k * 2))) * dt; if (r.th >= T.th1) { r.fin = ch.t; r.th = T.th1; } }
+          var rp = ribTrackPt(r.th, r.r), rd = r.doll; rd.position.set(rp.x, 0, rp.z); rd.rotation.order = 'YXZ'; rd.rotation.y = ribTrackFace(r.th); rd.rotation.x = r.fin === null ? 0.34 : 0;
+          var rs = r.fin === null ? Math.sin(RIB.t * 15 + r.k) * 1.1 : 0, u2 = rd.userData; if (u2.legs.length) { u2.legs[0].rotation.x = rs; u2.legs[1].rotation.x = -rs; } u2.arms[0].rotation.x = -rs * 1.2; u2.arms[1].rotation.x = rs * 1.2;
         });
-        if (t.x >= RIB_TRACK.x1) { t.x = RIB_TRACK.x1; RIB.chalEnd(true, 1 + ch.rivals.filter(function (r) { return r.fin !== null; }).length); }
-        else ch.place = 1 + ch.rivals.filter(function (r) { return r.x > t.x; }).length;
+        if (ch.th >= T.th1) { RIB.chalEnd(true, 1 + ch.rivals.filter(function (r) { return r.fin !== null; }).length); }
+        else ch.place = 1 + ch.rivals.filter(function (r) { return r.th > ch.th; }).length;
       }
       if (ch.type !== 'race') {
         ch.items.forEach(function (q) { if (!q.got && Math.hypot(t.x - q.x, t.z - q.z) < (ch.type === 'swim' ? 13 : 14)) { q.got = true; q.m.visible = false; ch.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } } });
@@ -15387,7 +15411,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.chalClear = function () {
     var ch = RIB.chal; if (!ch) return;
     if (RIB.scene && ch.g) { RIB.scene.remove(ch.g); ch.g.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); }
-    var el = $('#ribChal'); if (el && el.parentNode) el.parentNode.removeChild(el); RIB.chal = null;
+    var el = $('#ribChal'); if (el && el.parentNode) el.parentNode.removeChild(el); RIB.chal = null; RIB.dressDoll();
   };
   RIB.chalStop = function () {
     var ch = RIB.chal; if (!ch) return; var id = ch.type === 'skate' ? 'rink' : ch.type === 'swim' ? 'pool' : 'track', pl = ribPlaces().filter(function (q) { return q.id === id; })[0], t = RIB.data.town;
