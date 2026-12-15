@@ -456,3 +456,12 @@ The big windmill out in town now has a wooden door with a "Walk in the door!" si
 ## Real singing on the Concert Stage
 
 Singing no longer sounds like reading a poem. Each line of the words is split into syllables and every syllable is sung on a note of the song's own tune, as a vowel with a little vibrato, along with the backing music. The words still show on the big screen. The "Voice" button turns the singing on or off, and Take a bow stops it straight away. If the music is off, the old spoken voice is used instead.
+
+## Wardrobe, colors, codes, songs and daily challenges (Ribbon's Dress Up)
+
+- **New wardrobe things:** bracelets (beads, gold bangles, charms, friendship bands, diamonds, in any color), 8 more shoes (sandals, ballet shoes, rain boots, ice skates, roller skates, flippers, sparkle sneakers, rainbow boots), many more eye, hair, top and bottom colors, and a **Season special** hat that changes every season (snowflake crown, Santa hat, blossom wreath, sun hat, leaf crown), always in the season's colors.
+- **Colors:** black, white, red, orange, yellow, green, blue, dark blue, purple, pink, gold and silver, plus three magical shades: **sparkles** (twinkles), **rainbow** (cycles through every color) and **magical** (slowly shifts between pastel shades).
+- **No more New! tab:** the crown, wings, wand and glow moved into Jewels, Clothes, Shoes & bag and Face. Anything new shows a pink NEW tag for a week after you first see it, then it becomes an old favorite. Each season brings a new season special.
+- **Codes book:** it only writes down codes you have found. Codes you do not know yet show as `? ? ?` with a small riddle, so not every kid knows every code. The top says how many you know.
+- **New songs:** *Magic in the Air* and *Secrets* (with words you can sing on the Concert Stage).
+- **Daily challenges** (west of the town center, each also has a button on the left): **Ice Rink** (slippery skating, collect 10 stars in 45 seconds), **Swimming Pool** (swim through 8 rings in 40 seconds) and **Race Track** (race three rivals; steer and hit the glowing pads). Each pays stars once a day (3 stars, or 3/2/1 for first, second and third in the race). Do all three in a day for 4 bonus stars. You can always play again for fun.
