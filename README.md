@@ -504,3 +504,6 @@ Nothing is resting for the day any more: **all 20 games are open all the time**.
 
 ### Look up and down (Ribbon's Dress Up)
 The view can now tip up to see the sky and down to see the land. **Drag up or down** on the world to tip the view (drag down to look up at the sky, drag up to look at the ground). There are no buttons for it. Dragging left and right still spins the view round. It works in the town and in all the rooms.
+
+### Drive vehicles (Ribbon's Dress Up)
+A **Drive** button sits next to Skate. Tap it in the town and pick a vehicle: **Car** (fast and zippy), **Bus** (open-top tour bus), **Bike** (the doll pedals), **Tractor** (slow and chunky) or **Fire truck** (with a ladder and a siren light). The doll sits in it with her hands on the wheel. **Up** goes forward, **down** brakes and then backs up, **left and right** steer, and the wheels spin. The camera swings round behind you as you go. Buildings, steep steps and the edge of the town stop you. The button turns into **Get out**; Fly, Skate and Sit also get you out. Place cards and doors stay quiet while you drive. It works in the town only, not inside the rooms.
