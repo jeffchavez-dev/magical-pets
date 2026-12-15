@@ -481,3 +481,9 @@ The Challenge Arena now has six daily challenges (3 stars each, once a day): Ice
 ### Four more: ten daily challenges
 
 There are now **ten** daily challenges in the Challenge Arena. New: **Star Rain** (catch 12 falling stars, shadows show where they land), **Bunny Chase** (catch the running bunny 4 times), **Hot Floor** (get off the tiles that flash orange and turn red, 3 hearts, 30 seconds) and **Color Rush** (run to the pad of the color shown, 8 times). Each pays 3 stars once a day. Doing all ten in one day gives 8 bonus stars.
+
+### A new twist every day, and four more games
+
+Every challenge changes every day. Each day, each one is a **Chill day** (easier: more time, fewer things to find, 2 stars), a **Classic day** (3 stars) or a **Champion day** (harder: less time, more to do, faster rivals, 5 stars). The twists are picked from the date. The place cards and the challenge bar show today's twist and the numbers.
+
+Four more games in the Challenge Arena make fourteen: **Peek-a-Pet** (touch the pets that pop out of holes before they hide), **Treasure Hunt** (find buried treasure with hot and cold hints), **Follow the Leader** (stay close to a friend to fill the Together bar) and **Fruit Catch** (catch the yummy fruit, dodge the rotten purple ones, 3 hearts). Doing all fourteen in one day gives 10 bonus stars.

@@ -13038,7 +13038,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (a === 'lobby') return [{ id: 'vip', n: 'VIP Desk', fx: 0, fz: -95, col: '#b388ff' }, { id: 'lobbyexit', n: 'Door to town', fx: 0, fz: 200, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'myhouse') return [{ id: 'house', n: 'My House door', fx: 0, fz: -140, col: '#ff9b3d' }, { id: 'houseexit', n: 'Door to town', fx: 0, fz: 185, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'backstage') return [{ id: 'backmirror', n: 'Dressing mirrors', fx: -120, fz: -100, col: '#ff7eb6' }, { id: 'backdoor', n: 'Stage door', fx: 0, fz: -190, col: '#ffd34e' }, { id: 'backexit', n: 'Back door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
-    if (a === 'arena') return [{ id: 'rink', n: 'Ice Rink', x: RIB_RINK.x, z: RIB_RINK.z, fx: RIB_RINK.x + RIB_RINK.r + 90, fz: RIB_RINK.z, col: '#7fd8ff' }, { id: 'pool', n: 'Swimming Pool', x: RIB_POOL.x, z: RIB_POOL.z, fx: RIB_POOL.x - RIB_POOL.hw - 80, fz: RIB_POOL.z, col: '#4fb3ec' }, { id: 'track', n: 'Race Track', x: RIB_TRACK.cx, z: RIB_TRACK.cz, fx: RIB_TRACK.cx, fz: RIB_TRACK.cz + RIB_TRACK.rout + 70, col: '#ff9b3d' }, { id: 'balloons', n: 'Balloon Field', x: RIB_BALLOONS.x, z: RIB_BALLOONS.z, fx: RIB_BALLOONS.x, fz: RIB_BALLOONS.z + RIB_BALLOONS.hd + 90, col: '#ff4f9a' }, { id: 'slalom', n: 'Slalom Course', x: RIB_SLALOM.x, z: RIB_SLALOM.z, fx: RIB_SLALOM.x, fz: RIB_SLALOM.z + RIB_SLALOM.hd + 90, col: '#4fb3ec' }, { id: 'dodge', n: 'Dodge Court', x: RIB_DODGE.x, z: RIB_DODGE.z, fx: RIB_DODGE.x, fz: RIB_DODGE.z + RIB_DODGE.hd + 90, col: '#ff4d6d' }, { id: 'starfield', n: 'Star Rain Field', x: RIB_ROW2.starrain, z: RIB_ROW2Z, fx: RIB_ROW2.starrain, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#ffe36b' }, { id: 'bunnyfield', n: 'Bunny Meadow', x: RIB_ROW2.bunny, z: RIB_ROW2Z, fx: RIB_ROW2.bunny, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#8ed17a' }, { id: 'hotfloor', n: 'Hot Floor', x: RIB_ROW2.hotfloor, z: RIB_ROW2Z, fx: RIB_ROW2.hotfloor, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#ff7a3d' }, { id: 'colorpads', n: 'Color Pads', x: RIB_ROW2.colors, z: RIB_ROW2Z, fx: RIB_ROW2.colors, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#b06bff' }, { id: 'arenaexit', n: 'Door to town', fx: 0, fz: 1330, col: '#ffd34e' }];
+    if (a === 'arena') return [{ id: 'rink', n: 'Ice Rink', x: RIB_RINK.x, z: RIB_RINK.z, fx: RIB_RINK.x + RIB_RINK.r + 90, fz: RIB_RINK.z, col: '#7fd8ff' }, { id: 'pool', n: 'Swimming Pool', x: RIB_POOL.x, z: RIB_POOL.z, fx: RIB_POOL.x - RIB_POOL.hw - 80, fz: RIB_POOL.z, col: '#4fb3ec' }, { id: 'track', n: 'Race Track', x: RIB_TRACK.cx, z: RIB_TRACK.cz, fx: RIB_TRACK.cx, fz: RIB_TRACK.cz + RIB_TRACK.rout + 70, col: '#ff9b3d' }, { id: 'balloons', n: 'Balloon Field', x: RIB_BALLOONS.x, z: RIB_BALLOONS.z, fx: RIB_BALLOONS.x, fz: RIB_BALLOONS.z + RIB_BALLOONS.hd + 90, col: '#ff4f9a' }, { id: 'slalom', n: 'Slalom Course', x: RIB_SLALOM.x, z: RIB_SLALOM.z, fx: RIB_SLALOM.x, fz: RIB_SLALOM.z + RIB_SLALOM.hd + 90, col: '#4fb3ec' }, { id: 'dodge', n: 'Dodge Court', x: RIB_DODGE.x, z: RIB_DODGE.z, fx: RIB_DODGE.x, fz: RIB_DODGE.z + RIB_DODGE.hd + 90, col: '#ff4d6d' }, { id: 'starfield', n: 'Star Rain Field', x: RIB_ROW2.starrain, z: RIB_ROW2Z, fx: RIB_ROW2.starrain, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#ffe36b' }, { id: 'bunnyfield', n: 'Bunny Meadow', x: RIB_ROW2.bunny, z: RIB_ROW2Z, fx: RIB_ROW2.bunny, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#8ed17a' }, { id: 'hotfloor', n: 'Hot Floor', x: RIB_ROW2.hotfloor, z: RIB_ROW2Z, fx: RIB_ROW2.hotfloor, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#ff7a3d' }, { id: 'colorpads', n: 'Color Pads', x: RIB_ROW2.colors, z: RIB_ROW2Z, fx: RIB_ROW2.colors, fz: RIB_ROW2Z - RIB_ROW2HD - 60, col: '#b06bff' }, { id: 'peekfield', n: 'Peek-a-Pet Patch', x: RIB_FPOS.peek[0], z: RIB_FPOS.peek[1], fx: RIB_FPOS.peek[0] + RIB_ROW2HW + 70, fz: RIB_FPOS.peek[1], col: '#ff7eb6' }, { id: 'treasurefield', n: 'Treasure Beach', x: RIB_FPOS.treasure[0], z: RIB_FPOS.treasure[1], fx: RIB_FPOS.treasure[0] + RIB_ROW2HW + 70, fz: RIB_FPOS.treasure[1], col: '#ffb13d' }, { id: 'followfield', n: 'Follow the Leader Lawn', x: RIB_FPOS.follow[0], z: RIB_FPOS.follow[1], fx: RIB_FPOS.follow[0] - RIB_ROW2HW - 70, fz: RIB_FPOS.follow[1], col: '#b06bff' }, { id: 'fruitfield', n: 'Fruit Orchard', x: RIB_FPOS.fruit[0], z: RIB_FPOS.fruit[1], fx: RIB_FPOS.fruit[0] - RIB_ROW2HW - 70, fz: RIB_FPOS.fruit[1], col: '#ff4d4d' }, { id: 'arenaexit', n: 'Door to town', fx: 0, fz: 1330, col: '#ffd34e' }];
     if (a === 'windmill') return [{ id: 'windmillexit', n: 'Door to town', fx: 0, fz: 220, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'hallroom') return [{ id: 'hall', n: 'Star Hall', fx: 0, fz: -120, col: '#c9a0ff' }, { id: 'hallexit', n: 'Door to town', fx: 0, fz: 235, col: '#ffd34e' }].concat(ribTopSpots(a));
     if (a === 'vip') return [{ id: 'viplounge', n: 'Sky Lounge closet', fx: -385, fz: -300, col: '#ff7eb6' }, { id: 'vipgift', n: 'VIP gift', fx: -275, fz: -340, col: '#ffd34e' }, { id: 'vipzip', n: 'VIP zip line', fx: -300, fz: -262, col: '#ff4f9a', zip: 'vipzip' }, { id: 'tele', n: 'Teleport circle', fx: 0, fz: 0, col: '#7fe8ff' }, { id: 'vipspa', n: 'Spa corner', fx: -70, fz: -40, col: '#9fe8c8' }, { id: 'vipcloset', n: 'VIP closet', fx: 70, fz: -40, col: '#ffd34e' }];
@@ -13090,7 +13090,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     else if (p.id === 'deckhopfin') c.innerHTML = head + '<p>You made it across the Cloud Hop Course!</p>' + (d.deckHopDay === ribToday() ? '<p>Today\'s stars are taken. Come back tomorrow!</p>' + btn('ribclose', 'Okay') : btn('ribhopwin', 'Claim 3 stars') + later);
     else if (RIB_CHAL_IDS.indexOf(p.id) >= 0) {
       var ck = Object.keys(RIB_CHAL_PLACE).filter(function (k) { return RIB_CHAL_PLACE[k] === p.id; })[0], CC = RIB_CHALS[ck], dn = d.chalDay[ck] === ribToday(), cnt = RIB_CHAL_LIST.filter(function (k) { return d.chalDay[k] === ribToday(); }).length;
-      c.innerHTML = head + '<p>' + esc(CC.desc) + '</p><p><b>Daily challenge:</b> ' + (dn ? 'done today! Come back tomorrow for more stars. You can still play for fun.' : esc(CC.reward)) + '</p><p>Challenges done today: ' + cnt + ' of 10. Do all ten for 8 bonus stars!</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
+      c.innerHTML = head + '<p>' + esc(CC.desc) + '</p><p><b>Today\'s challenge</b> (a new twist every day)<br>' + ribChalToday(ck) + '</p><p>' + (dn ? 'Done today! Come back tomorrow for a new twist. You can still play for fun.' : '') + '</p><p>Challenges done today: ' + cnt + ' of ' + RIB_CHAL_LIST.length + '. Do them all for 10 bonus stars!</p>' + btn('ribchal', dn ? 'Play again' : 'Start the challenge', ' data-t="' + ck + '"') + later;
     }
     else if (p.id === 'warddash') c.innerHTML = head + '<p>The Dress Dash! Hop from block to block with Jump, all the way to the golden finish block.</p>' + btn('ribclose', 'Okay');
     else if (p.id === 'concert') {
@@ -13652,8 +13652,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         for (ak = 0; ak < 16; ak++) { var pa = ak / 16 * 6.283, pr = A.r - 40; cyl(9, 10, 300, '#fff8e6', Math.cos(pa) * pr, 150, Math.sin(pa) * pr, 14); cyl(13, 13, 8, '#ffd34e', Math.cos(pa) * pr, 304, Math.sin(pa) * pr, 14); box(36, 120, 3, ak % 2 ? '#ff9b3d' : '#4fb3ec', Math.cos(pa) * (pr - 16), 220, Math.sin(pa) * (pr - 16)).rotation.y = -pa + Math.PI / 2; }
         box(60, 80, 3, '#ff9b3d', 0, 40, A.r - 12);
         var BF = RIB_BALLOONS, SF = RIB_SLALOM, DF = RIB_DODGE;
-        [['starrain', '#243a7a', '#ffe36b'], ['bunny', '#8ed17a', '#ff9b3d'], ['hotfloor', '#c8dff5', '#ffd34e'], ['colors', '#fff3d6', '#b06bff']].forEach(function (f2) {
-          var fb = { x: RIB_ROW2[f2[0]], z: RIB_ROW2Z }; box(RIB_ROW2HW * 2 + 20, 1, RIB_ROW2HD * 2 + 20, f2[1], fb.x, 0.5, fb.z);
+        [['starrain', '#243a7a', '#ffe36b'], ['bunny', '#8ed17a', '#ff9b3d'], ['hotfloor', '#c8dff5', '#ffd34e'], ['colors', '#fff3d6', '#b06bff'], ['peek', '#c98f5a', '#ffd34e'], ['treasure', '#f2d9a0', '#ff9b3d'], ['follow', '#ffd1e8', '#b06bff'], ['fruit', '#cfeab0', '#ff4d4d']].forEach(function (f2) {
+          var fb = ribBox2(f2[0]); box(RIB_ROW2HW * 2 + 20, 1, RIB_ROW2HD * 2 + 20, f2[1], fb.x, 0.5, fb.z);
           [-1, 1].forEach(function (qx) { [-1, 1].forEach(function (qz) { cyl(2, 2, 40, '#ffffff', fb.x + qx * (RIB_ROW2HW + 6), 20, fb.z + qz * (RIB_ROW2HD + 6), 6); ball(7, f2[2], fb.x + qx * (RIB_ROW2HW + 6), 44, fb.z + qz * (RIB_ROW2HD + 6)); }); });
           for (var fk = 0; fk < 8; fk++) box(24, 1.6, 6, fk % 2 ? f2[2] : '#2a2447', fb.x - RIB_ROW2HW + 20 + fk * 42, 1, fb.z + RIB_ROW2HD + 12);
         });
@@ -15313,21 +15313,41 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribsingvoice = function () { RIB.singVoice = RIB.singVoice === false; RIB.card(ribPlaces().filter(function (q) { return q.id === 'concert'; })[0]); };
   /* ---------- daily challenges: ice skating, swimming and a race. Each one pays stars once a day. ---------- */
   var RIB_CHALS = {
-    skate: { n: 'Ice Skating', desc: 'Glide round the ice rink and collect all 10 stars before the time runs out. The ice is slippery, so plan your turns!', reward: 'Collect all 10 stars to win 3 stars.', time: 50 },
-    swim: { n: 'Swimming', desc: 'Swim through all 8 floating rings in the pool before the time runs out. Swimming is a bit slower than walking.', reward: 'Swim through every ring to win 3 stars.', time: 55 },
-    balloon: { n: 'Balloon Pop', desc: 'Run round the big balloon field and pop all 12 balloons by touching them before the time runs out.', reward: 'Pop all 12 balloons to win 3 stars.', time: 35 },
-    slalom: { n: 'Slalom', desc: 'Weave through the gates in order, left, right, left, right. The next gate glows gold. Reach all 10 before the time runs out!', reward: 'Run through all 10 gates to win 3 stars.', time: 30 },
-    dodge: { n: 'Dodge the Balls', desc: 'Big bouncy balls are flying round the court! Keep out of their way for 30 seconds. You have 3 hearts.', reward: 'Last 30 seconds with a heart left to win 3 stars.', time: 30 },
-    starrain: { n: 'Star Rain', desc: 'Stars are falling from the sky! Run underneath them and catch 12 before they land. A shadow shows where each star will fall.', reward: 'Catch 12 stars to win 3 stars.', time: 35 },
-    bunny: { n: 'Bunny Chase', desc: 'A speedy bunny hops about the meadow and runs away from you. Chase it and catch it 4 times!', reward: 'Catch the bunny 4 times to win 3 stars.', time: 40 },
+    skate: { n: 'Ice Skating', desc: 'Glide round the ice rink and collect all the stars before the time runs out. The ice is slippery, so plan your turns!', reward: 'Collect all 10 stars to win 3 stars.', time: 50 },
+    swim: { n: 'Swimming', desc: 'Swim through all the floating rings in the pool before the time runs out. Swimming is a bit slower than walking.', reward: 'Swim through every ring to win 3 stars.', time: 55 },
+    balloon: { n: 'Balloon Pop', desc: 'Run round the big balloon field and pop all the balloons by touching them before the time runs out.', reward: 'Pop all 12 balloons to win 3 stars.', time: 35 },
+    slalom: { n: 'Slalom', desc: 'Weave through the gates in order, left, right, left, right. The next gate glows gold. Reach every gate before the time runs out!', reward: 'Run through all 10 gates to win 3 stars.', time: 30 },
+    dodge: { n: 'Dodge the Balls', desc: 'Big bouncy balls are flying round the court! Keep out of their way until the time runs out. You have 3 hearts.', reward: 'Last 30 seconds with a heart left to win 3 stars.', time: 30 },
+    starrain: { n: 'Star Rain', desc: 'Stars are falling from the sky! Run underneath them and catch them before they land. A shadow shows where each star will fall.', reward: 'Catch 12 stars to win 3 stars.', time: 35 },
+    bunny: { n: 'Bunny Chase', desc: 'A speedy bunny hops about the meadow and runs away from you. Chase it and catch it again and again!', reward: 'Catch the bunny 4 times to win 3 stars.', time: 40 },
     hotfloor: { n: 'Hot Floor', desc: 'The floor tiles flash orange, then turn red and burn! Step off the tiles that flash. You have 3 hearts.', reward: 'Last 30 seconds with a heart left to win 3 stars.', time: 30 },
-    colors: { n: 'Color Rush', desc: 'The game shouts a color. Run to the pad of that color as fast as you can! Do it 8 times.', reward: 'Reach 8 right pads to win 3 stars.', time: 40 },
+    colors: { n: 'Color Rush', desc: 'The game shouts a color. Run to the pad of that color as fast as you can!', reward: 'Reach 8 right pads to win 3 stars.', time: 40 },
+    peek: { n: 'Peek-a-Pet', desc: 'Little pets pop out of their holes for a moment! Run up and touch each one before it hides again.', reward: '', time: 30 },
+    treasure: { n: 'Treasure Hunt', desc: 'Treasure is buried somewhere in the sand! The game tells you if you are cold, warm, hot or burning hot. Find the treasure!', reward: '', time: 40 },
+    follow: { n: 'Follow the Leader', desc: 'A friend is wandering round the lawn. Stay close behind to fill up the Together bar. If you fall behind, it drains!', reward: '', time: 35 },
+    fruit: { n: 'Fruit Catch', desc: 'Fruit is dropping from the trees! Catch the yummy red, orange, green and pink fruit, but dodge the rotten purple ones. You have 3 hearts.', reward: '', time: 40 },
     race: { n: 'Race', desc: 'Race three rivals once around the round track! You run by yourself: steer left and right, and run over the glowing pads for a speed boost.', reward: 'Come first to win 3 stars, second for 2, third for 1.', time: 0 }
   };
   /* all in the Challenge Arena: x and z are measured from the middle of that room */
-  var RIB_CHAL_PLACE = { skate: 'rink', swim: 'pool', race: 'track', balloon: 'balloons', slalom: 'slalom', dodge: 'dodge', starrain: 'starfield', bunny: 'bunnyfield', hotfloor: 'hotfloor', colors: 'colorpads' }, RIB_CHAL_LIST = Object.keys(RIB_CHAL_PLACE), RIB_CHAL_IDS = RIB_CHAL_LIST.map(function (k) { return RIB_CHAL_PLACE[k]; });
+  /* every day each challenge gets a new twist, picked from the date: a chill day (easier, 2 stars), a classic day (3 stars) or a champion day (harder, 5 stars) */
+  var RIB_TWISTS = [{ n: 'Chill day', tm: 1.3, nm: 0.75, st: -1, rv: 0.9 }, { n: 'Classic day', tm: 1, nm: 1, st: 0, rv: 1 }, { n: 'Champion day', tm: 0.8, nm: 1.25, st: 2, rv: 1.1 }];
+  var RIB_CHAL_BASE = { skate: 10, swim: 8, balloon: 12, slalom: 10, starrain: 12, bunny: 4, colors: 8, peek: 10, treasure: 3, fruit: 12 };
+  function ribChalCfg(type) {
+    var h = 0, k = ribToday() + type, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+    var tw = RIB_TWISTS[h % 3], C = RIB_CHALS[type], surv = type === 'dodge' || type === 'hotfloor', base = RIB_CHAL_BASE[type];
+    return { tw: tw, time: type === 'race' ? 0 : Math.round(surv ? C.time / tw.tm : C.time * tw.tm), n: base ? Math.max(2, Math.round(base * tw.nm)) : 0, stars: 3 + tw.st, rv: tw.rv };
+  }
+  function ribChalToday(type) {
+    var c = ribChalCfg(type), bits = [];
+    if (c.n) bits.push(({ skate: c.n + ' stars to collect', swim: c.n + ' rings', balloon: c.n + ' balloons', slalom: c.n + ' gates', starrain: 'catch ' + c.n + ' stars', bunny: 'catch the bunny ' + c.n + ' times', colors: c.n + ' pads', peek: c.n + ' pets', treasure: c.n + ' treasures', fruit: 'catch ' + c.n + ' fruits' })[type]);
+    if (c.time) bits.push(c.time + ' seconds');
+    if (type === 'race') bits.push('rivals ' + (c.rv < 1 ? 'a bit slower' : c.rv > 1 ? 'faster' : 'normal speed'));
+    return '<b>' + c.tw.n + ':</b> ' + bits.join(', ') + '. ' + (type === 'race' ? 'First place wins ' + c.stars + ' stars!' : 'Win ' + c.stars + ' stars!');
+  }
+  var RIB_CHAL_PLACE = { skate: 'rink', swim: 'pool', race: 'track', balloon: 'balloons', slalom: 'slalom', dodge: 'dodge', starrain: 'starfield', bunny: 'bunnyfield', hotfloor: 'hotfloor', colors: 'colorpads', peek: 'peekfield', treasure: 'treasurefield', follow: 'followfield', fruit: 'fruitfield' }, RIB_CHAL_LIST = Object.keys(RIB_CHAL_PLACE), RIB_CHAL_IDS = RIB_CHAL_LIST.map(function (k) { return RIB_CHAL_PLACE[k]; });
   var RIB_ROW2 = { starrain: -570, bunny: -190, hotfloor: 190, colors: 570 }, RIB_ROW2Z = -1030, RIB_ROW2HW = 170, RIB_ROW2HD = 100, RIB_COLORS = [['Red', '#ff4d4d'], ['Blue', '#3d8bff'], ['Green', '#3fcf6b'], ['Yellow', '#ffd34e']];
-  function ribBox2(k) { return { x: RIB_ROW2[k], z: RIB_ROW2Z, hw: RIB_ROW2HW, hd: RIB_ROW2HD }; }
+  var RIB_FPOS = { peek: [-700, 330], treasure: [-700, 640], follow: [700, 330], fruit: [700, 640] };
+  function ribBox2(k) { return RIB_FPOS[k] ? { x: RIB_FPOS[k][0], z: RIB_FPOS[k][1], hw: RIB_ROW2HW, hd: RIB_ROW2HD } : { x: RIB_ROW2[k], z: RIB_ROW2Z, hw: RIB_ROW2HW, hd: RIB_ROW2HD }; }
   var RIB_BALLOONS = { x: -560, z: -700, hw: 220, hd: 160 }, RIB_SLALOM = { x: 0, z: -700, hw: 330, hd: 100 }, RIB_DODGE = { x: 700, z: -700, hw: 170, hd: 170 };
   var RIB_RINK = { x: -640, z: -150, r: 170 }, RIB_POOL = { x: 640, z: -150, hw: 160, hd: 85 }, RIB_TRACK = { cx: 0, cz: 520, rin: 150, rout: 250, lanes: [170, 190, 210, 230], th0: Math.PI / 2 - 5.65, th1: Math.PI / 2 };
   /* the race track is a circle: a point on it, and which way a runner faces going round (anticlockwise) */
@@ -15338,25 +15358,26 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var C = RIB_CHALS[type], t = RIB.data.town, TH = THREE; if (!C || !RIB.on || !RIB.scene || RIB.chal || RIB.travelling || t.area !== 'arena') return;
     if (RIB.fly || RIB.zip || RIB.slide || RIB.ride || RIB.sit || (RIB.gy || 0) > 5 || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.sing) { RIB.toast('Stand on the ground first, then start.', 2200); return; }
     RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.snap = true;
-    var ch = RIB.chal = { type: type, phase: 'count', cd: 3.4, cn: 4, t: 0, got: 0, left: C.time, vx: 0, vz: 0, boost: 0, items: [], rivals: [], pads: [], g: new TH.Group(), hud: 0, hudS: '', msg: '', result: '' }, i;
+    var ch = RIB.chal = { type: type, phase: 'count', cd: 3.4, cn: 4, t: 0, got: 0, left: C.time, vx: 0, vz: 0, boost: 0, items: [], rivals: [], pads: [], g: new TH.Group(), hud: 0, hudS: '', msg: '', result: '' }, i, CF;
+    CF = ch.cfg = ribChalCfg(type); ch.left = CF.time;
     ch.g.position.set(RIB_ROOMS.arena.cx, 0, RIB_ROOMS.arena.cz); RIB.scene.add(ch.g); RIB.quiet = RIB_CHAL_PLACE[type];
     if (type === 'skate') {
       t.x = RIB_RINK.x - (RIB_RINK.r - 40); t.z = RIB_RINK.z; t.face = Math.PI / 2; t.cam = Math.PI / 2;
-      for (i = 0; i < 10; i++) {
+      for (i = 0; i < CF.n; i++) {
         var px, pz, ok, tries = 0;
         do { var a = Math.random() * 6.283, rr = 20 + Math.random() * (RIB_RINK.r - 50); px = RIB_RINK.x + Math.cos(a) * rr; pz = RIB_RINK.z + Math.sin(a) * rr; ok = ch.items.every(function (q) { return Math.hypot(q.x - px, q.z - pz) > 26; }); tries++; } while (!ok && tries < 40);
         var star = new TH.Mesh(new TH.OctahedronGeometry(7), new TH.MeshBasicMaterial({ color: '#ffe36b' })); star.scale.z = 0.5; star.position.set(px, 13, pz); ch.g.add(star); ch.items.push({ x: px, z: pz, m: star, got: false });
       }
     } else if (type === 'swim') {
       t.x = RIB_POOL.x - (RIB_POOL.hw - 16); t.z = RIB_POOL.z; t.face = Math.PI / 2; t.cam = Math.PI / 2;
-      for (i = 0; i < 8; i++) {
+      for (i = 0; i < CF.n; i++) {
         var qx, qz, ok2, tr2 = 0;
         do { qx = RIB_POOL.x + (Math.random() * 2 - 1) * (RIB_POOL.hw - 20); qz = RIB_POOL.z + (Math.random() * 2 - 1) * (RIB_POOL.hd - 14); ok2 = ch.items.every(function (q) { return Math.hypot(q.x - qx, q.z - qz) > 30; }); tr2++; } while (!ok2 && tr2 < 40);
         var rg = new TH.Mesh(new TH.TorusGeometry(8, 1.8, 8, 20), new TH.MeshBasicMaterial({ color: i % 2 ? '#ffd34e' : '#ff7eb6' })); rg.rotation.x = Math.PI / 2; rg.position.set(qx, 17, qz); ch.g.add(rg); ch.items.push({ x: qx, z: qz, m: rg, got: false });
       }
     } else if (type === 'balloon') {
       var BF = ch.box = RIB_BALLOONS; t.x = BF.x - BF.hw + 30; t.z = BF.z; t.face = Math.PI / 2; t.cam = Math.PI / 2; var bcols = ['#ff4f9a', '#ffd34e', '#4fb3ec', '#8ed17a', '#b06bff', '#ff9b3d'];
-      for (i = 0; i < 12; i++) {
+      for (i = 0; i < CF.n; i++) {
         var bx, bz, bok, btr = 0;
         do { bx = BF.x + (Math.random() * 2 - 1) * (BF.hw - 24); bz = BF.z + (Math.random() * 2 - 1) * (BF.hd - 24); bok = ch.items.every(function (q) { return Math.hypot(q.x - bx, q.z - bz) > 50; }) && Math.hypot(bx - t.x, bz - t.z) > 60; btr++; } while (!bok && btr < 60);
         var bg2 = new TH.Group(), bb = new TH.Mesh(new TH.SphereGeometry(9, 14, 12), new TH.MeshBasicMaterial({ color: bcols[i % 6] })); bb.scale.y = 1.2; bb.position.y = 12; bg2.add(bb);
@@ -15364,17 +15385,31 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
     } else if (type === 'slalom') {
       var SF = ch.box = RIB_SLALOM; t.x = SF.x - SF.hw + 20; t.z = SF.z; t.face = Math.PI / 2; t.cam = Math.PI / 2;
-      for (i = 0; i < 10; i++) {
-        var gx = SF.x - SF.hw + 90 + i * 56, gz = SF.z + (i % 2 ? 62 : -62);
+      for (i = 0; i < CF.n; i++) {
+        var gx = SF.x - SF.hw + 90 + i * (500 / Math.max(1, CF.n - 1)), gz = SF.z + (i % 2 ? 62 : -62);
         var gg = new TH.Group(), gd = new TH.Mesh(new TH.CylinderGeometry(13, 13, 1.6, 20), new TH.MeshBasicMaterial({ color: '#ff7eb6' })); gd.position.y = -11; gg.add(gd);
         var gp = new TH.Mesh(new TH.CylinderGeometry(1.4, 1.4, 34, 6), new TH.MeshBasicMaterial({ color: '#ff4f9a' })); gp.position.set(0, 4, 0); gg.add(gp); var gf = new TH.Mesh(new TH.PlaneGeometry(14, 9), new TH.MeshBasicMaterial({ color: '#ff4f9a', side: TH.DoubleSide })); gf.position.set(7, 17, 0); gg.add(gf);
         gg.position.set(gx, 13, gz); ch.g.add(gg); ch.items.push({ x: gx, z: gz, m: gg, got: false, gm: [gd, gp, gf] });
       }
-    } else if (type === 'starrain' || type === 'bunny' || type === 'hotfloor' || type === 'colors') {
+    } else if (type === 'starrain' || type === 'bunny' || type === 'hotfloor' || type === 'colors' || type === 'peek' || type === 'treasure' || type === 'follow' || type === 'fruit') {
       var NF = ch.box = ribBox2(type); t.x = NF.x; t.z = NF.z; t.face = 0; t.cam = Math.PI / 2;
-      if (type === 'starrain') { ch.fall = []; ch.spawn = 0; ch.goal = 12; }
-      else if (type === 'bunny') {
-        ch.goal = 4; ch.pause = 0; var bg = new TH.Group(), wm = new TH.MeshBasicMaterial({ color: '#ffffff' }), pm = new TH.MeshBasicMaterial({ color: '#ffb3d1' });
+      if (type === 'starrain' || type === 'fruit') { ch.fall = []; ch.spawn = 0; ch.goal = CF.n; if (type === 'fruit') { ch.hearts = 3; ch.inv = 0; } }
+      else if (type === 'peek') {
+        ch.goal = CF.n; ch.spawn = 0.6; ch.holes = []; var pcols = ['#ff7eb6', '#ffd34e', '#4fb3ec', '#b06bff', '#8ed17a'];
+        for (i = 0; i < 8; i++) {
+          var hpx = NF.x - 120 + (i % 4) * 80, hpz = NF.z - 45 + Math.floor(i / 4) * 90, hd2 = new TH.Mesh(new TH.CylinderGeometry(15, 15, 1, 16), new TH.MeshBasicMaterial({ color: '#3a2418' })); hd2.position.set(hpx, 1.6, hpz); ch.g.add(hd2);
+          var pg3 = new TH.Group(), pb3 = new TH.Mesh(new TH.SphereGeometry(8, 12, 10), new TH.MeshBasicMaterial({ color: pcols[i % 5] })); pb3.position.y = 8; pg3.add(pb3);
+          [-4.5, 4.5].forEach(function (ex) { var ear = new TH.Mesh(new TH.SphereGeometry(3, 8, 8), new TH.MeshBasicMaterial({ color: '#ffffff' })); ear.position.set(ex, 16, 0); pg3.add(ear); }); [-3, 3].forEach(function (ex) { var eye = new TH.Mesh(new TH.SphereGeometry(1.3, 6, 6), new TH.MeshBasicMaterial({ color: '#2a2447' })); eye.position.set(ex, 10, 7); pg3.add(eye); });
+          pg3.position.set(hpx, 3, hpz); pg3.visible = false; ch.g.add(pg3); ch.holes.push({ x: hpx, z: hpz, st: 0, tm: 0, m: pg3 });
+        }
+      } else if (type === 'treasure') {
+        ch.goal = CF.n; ch.hint = '';
+        for (i = 0; i < 10; i++) { var mx2 = NF.x + (Math.random() * 2 - 1) * (NF.hw - 20), mz2 = NF.z + (Math.random() * 2 - 1) * (NF.hd - 20), mc = new TH.Mesh(new TH.ConeGeometry(9, 5, 8), new TH.MeshBasicMaterial({ color: '#d9b878' })); mc.position.set(mx2, 2.5, mz2); ch.g.add(mc); }
+        do { ch.tx = NF.x + (Math.random() * 2 - 1) * (NF.hw - 30); ch.tz = NF.z + (Math.random() * 2 - 1) * (NF.hd - 30); } while (Math.hypot(ch.tx - t.x, ch.tz - t.z) < 140);
+      } else if (type === 'follow') {
+        ch.meter = 0.25; var lh = ribRandomHero(); lh.body = 'normal'; var ld0 = ribDoll(lh, RIB.mat); ch.g.add(ld0); ch.leader = { doll: ld0, x: NF.x + 60, z: NF.z, tx: NF.x + 120, tz: NF.z - 40, a: 0 }; t.x = NF.x - 60;
+      } else if (type === 'bunny') {
+        ch.goal = CF.n; ch.pause = 0; var bg = new TH.Group(), wm = new TH.MeshBasicMaterial({ color: '#ffffff' }), pm = new TH.MeshBasicMaterial({ color: '#ffb3d1' });
         var bd = new TH.Mesh(new TH.SphereGeometry(7, 12, 10), wm); bd.scale.set(1, 0.85, 1.3); bd.position.y = 8; bg.add(bd); var bh = new TH.Mesh(new TH.SphereGeometry(4.6, 12, 10), wm); bh.position.set(0, 12, 8); bg.add(bh);
         [-1.8, 1.8].forEach(function (ex) { var er = new TH.Mesh(new TH.CylinderGeometry(1.4, 1.8, 10, 6), pm); er.position.set(ex, 20, 8); er.rotation.z = ex * 0.1; bg.add(er); }); var bt = new TH.Mesh(new TH.SphereGeometry(2.6, 8, 8), wm); bt.position.set(0, 9, -9); bg.add(bt);
         ch.bunny = { x: NF.x + NF.hw - 50, z: NF.z, m: bg, ang: 0 }; bg.position.set(ch.bunny.x, 0, ch.bunny.z); ch.g.add(bg);
@@ -15382,7 +15417,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         ch.hearts = 3; ch.inv = 0; ch.ev = 0.8; ch.tiles = []; var tw = NF.hw * 2 / 6, th2 = NF.hd * 2 / 3;
         for (i = 0; i < 18; i++) { var tcx = NF.x - NF.hw + tw * (i % 6 + 0.5), tcz = NF.z - NF.hd + th2 * (Math.floor(i / 6) + 0.5), tm2 = new TH.Mesh(new TH.PlaneGeometry(tw - 5, th2 - 5), new TH.MeshBasicMaterial({ color: '#bfe3ff' })); tm2.rotation.x = -Math.PI / 2; tm2.position.set(tcx, 1.4, tcz); ch.g.add(tm2); ch.tiles.push({ x: tcx, z: tcz, w: tw, h: th2, m: tm2, st: 0, tm: 0 }); }
       } else {
-        ch.goal = 8; ch.tgt = Math.floor(Math.random() * 4); ch.custom = true;
+        ch.goal = CF.n; ch.tgt = Math.floor(Math.random() * 4); ch.custom = true;
         RIB_COLORS.forEach(function (cc, k) {
           var pg2 = new TH.Group(), pdc = new TH.Mesh(new TH.CylinderGeometry(24, 24, 1.6, 24), new TH.MeshBasicMaterial({ color: cc[1] })); pdc.position.y = -11; pg2.add(pdc);
           var pbm = new TH.Mesh(new TH.CylinderGeometry(5, 5, 80, 10), new TH.MeshBasicMaterial({ color: cc[1], transparent: true, opacity: 0.5 })); pbm.position.y = 28; pg2.add(pbm);
@@ -15401,7 +15436,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       lanes.forEach(function (lr, k) {
         if (k === mine) return;
         var hr = ribRandomHero(); hr.body = 'normal'; var dl = ribDoll(hr, RIB.mat); ch.g.add(dl);
-        ch.rivals.push({ doll: dl, th: T.th0, r: lr, w: (98 + Math.random() * 24) / 200, k: ri++, fin: null });
+        ch.rivals.push({ doll: dl, th: T.th0, r: lr, w: (98 + Math.random() * 24) / 200 * CF.rv, k: ri++, fin: null });
       });
       for (i = 0; i < 6; i++) {
         var pd = new TH.Group(), pc = new TH.Mesh(new TH.ConeGeometry(8, 14, 3), new TH.MeshBasicMaterial({ color: '#fff3a8' })); pc.rotation.z = -Math.PI / 2; pd.add(pc);
@@ -15455,15 +15490,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
           });
           RIB.doll.visible = ch.inv <= 0 || REDUCE || Math.floor(RIB.t * 10) % 2 === 0;
           if (ch.hearts <= 0) RIB.chalEnd(false, 0); else if (ch.left <= 0) RIB.chalEnd(true, 0);
-        } else if (ch.type === 'starrain') {
-          ch.spawn -= dt;
-          if (ch.spawn <= 0 && ch.fall.length < 5) { ch.spawn = 0.45; var sx = B.x + (Math.random() * 2 - 1) * (B.hw - 22), sz = B.z + (Math.random() * 2 - 1) * (B.hd - 22), sm = new THREE.Mesh(new THREE.OctahedronGeometry(7), new THREE.MeshBasicMaterial({ color: '#ffe36b' })), sh = new THREE.Mesh(new THREE.CircleGeometry(10, 16), new THREE.MeshBasicMaterial({ color: '#0b1030', transparent: true, opacity: 0.35 })); sh.rotation.x = -Math.PI / 2; sh.position.set(sx, 1.5, sz); sm.scale.z = 0.5; ch.g.add(sm); ch.g.add(sh); ch.fall.push({ x: sx, z: sz, y: 150, v: 42 + Math.random() * 20, m: sm, sh: sh }); }
+        } else if (ch.type === 'starrain' || ch.type === 'fruit') {
+          ch.spawn -= dt; if (ch.hearts !== undefined) { ch.inv -= dt; RIB.doll.visible = ch.inv <= 0 || REDUCE || Math.floor(RIB.t * 10) % 2 === 0; }
+          if (ch.spawn <= 0 && ch.fall.length < 5) { ch.spawn = 0.45; var sx = B.x + (Math.random() * 2 - 1) * (B.hw - 22), sz = B.z + (Math.random() * 2 - 1) * (B.hd - 22), fbad = ch.type === 'fruit' && Math.random() < 0.3, sm = ch.type === 'fruit' ? new THREE.Mesh(new THREE.SphereGeometry(7, 12, 10), new THREE.MeshBasicMaterial({ color: fbad ? '#6b2f8a' : ['#ff4d4d', '#ffa23d', '#8ed17a', '#ff7eb6'][Math.floor(Math.random() * 4)] })) : new THREE.Mesh(new THREE.OctahedronGeometry(7), new THREE.MeshBasicMaterial({ color: '#ffe36b' })), sh = new THREE.Mesh(new THREE.CircleGeometry(10, 16), new THREE.MeshBasicMaterial({ color: '#0b1030', transparent: true, opacity: 0.35 })); sh.rotation.x = -Math.PI / 2; sh.position.set(sx, 1.5, sz); if (ch.type !== 'fruit') sm.scale.z = 0.5; ch.g.add(sm); ch.g.add(sh); ch.fall.push({ x: sx, z: sz, y: 150, v: 42 + Math.random() * 20, m: sm, sh: sh, bad: fbad }); }
           ch.fall = ch.fall.filter(function (f) {
             f.y -= f.v * dt; f.m.position.set(f.x, f.y, f.z); f.m.rotation.y = RIB.t * 3; var near = f.y < 28 && Math.hypot(t.x - f.x, t.z - f.z) < 17;
-            if (near) { ch.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } }
+            if (near) { if (f.bad) { if (ch.inv <= 0) { ch.hearts--; ch.inv = 1.6; RIB.sparkle(8); } } else { ch.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } } }
             if (near || f.y <= 3) { ch.g.remove(f.m); ch.g.remove(f.sh); return false; } return true;
           });
-          if (ch.got >= ch.goal) RIB.chalEnd(true, 0); else if (ch.left <= 0) RIB.chalEnd(false, 0);
+          if (ch.got >= ch.goal) RIB.chalEnd(true, 0); else if ((ch.hearts !== undefined && ch.hearts <= 0) || ch.left <= 0) RIB.chalEnd(false, 0);
         } else if (ch.type === 'bunny') {
           var bn = ch.bunny, bdx = bn.x - t.x, bdz = bn.z - t.z, bdist = Math.hypot(bdx, bdz) || 1; ch.pause -= dt;
           if (ch.pause <= 0) {
@@ -15473,6 +15508,28 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
           bn.m.position.set(bn.x, REDUCE || ch.pause > 0 ? 0 : Math.abs(Math.sin(RIB.t * 11)) * 5, bn.z); bn.m.rotation.y = bn.ang;
           if (ch.pause <= 0 && bdist < 18) { ch.got++; RIB.sparkle(20); try { auChime(); } catch (e) { /* sound is optional */ } ch.pause = 0.8; bn.x = B.x - Math.sign(t.x - B.x || 1) * (B.hw - 40); bn.z = B.z + (Math.random() * 2 - 1) * (B.hd - 30); }
           if (ch.got >= ch.goal) RIB.chalEnd(true, 0); else if (ch.left <= 0) RIB.chalEnd(false, 0);
+        } else if (ch.type === 'peek') {
+          ch.spawn -= dt;
+          if (ch.spawn <= 0) { ch.spawn = Math.max(0.35, 0.75 - ch.t * 0.008); var hs = ch.holes.filter(function (q) { return q.st === 0; }); if (hs.length) { var hp = hs[Math.floor(Math.random() * hs.length)]; hp.st = 1; hp.tm = Math.max(0.9, 1.7 - ch.t * 0.015); hp.m.visible = true; } }
+          ch.holes.forEach(function (q) {
+            if (q.st !== 1) return; q.tm -= dt; q.m.position.y = 3 + (REDUCE ? 0 : Math.abs(Math.sin(RIB.t * 9)) * 2);
+            if (Math.hypot(t.x - q.x, t.z - q.z) < 17) { q.st = 0; q.m.visible = false; ch.got++; RIB.sparkle(14); try { auChime(); } catch (e) { /* sound is optional */ } } else if (q.tm <= 0) { q.st = 0; q.m.visible = false; }
+          });
+          if (ch.got >= ch.goal) RIB.chalEnd(true, 0); else if (ch.left <= 0) RIB.chalEnd(false, 0);
+        } else if (ch.type === 'treasure') {
+          var tdist = Math.hypot(t.x - ch.tx, t.z - ch.tz); ch.hint = tdist < 35 ? 'Burning hot!' : tdist < 80 ? 'Hot' : tdist < 150 ? 'Warm' : 'Cold';
+          if (tdist < 18) {
+            ch.got++; RIB.sparkle(26); try { auChime(); } catch (e) { /* sound is optional */ }
+            var chest = new THREE.Mesh(new THREE.BoxGeometry(12, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffb13d' })); chest.position.set(ch.tx, 4, ch.tz); ch.g.add(chest);
+            if (ch.got < ch.goal) { do { ch.tx = B.x + (Math.random() * 2 - 1) * (B.hw - 30); ch.tz = B.z + (Math.random() * 2 - 1) * (B.hd - 30); } while (Math.hypot(ch.tx - t.x, ch.tz - t.z) < 140); }
+          }
+          if (ch.got >= ch.goal) RIB.chalEnd(true, 0); else if (ch.left <= 0) RIB.chalEnd(false, 0);
+        } else if (ch.type === 'follow') {
+          var L = ch.leader, ldx = L.tx - L.x, ldz = L.tz - L.z, ldd = Math.hypot(ldx, ldz);
+          if (ldd < 8) { L.tx = B.x + (Math.random() * 2 - 1) * (B.hw - 30); L.tz = B.z + (Math.random() * 2 - 1) * (B.hd - 30); } else { L.x += ldx / ldd * 70 * dt; L.z += ldz / ldd * 70 * dt; L.a = Math.atan2(ldx, ldz); }
+          L.doll.position.set(L.x, 0, L.z); L.doll.rotation.y = L.a; var lsw = REDUCE ? 0 : Math.sin(RIB.t * 9) * 0.6, lu = L.doll.userData; if (lu.legs.length) { lu.legs[0].rotation.x = lsw; lu.legs[1].rotation.x = -lsw; } lu.arms[0].rotation.x = -lsw; lu.arms[1].rotation.x = lsw;
+          var close = Math.hypot(t.x - L.x, t.z - L.z) < 55; ch.meter = ribClamp(ch.meter + (close ? 0.05 : -0.06) * dt, 0, 1); if (close && !REDUCE && Math.random() < 0.05) RIB.sparkle(2);
+          if (ch.meter >= 1) RIB.chalEnd(true, 0); else if (ch.left <= 0) RIB.chalEnd(false, 0);
         } else if (ch.type === 'colors') {
           ch.items.forEach(function (q, k) { q.m.scale.setScalar(k === ch.tgt ? 1.2 : 0.9); q.gm[1].visible = k === ch.tgt; });
           var tp = ch.items[ch.tgt];
@@ -15506,13 +15563,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.chalEnd = function (win, rank) {
     var ch = RIB.chal; if (!ch || ch.phase === 'done') return; var C = RIB_CHALS[ch.type], d = RIB.data, today = ribToday(), stars = 0, msg;
     ch.phase = 'done'; RIB.keys = {}; RIB.target = null; RIB.doll.visible = true;
-    if (ch.type === 'race') { stars = rank === 1 ? 3 : rank === 2 ? 2 : rank === 3 ? 1 : 0; win = stars > 0; } else stars = win ? 3 : 0;
+    var cs0 = ch.cfg.stars; if (ch.type === 'race') { stars = rank >= 1 && rank <= 3 ? Math.max(1, cs0 - (rank - 1)) : 0; win = stars > 0; } else stars = win ? cs0 : 0;
     if (win) { RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } }
     if (stars && d.chalDay[ch.type] !== today) {
       d.chalDay[ch.type] = today; RIB.addStars(stars, 'daily challenge'); msg = (ch.type === 'race' ? 'You came ' + ['', 'first', 'second', 'third'][rank] + '! ' : 'You did it! ') + stars + ' stars for you.';
-      if (RIB_CHAL_LIST.every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(8, 'all daily challenges'); msg += ' All ten daily challenges are done! 8 bonus stars!'; }
+      if (RIB_CHAL_LIST.every(function (k) { return d.chalDay[k] === today; }) && d.chalAllDay !== today) { d.chalAllDay = today; RIB.addStars(10, 'all daily challenges'); msg += ' Every daily challenge is done! 10 bonus stars!'; }
     } else if (stars) msg = (ch.type === 'race' ? 'You came ' + ['', 'first', 'second', 'third'][rank] + '! ' : 'You did it! ') + "Today's stars were already taken, so this one is just for fun.";
-    else msg = ch.type === 'dodge' ? 'Ouch! The balls got you. Try again!' : ch.type === 'hotfloor' ? 'Ouch! The floor got you. Try again!' : ch.type === 'race' ? 'You came ' + (rank === 4 ? 'fourth' : 'last') + '. Try again!' : "Time's up! You got " + ch.got + ' of ' + (ch.goal || ch.items.length) + '. Try again!';
+    else msg = (ch.type === 'fruit' && ch.hearts <= 0) ? 'Yuck! Too many rotten ones. Try again!' : ch.type === 'follow' ? 'You lost your friend! Try again!' : ch.type === 'dodge' ? 'Ouch! The balls got you. Try again!' : ch.type === 'hotfloor' ? 'Ouch! The floor got you. Try again!' : ch.type === 'race' ? 'You came ' + (rank === 4 ? 'fourth' : 'last') + '. Try again!' : "Time's up! You got " + ch.got + ' of ' + (ch.goal || ch.items.length) + '. Try again!';
     ch.result = msg; RIB.chalHud(); ribSave();
   };
   RIB.chalHud = function () {
@@ -15520,8 +15577,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var el = $('#ribChal'); if (!el) { el = document.createElement('div'); el.id = 'ribChal'; el.className = 'rib-chal'; el.setAttribute('role', 'status'); root.appendChild(el); }
     var C = RIB_CHALS[ch.type], h;
     if (ch.phase === 'done') h = '<b>' + C.n + '</b><p>' + esc(ch.result) + '</p><div><button class="btn small primary" data-act="ribchalagain" data-t="' + ch.type + '">Try again</button><button class="btn small" data-act="ribchalstop">Done</button></div>';
-    else if (ch.phase === 'count') h = '<b>' + C.n + '</b><p class="big">' + (ch.cn > 0 ? ch.cn : 'GO!') + '</p><p>' + (ch.type === 'race' ? 'Steer left and right. Hit the glowing pads!' : ({ skate: 'Collect all 10 stars. Careful, it is slippery!', swim: 'Swim through all 8 rings.', balloon: 'Pop all 12 balloons!', slalom: 'Go through the gold gate each time.', dodge: 'Keep away from the balls!', starrain: 'Catch 12 falling stars. Follow the shadows!', bunny: 'Catch the bunny 4 times!', hotfloor: 'Get off the flashing tiles!', colors: 'Run to the color it shouts. 8 times!' })[ch.type]) + '</p><button class="btn small" data-act="ribchalstop">Quit</button>';
-    else h = '<b>' + C.n + '</b> ' + (ch.type === 'race' ? '<span>Place ' + (ch.place || 1) + ' of 4</span>' : '<span>' + (ch.hearts !== undefined ? 'Hearts ' + '\u2665'.repeat(Math.max(0, ch.hearts)) : (ch.type === 'colors' ? 'Run to <b style="color:' + RIB_COLORS[ch.tgt][1] + '">' + RIB_COLORS[ch.tgt][0].toUpperCase() + '</b> ' : '') + { skate: 'Stars ', swim: 'Rings ', balloon: 'Balloons ', slalom: 'Gates ', starrain: 'Stars ', bunny: 'Caught ', colors: '' }[ch.type] + ch.got + '/' + (ch.goal || ch.items.length)) + '</span> <span>' + Math.max(0, Math.ceil(ch.left)) + 's</span>') + (ch.t < 0.8 ? ' <em>GO!</em>' : '') + '<button class="btn small" data-act="ribchalstop">Quit</button>';
+    else if (ch.phase === 'count') h = '<b>' + C.n + '</b><p class="big">' + (ch.cn > 0 ? ch.cn : 'GO!') + '</p><p>' + (ch.type === 'race' ? 'Steer left and right. Hit the glowing pads!' : ({ skate: 'Collect all ' + ch.cfg.n + ' stars. Careful, it is slippery!', swim: 'Swim through all ' + ch.cfg.n + ' rings.', balloon: 'Pop all ' + ch.cfg.n + ' balloons!', slalom: 'Go through the gold gate each time.', dodge: 'Keep away from the balls!', starrain: 'Catch ' + ch.cfg.n + ' falling stars. Follow the shadows!', bunny: 'Catch the bunny ' + ch.cfg.n + ' times!', hotfloor: 'Get off the flashing tiles!', colors: 'Run to the color it shouts. ' + ch.cfg.n + ' times!', peek: 'Touch ' + ch.cfg.n + ' pets before they hide!', treasure: 'Find ' + ch.cfg.n + ' buried treasure. Follow hot and cold!', follow: 'Stay close to your friend!', fruit: 'Catch ' + ch.cfg.n + ' yummy fruits. Dodge the purple ones!' })[ch.type] + ' <em>' + ch.cfg.tw.n + '</em>') + '</p><button class="btn small" data-act="ribchalstop">Quit</button>';
+    else h = '<b>' + C.n + '</b> ' + (ch.type === 'race' ? '<span>Place ' + (ch.place || 1) + ' of 4</span>' : '<span>' + (ch.type === 'follow' ? 'Together ' + Math.round(ch.meter * 100) + '%' : ch.hearts !== undefined ? 'Hearts ' + '\u2665'.repeat(Math.max(0, ch.hearts)) + (ch.goal ? ' Fruit ' + ch.got + '/' + ch.goal : '') : (ch.type === 'colors' ? 'Run to <b style="color:' + RIB_COLORS[ch.tgt][1] + '">' + RIB_COLORS[ch.tgt][0].toUpperCase() + '</b> ' : '') + { skate: 'Stars ', swim: 'Rings ', balloon: 'Balloons ', slalom: 'Gates ', starrain: 'Stars ', bunny: 'Caught ', colors: '', peek: 'Pets ', treasure: 'Treasure ' }[ch.type] + ch.got + '/' + (ch.goal || ch.items.length)) + '</span> <span>' + Math.max(0, Math.ceil(ch.left)) + 's</span>') + (ch.hint ? ' <em>' + ch.hint + '</em>' : '') + (ch.t < 0.8 ? ' <em>GO!</em>' : '') + '<button class="btn small" data-act="ribchalstop">Quit</button>';
     if (h !== ch.hudS) { ch.hudS = h; el.innerHTML = h; }
   };
   /* take the challenge down; stop also walks you back out to the front of the place */
