@@ -12650,7 +12650,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'hall', n: 'Star Hall', lv: 3, x: 0, z: 650, fx: 0, fz: 585, col: '#c9a0ff', text: '' },
     { id: 'pond', n: 'Star Pond', lv: 2, x: 420, z: 290, fx: 365, fz: 250, col: '#7fd8ff', text: 'A pretty pond with a rainbow over it. More to do here soon.' },
     /* the daily challenges have a big room of their own */
-    { id: 'arena', n: 'Challenge Arena', x: -560, z: 200, fx: -480, fz: 200, col: '#ff9b3d', text: '' }
+    { id: 'arena', n: 'Challenge Arena', x: -560, z: 200, fx: -480, fz: 200, col: '#ff9b3d', text: '' },
+    /* the shop where you buy or rent a car, bus, bike, tractor or fire truck */
+    { id: 'vehicleshop', n: 'Vehicle Shop', x: 0, z: 330, fx: 0, fz: 262, col: '#4fb3ec', text: '' }
   ];
   /* stars are earned by playing; the town grows when you have enough (the numbers are trial values for Mira) */
   var RIB_LV2 = 30, RIB_LV3 = 80, RIB_R1 = 1800, RIB_R2 = 2400, RIB_R3 = 3000;
@@ -14508,7 +14510,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   var RIB_SONGS = [['both', 'Take turns'], ['friends', 'Always Best Friends'], ['chill', 'Dress to Chill'], ['dream', 'Dream']].concat(RIB_NEWSONGS.filter(function (q) { return q[0] !== 'friends'; }).map(function (q) { return [q[0], q[1]]; }));
   function ribDefault() {
-    return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, hero: ribHero(),
+    return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, vehicles: {}, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
       vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
@@ -14824,7 +14826,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (!p) { c.hidden = true; return; }
     c.hidden = false; c.classList.toggle('high', p.id === 'secret' || p.id === 'vip');
     if (RIB.secretCard(p, c, '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b>')) return;
-    if (p.id === 'vehicles') { c.innerHTML = '<b><i style="background:' + p.col + '"></i>Pick a vehicle</b><p>Up goes forward, down brakes and backs up, left and right steer. Drive anywhere in the town!</p>' + RIB_VEHICLES.map(function (v) { return '<button class="btn small primary" data-act="ribdrivego" data-v="' + v.id + '">' + v.n + '</button> '; }).join('') + '<button class="btn small rib-later" data-act="ribclose">Not now</button>'; return; }
+    if (p.id === 'vehicleshop') { RIB.vehCard(c, p); return; }
+    if (p.id === 'vehicles') { c.innerHTML = '<b><i style="background:' + p.col + '"></i>Pick a vehicle</b><p>Up goes forward, down brakes and backs up, left and right steer. Drive anywhere in the town!</p>' + (RIB_VEHICLES.filter(function (v) { return ribVehLeft(v.id) !== 0; }).map(function (v) { var l = ribVehLeft(v.id); return '<button class="btn small primary" data-act="ribdrivego" data-v="' + v.id + '">' + v.n + (l === 'own' ? '' : ' (' + ribClock(l) + ')') + '</button> '; }).join('') || '<p><b>You have no vehicle yet.</b> Buy or rent one at the Vehicle Shop, in the middle of the town near the fountain.</p>') + '<button class="btn small rib-later" data-act="ribclose">Not now</button>'; return; }
     if (p.id === 'house') { RIB.houseCard(p, c); return; }
     if (p.id === 'hall') { RIB.hallCard(p); return; }
     if (p.id === 'pets') { c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Trade flowers or poisons for a pet. They grow around town: walk over one to pick it.</p><button class="btn small primary" data-act="ribshop">Open pet shop</button> <button class="btn small rib-later" data-act="ribclose">Not now</button>'; return; }
@@ -14924,6 +14927,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         [-16, 0, 16].forEach(function (x, k) { mesh(new TH.ConeGeometry(9, k === 1 ? 26 : 18, 6), '#ffd34e', x, k === 1 ? 94 : 90, -8, g); }); box(46, 8, 20, '#ffd34e', 0, 83, -8, g);
         box(54, 20, 16, '#8a5cd8', 0, 10, 40, g); box(58, 3, 20, '#ffd34e', 0, 21.5, 40, g); box(30, 40, 2, '#c9304f', 0, 20, 23, g); box(34, 0.8, 70, '#e0457b', 0, 0.9, 60, g);
         doorBlocks(p, 52, -8, 30);   /* walk in through the middle */
+      } else if (p.id === 'vehicleshop') {
+        box(120, 52, 54, '#dff3ff', 0, 26, -10, g); box(130, 8, 64, '#4fb3ec', 0, 56, -10, g); box(96, 5, 40, '#ffd34e', 0, 61, -10, g); box(70, 40, 3, '#8aa3b8', 0, 22, 18, g);
+        for (i = 0; i < 7; i++) box(70, 2, 3.4, '#b9ccdb', 0, 6 + i * 5.5, 18.4, g);
+        [-46, 46].forEach(function (x) { box(16, 18, 3, '#bfe8ff', x, 34, 18, g); box(18, 2.6, 4, '#4fb3ec', x, 24, 18.2, g); });
+        for (i = 0; i < 8; i++) box(12, 1.4, 10, i % 2 ? '#2a2447' : '#ffffff', -42 + i * 12, 0.7, 52, g);
+        [['car', -62, 44, 0.5], ['bike', 60, 40, -0.5]].forEach(function (q) { var dv = ribMakeVehicle(q[0]); dv.position.set(q[1], 0, q[2]); dv.rotation.y = q[3]; dv.scale.setScalar(0.9); g.add(dv); });
+        doorBlocks(p, 52, -10, 30);
       } else if (p.id === 'arena') {
         [-40, 40].forEach(function (x) { cyl(10, 11, 96, '#fff8e6', x, 48, 0, g, 14); ball(9, '#ffd34e', x, 100, 0, g); });
         box(104, 16, 20, '#ff9b3d', 0, 100, 0, g); box(90, 22, 4, '#2a2447', 0, 122, 2, g); box(80, 4, 5, '#ffd34e', 0, 112, 3, g);
@@ -15102,6 +15112,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (RIB.ride) { RIB.keys = {}; RIB.target = null; RIB.ride.t += dt; var rt = RIB.ride.t, amp = Math.min(1.15, 0.25 + rt * 0.3); RIB.ride.th = amp * Math.sin(rt * 2.5); }
     if (RIB.drive && (RIB.sit || RIB.fly || RIB.chal || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.zip || RIB.slide || RIB.ride || t.area !== 'town')) RIB.stopDrive();
     var mx = 0, mz = 0, kx = (K.right ? 1 : 0) - (K.left ? 1 : 0), ky = (K.up ? 1 : 0) - (K.down ? 1 : 0), fx = Math.sin(t.cam), fz = -Math.cos(t.cam), moved = false;
+    if (RIB.drive && ribVehLeft(RIB.drive.s.id) === 0) { var vn = RIB.drive.s.n.toLowerCase(); RIB.stopDrive(); RIB.toast('Your ' + vn + ' rental ran out. Rent it again at the Vehicle Shop!', 3200); }
     if (RIB.drive) {   /* driving a vehicle: up goes, down brakes and reverses, left and right steer */
       var DV = RIB.drive, SP = DV.s; RIB.target = null;
       DV.v += (ky > 0 ? SP.acc : ky < 0 ? -SP.acc * 1.5 : 0) * dt; if (!ky) DV.v *= Math.pow(0.35, dt); if (Math.abs(DV.v) < 3 && !ky) DV.v = 0;
@@ -15895,7 +15906,28 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   handlers.ribjump = function () { if (RIB.on && RIB.doll && !RIB.drive) RIB.hop = 0; };
   /* ---------- vehicles you can drive around the town ---------- */
-  var RIB_VEHICLES = [{ id: 'car', n: 'Car', max: 300, acc: 220, turn: 2.2, seatY: 14, seatZ: -4 }, { id: 'bus', n: 'Bus', max: 190, acc: 110, turn: 1.4, seatY: 28, seatZ: 30 }, { id: 'bike', n: 'Bike', max: 200, acc: 150, turn: 2.6, seatY: 26, seatZ: -2, pedal: true }, { id: 'tractor', n: 'Tractor', max: 130, acc: 90, turn: 1.8, seatY: 36, seatZ: -12 }, { id: 'fire', n: 'Fire truck', max: 250, acc: 150, turn: 1.7, seatY: 30, seatZ: 12 }];
+  var RIB_VEHICLES = [{ id: 'bike', n: 'Bike', max: 200, acc: 150, turn: 2.6, seatY: 26, seatZ: -2, pedal: true, buy: 20, rent: 4 }, { id: 'car', n: 'Car', max: 300, acc: 220, turn: 2.2, seatY: 14, seatZ: -4, buy: 50, rent: 10 }, { id: 'tractor', n: 'Tractor', max: 130, acc: 90, turn: 1.8, seatY: 36, seatZ: -12, buy: 60, rent: 12 }, { id: 'bus', n: 'Bus', max: 190, acc: 110, turn: 1.4, seatY: 28, seatZ: 30, buy: 80, rent: 15 }, { id: 'fire', n: 'Fire truck', max: 250, acc: 150, turn: 1.7, seatY: 30, seatZ: 12, buy: 100, rent: 20 }];
+  var RIB_RENT_MS = 300000;
+  /* what you have of a vehicle: 'own' (bought), seconds left (rented for 5 minutes) or 0 (none) */
+  function ribVehLeft(id) { var v = RIB.data && RIB.data.vehicles && RIB.data.vehicles[id]; if (v === true) return 'own'; return typeof v === 'number' && v > Date.now() ? Math.ceil((v - Date.now()) / 1000) : 0; }
+  function ribClock(sec) { return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2) + ' left'; }
+  RIB.vehCard = function (c, p) {
+    var d = RIB.data;
+    c.innerHTML = '<b><i style="background:' + p.col + '"></i>' + esc(p.n) + '</b><p>Buy a vehicle to keep it for good, or rent it for 5 minutes for less. You have <b>' + d.coins + ' coins</b>.</p><ul class="rib-board">' + RIB_VEHICLES.map(function (v) {
+      var l = ribVehLeft(v.id);
+      return '<li>' + esc(v.n) + ': ' + (l === 'own' ? '<b>yours</b>' : (l ? 'rented, ' + ribClock(l) + ' ' : '') + '<button class="btn small primary" data-act="ribbuyveh" data-v="' + v.id + '">Buy ' + v.buy + '</button> ' + (l ? '' : '<button class="btn small" data-act="ribrentveh" data-v="' + v.id + '">Rent ' + v.rent + '</button>')) + '</li>';
+    }).join('') + '</ul><button class="btn small rib-later" data-act="ribclose">Okay</button>';
+  };
+  handlers.ribbuyveh = function (b) {
+    var v = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], d = RIB.data; if (!v || !RIB.on || ribVehLeft(v.id) === 'own') return;
+    if (d.coins < v.buy) { RIB.toast('You need ' + v.buy + ' coins for the ' + v.n.toLowerCase() + '. You have ' + d.coins + '.', 2800); return; }
+    d.coins -= v.buy; if (!d.vehicles) d.vehicles = {}; d.vehicles[v.id] = true; RIB.sparkle(24); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('The ' + v.n.toLowerCase() + ' is yours! Tap Drive to take it out.', 3000); RIB.bag(); ribSave(); RIB.card({ id: 'vehicleshop', n: 'Vehicle Shop', col: '#4fb3ec' });
+  };
+  handlers.ribrentveh = function (b) {
+    var v = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], d = RIB.data; if (!v || !RIB.on || ribVehLeft(v.id)) return;
+    if (d.coins < v.rent) { RIB.toast('You need ' + v.rent + ' coins to rent the ' + v.n.toLowerCase() + '. You have ' + d.coins + '.', 2800); return; }
+    d.coins -= v.rent; if (!d.vehicles) d.vehicles = {}; d.vehicles[v.id] = Date.now() + RIB_RENT_MS; RIB.sparkle(16); RIB.toast('You rented the ' + v.n.toLowerCase() + ' for 5 minutes. Tap Drive!', 3000); RIB.bag(); ribSave(); RIB.card({ id: 'vehicleshop', n: 'Vehicle Shop', col: '#4fb3ec' });
+  };
   function ribMakeVehicle(id) {
     var TH = THREE, g = new TH.Group(), wh = [];
     function bx(w, h, d, c, x, y, z) { var m = new TH.Mesh(new TH.BoxGeometry(w, h, d), new TH.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); g.add(m); return m; }
@@ -15935,6 +15967,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   };
   handlers.ribdrivego = function (b) {
     var sp = RIB_VEHICLES.filter(function (q) { return q.id === b.dataset.v; })[0], t = RIB.data.town; if (!sp || !RIB.on || RIB.drive || t.area !== 'town') return;
+    if (ribVehLeft(sp.id) === 0) { RIB.toast('Get the ' + sp.n.toLowerCase() + ' at the Vehicle Shop first.', 2400); return; }
     if (RIB.skating) handlers.ribskate(); if (RIB.sit) handlers.ribsit();
     RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.hop = -1;
     var g = ribMakeVehicle(sp.id); RIB.scene.add(g); RIB.driveG = g; RIB.drive = { s: sp, v: 0, wh: g.userData.wh }; RIB.drive_n = sp.n.toLowerCase();
