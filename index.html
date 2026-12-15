@@ -13541,6 +13541,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       function cyl(rt, rb, h, c, x, y, z, seg) { return mesh(new TH.CylinderGeometry(rt, rb, h, seg || 14), c, x, y, z); }
       function ball(r, c, x, y, z) { return mesh(new TH.IcosahedronGeometry(r, 1), c, x, y, z); }
       function box(w, h, d, c, x, y, z) { return mesh(new TH.BoxGeometry(w, h, d), c, x, y, z); }
+      function label(txt, sub, col, x, y, z, w, h) {
+        var cv = document.createElement('canvas'); cv.width = 512; cv.height = 160; var cx2 = cv.getContext('2d');
+        function dr() { cx2.clearRect(0, 0, 512, 160); cx2.fillStyle = '#ffffff'; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(4, 4, 504, 152, 30) : cx2.rect(4, 4, 504, 152); cx2.fill(); cx2.fillStyle = col; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(14, 14, 484, 132, 22) : cx2.rect(14, 14, 484, 132); cx2.fill(); cx2.textAlign = 'center'; cx2.fillStyle = '#2a1a55'; cx2.font = '800 54px Fredoka, Nunito, system-ui, sans-serif'; cx2.fillText(txt, 256, sub ? 72 : 100); if (sub) { cx2.font = '700 34px Nunito, system-ui, sans-serif'; cx2.fillText(sub, 256, 120); } }
+        dr(); var tx = new TH.CanvasTexture(cv), sp = new TH.Sprite(new TH.SpriteMaterial({ map: tx, transparent: true })); sp.scale.set(w, h, 1); sp.position.set(x, y, z); g.add(sp);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dr(); tx.needsUpdate = true; });
+      }
       var floor = mesh(new TH.CircleGeometry(A.r + 14, 48), A.floor, 0, 0, 0); floor.rotation.x = -Math.PI / 2;
       /* only the far side of the round wall is drawn, so it never hides you */
       var wall = new TH.Mesh(new TH.CylinderGeometry(A.r + 14, A.r + 14, A.wh || 110, 40, 1, true), new TH.MeshLambertMaterial({ color: A.wall, side: TH.BackSide })); wall.position.y = (A.wh || 110) / 2; g.add(wall);
@@ -13606,6 +13612,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
       if ((A.inner || A.tall) && !A.noStairs) lounge();
       if (id === 'lobby') {
+        /* the VIP desk clerk stands beside the desk, waves, and looks at you */
+        var vh = ribHero(); vh.name = 'Violet'; vh.skin = 1; vh.hairStyle = 1; vh.hairColor = 5; vh.top = 5; vh.bottom = 4; vh.earrings = 1; vh.necklace = 1; vh.crown = 0;
+        var clerk = ribDoll(vh, mat); clerk.position.set(112, 0, -122); clerk.scale.setScalar(1.15); g.add(clerk); RIB.keepers = RIB.keepers || {}; RIB.keepers.lobby = { d: clerk, x: 112, z: -122 };
+        label('Violet', 'VIP desk', '#b388ff', 112, 106, -122, 60, 19);
         var lc = mesh(new TH.CircleGeometry(120, 40), '#e6d4ff', 0, 0.25, 0); lc.rotation.x = -Math.PI / 2; box(60, 0.8, 250, '#c9304f', 0, 0.5, 80); box(66, 0.6, 254, '#ffd34e', 0, 0.35, 80);
         box(150, 26, 34, '#8a5cd8', 0, 13, -130); box(160, 5, 40, '#ffd34e', 0, 28, -130); box(60, 36, 3, '#ffd34e', 0, 52, -150); box(50, 28, 1.5, '#6a3fb0', 0, 52, -148);
         [-1, 0, 1].forEach(function (k) { mesh(new TH.ConeGeometry(9, k === 0 ? 26 : 18, 6), '#ffd34e', k * 18, k === 0 ? 88 : 84, -150); });
@@ -13637,12 +13647,6 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id === 'carshop') {
         /* the showroom: a checker floor, the five vehicles on round stands with their prices, and the counter at the back */
         for (var gx = -6; gx <= 6; gx++) for (var gz = -4; gz <= 5; gz++) box(60, 0.6, 60, (gx + gz) % 2 ? '#ffffff' : '#cfe8ff', gx * 60, 0.3, gz * 60);
-        function label(txt, sub, col, x, y, z, w, h) {
-          var cv = document.createElement('canvas'); cv.width = 512; cv.height = 160; var cx2 = cv.getContext('2d');
-          function dr() { cx2.clearRect(0, 0, 512, 160); cx2.fillStyle = '#ffffff'; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(4, 4, 504, 152, 30) : cx2.rect(4, 4, 504, 152); cx2.fill(); cx2.fillStyle = col; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(14, 14, 484, 132, 22) : cx2.rect(14, 14, 484, 132); cx2.fill(); cx2.textAlign = 'center'; cx2.fillStyle = '#2a1a55'; cx2.font = '800 54px Fredoka, Nunito, system-ui, sans-serif'; cx2.fillText(txt, 256, sub ? 72 : 100); if (sub) { cx2.font = '700 34px Nunito, system-ui, sans-serif'; cx2.fillText(sub, 256, 120); } }
-          dr(); var tx = new TH.CanvasTexture(cv), sp = new TH.Sprite(new TH.SpriteMaterial({ map: tx, transparent: true })); sp.scale.set(w, h, 1); sp.position.set(x, y, z); g.add(sp);
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dr(); tx.needsUpdate = true; });
-        }
         RIB_VEHICLES.forEach(function (v, k) {
           var vx = (k - 2) * 190; cyl(78, 82, 6, ['#ff9ec4', '#ffd34e', '#8ed17a', '#4fb3ec', '#ff7a6b'][k], vx, 3, -90, 32); cyl(70, 70, 1.4, '#ffffff', vx, 6.4, -90, 32);
           var dv = ribMakeVehicle(v.id); dv.position.set(vx, 6, -90); dv.scale.setScalar(v.id === 'bus' ? 1.1 : 1.5); dv.rotation.y = 0.5; g.add(dv);
@@ -13653,7 +13657,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         [-330, 330].forEach(function (x) { cyl(10, 11, 200, '#fff8e6', x, 100, -180, 14); ball(9, '#ffd34e', x, 205, -180); cyl(10, 11, 200, '#fff8e6', x, 100, 200, 14); ball(9, '#ffd34e', x, 205, 200); });
         /* the shopkeeper stands behind the counter, waves, and turns to look at you */
         var kh = ribHero(); kh.name = 'Vicky'; kh.skin = 2; kh.hairStyle = 2; kh.hairColor = 3; kh.top = 3; kh.bottom = 2; kh.dress = 0; kh.shoes = 0; kh.earrings = 1; kh.headband = 0;
-        var keeper = ribDoll(kh, mat); box(80, 14, 44, '#4fb3ec', 0, 7, -330); keeper.position.set(0, 14, -326); keeper.scale.setScalar(1.15); g.add(keeper); RIB.keeper = keeper;
+        var keeper = ribDoll(kh, mat); RIB.keepers = RIB.keepers || {}; RIB.keepers.carshop = { d: keeper, x: 0, z: -326 }; box(80, 14, 44, '#4fb3ec', 0, 7, -330); keeper.position.set(0, 14, -326); keeper.scale.setScalar(1.15); g.add(keeper);
         label('Vicky', 'Shop keeper', '#ff9ec4', 0, 122, -326, 60, 19);
         box(70, 100, 4, '#3a1d5c', 0, 50, 492); box(56, 88, 2, '#ffd34e', 0, 46, 489.5); ball(3.4, '#ffffff', 18, 46, 487);
       }
@@ -15194,7 +15198,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var Ar = ribArea(), wx = Ar.cx + t.x, wz = Ar.cz + t.z;
       if (ribLevel() >= 3 && RIB.data.town.area === 'town' && !document.hidden) { var hh = RIB.data.hall, tick = RIB.hallT ? Math.min(1, (now - RIB.hallT) / 1000) : 0; if (hh.secs < RIB_HALL_SECS) { hh.secs = Math.min(RIB_HALL_SECS, hh.secs + tick); if (hh.secs >= RIB_HALL_SECS) { RIB.toast('Play time done! Collect your reward at the Star Hall.', 3500); ribSave(); } } } RIB.hallT = now;
       if (RIB.grow != null) { RIB.grow = Math.min(1, RIB.grow + dt / 1.6); RIB.growG.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - RIB.grow, 3)); if (RIB.grow >= 1) RIB.grow = null; }
-      if (RIB.keeper && t.area === 'carshop') { var kd = RIB.keeper, ku = kd.userData, ky2 = Math.atan2(t.x, t.z + 326); kd.rotation.y += (Math.max(-1.1, Math.min(1.1, ky2)) - kd.rotation.y) * Math.min(1, dt * 4); if (ku.arms && ku.arms.length > 1 && !REDUCE) { ku.arms[1].rotation.z = -2.5 + Math.sin(RIB.t * 6) * 0.3; ku.arms[1].rotation.x = 0; } }
+      var kpr = RIB.keepers && RIB.keepers[t.area]; if (kpr) { var kd = kpr.d, ku = kd.userData, ky2 = Math.atan2(t.x - kpr.x, t.z - kpr.z); kd.rotation.y += (Math.max(-1.1, Math.min(1.1, ky2)) - kd.rotation.y) * Math.min(1, dt * 4); if (ku.arms && ku.arms.length > 1 && !REDUCE) { ku.arms[1].rotation.z = -2.5 + Math.sin(RIB.t * 6) * 0.3; ku.arms[1].rotation.x = 0; } }
       RIB.moveFx(dt); RIB.moveFinds(dt); RIB.moveMagic(dt); if (RIB.swings && !REDUCE) RIB.swings.forEach(function (sw) { sw.piv.rotation.z = RIB.ride && RIB.ride.sw === sw ? RIB.ride.th : Math.sin(RIB.t * 1.3 + sw.k) * 0.35; sw.halo.rotation.y = RIB.t * 1.5; sw.halo.rotation.x = Math.PI / 2 + Math.sin(RIB.t + sw.k) * 0.25; sw.orbs.forEach(function (ob, oi) { var oa = RIB.t * 0.9 + oi / 6 * 6.2832; ob.position.set(Math.cos(oa) * 34, 50 + Math.sin(RIB.t * 1.6 + oi * 1.7) * 16, Math.sin(oa) * 34); ob.rotation.y = RIB.t * 2; }); }); RIB.moveTrail(dt);
       if (RIB.mill && !REDUCE) RIB.mill.forEach(function (b, k) { b.rotation.z = RIB.t * 0.6 + k * Math.PI / 2; }); if (RIB.wishStar && !REDUCE) RIB.wishStar.rotation.y = RIB.t * 0.8;
       if (RIB.meadowStar && !REDUCE) RIB.meadowStar.rotation.y = RIB.t; if (RIB.roofStar && !REDUCE) RIB.roofStar.rotation.y = RIB.t * 1.5; if (RIB.peakStar && !REDUCE) RIB.peakStar.rotation.y = RIB.t * 1.2; if (RIB.hallStar && !REDUCE) RIB.hallStar.rotation.y = RIB.t;
