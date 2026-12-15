@@ -13020,7 +13020,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { id: 'seazip', n: 'Sea zip line', a: 'sea', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'grottozip', n: 'Grotto zip line', a: 'grotto', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
     { id: 'ribbonzip', n: 'Ribbon zip line', a: 'ribbon', pub: true, from: { x: -300, z: -262, h: 600 }, to: { x: 0, z: 200, h: 0 }, where: 'swooping all the way down' },
-    { id: 'vipzip', n: 'VIP zip line', a: 'town', pub: true, from: { x: 600, z: -1462, h: 600 }, to: { x: 600, z: -860, h: 0 }, where: 'swooping all the way down to the bottom of the golden stairs' },
+    { id: 'vipzip', n: 'VIP zip line', a: 'town', pub: true, from: { x: 600, z: -1462, h: 600 }, to: { x: 600, z: -860, h: 0 }, enter: 'vip', where: 'swooping all the way down into the VIP room (with a VIP card), or to the bottom of the golden stairs without one' },
     { id: 'deckzipJ', n: 'Cloud Garden zip line', a: 'town', s: 'skyDeck', from: { x: 740, z: 900, h: 380 }, to: { x: 620, z: 1100, h: 250 }, where: 'down to Flower Island' }
   ];
   function ribGround(a, x, z, all) {
@@ -15144,7 +15144,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var zp = RIB.zip; zp.u = Math.min(1, zp.u + dt / zp.dur); var ez = zp.u * zp.u * (3 - 2 * zp.u);
       t.x = zp.a.x + (zp.b.x - zp.a.x) * ez; t.z = zp.a.z + (zp.b.z - zp.a.z) * ez; RIB.zipH = zp.a.h + (zp.b.h - zp.a.h) * ez - Math.sin(ez * Math.PI) * 6; t.face = Math.atan2(zp.b.x - zp.a.x, zp.b.z - zp.a.z);
       RIB.keys = K = {}; RIB.target = null;
-      if (zp.u >= 1) { RIB.zip = null; RIB.zipH = null; t.x = zp.b.x; t.z = zp.b.z; RIB.safe = null; RIB.quiet = null; RIB.card(null); ribSave(); RIB.toast('Wheee! What a ride!', 1600); }
+      if (zp.u >= 1) { RIB.zip = null; RIB.zipH = null; t.x = zp.b.x; t.z = zp.b.z; RIB.safe = null; RIB.quiet = null; RIB.card(null); ribSave(); if (zp.enter && ribOpen(zp.enter)) { RIB.toast('Wheee! Down into the ' + RIB_ROOMS[zp.enter].n + '!', 1800); RIB.travel(zp.enter); } else if (zp.enter) RIB.toast('Wheee! You need a VIP card to go into the VIP room, so you landed outside.', 3200); else RIB.toast('Wheee! What a ride!', 1600); }
     }
     if (RIB.slide) {   /* sliding down: you cannot steer, and the camera follows */
       RIB.keys = K = {}; RIB.target = null; t.x = 130; t.z -= 210 * dt; t.face = Math.PI;
@@ -15423,7 +15423,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   handlers.ribzip = function (b) {
     var z = RIB_ZIPS.filter(function (q) { return q.id === b.dataset.z; })[0], t = RIB.data.town; if (!RIB.on || !z || RIB.zip || RIB.slide || RIB.travelling || t.area !== z.a) return;
     var dx = z.to.x - t.x, dz = z.to.z - t.z, len = Math.hypot(dx, dz, z.to.h - (RIB.gy || 0));
-    RIB.zip = { a: { x: t.x, z: t.z, h: RIB.gy || z.from.h }, b: z.to, u: 0, dur: Math.max(2.4, len / 300) }; RIB.hop = -1; RIB.bnV = 0; RIB.bnY = 0; RIB.fly = false; RIB.keys = {}; RIB.target = null; RIB.card(null); RIB.quiet = null;
+    RIB.zip = { a: { x: t.x, z: t.z, h: RIB.gy || z.from.h }, b: z.to, u: 0, dur: Math.max(2.4, len / 300), enter: z.enter }; RIB.hop = -1; RIB.bnV = 0; RIB.bnY = 0; RIB.fly = false; RIB.keys = {}; RIB.target = null; RIB.card(null); RIB.quiet = null;
     try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('Zoom!', 1200);
   };
   handlers.ribsingpick = function (b) { RIB.singPick = b.dataset.v; RIB.card(ribPlaces().filter(function (q) { return q.id === 'concert'; })[0]); };
