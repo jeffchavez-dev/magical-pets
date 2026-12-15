@@ -13619,8 +13619,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if ((A.inner || A.tall) && !A.noStairs) lounge();
       if (id === 'lobby') {
         /* the VIP desk clerk stands beside the desk, waves, and looks at you */
-        var vh = ribHero(); vh.name = 'Violet'; vh.skin = 1; vh.hairStyle = 1; vh.hairColor = 5; vh.top = 5; vh.bottom = 4; vh.earrings = 1; vh.necklace = 1; vh.crown = 0;
-        var clerk = ribDoll(vh, mat); cyl(26, 28, 16, '#ffd34e', 0, 8, -84, 24); cyl(22, 22, 1.4, '#ffffff', 0, 16.4, -84, 24); box(80, 24, 22, '#8a5cd8', 0, 12, -62); box(86, 4, 28, '#ffd34e', 0, 26, -62); box(80, 2, 1.5, '#ffd34e', 0, 14, -50.5); box(16, 10, 2, '#2a2447', 12, 33, -64).rotation.x = -0.3; cyl(5, 6, 3, '#ffd34e', -14, 29.5, -58, 12); ball(3, '#ff4f9a', -14, 33, -58); clerk.position.set(0, 16, -84); clerk.scale.setScalar(1.3); g.add(clerk); RIB.keepers = RIB.keepers || {}; RIB.keepers.lobby = { d: clerk, x: 0, z: -84 };
+        var clerk = ribViolet(mat, g, 0, -84); RIB.keepers = RIB.keepers || {}; RIB.keepers.lobby = { d: clerk, x: 0, z: -84 };
         label('Violet', 'VIP desk', '#b388ff', 0, 128, -84, 66, 21);
         var lc = mesh(new TH.CircleGeometry(120, 40), '#e6d4ff', 0, 0.25, 0); lc.rotation.x = -Math.PI / 2; box(60, 0.8, 250, '#c9304f', 0, 0.5, 80); box(66, 0.6, 254, '#ffd34e', 0, 0.35, 80);
         box(150, 26, 34, '#8a5cd8', 0, 13, -130); box(160, 5, 40, '#ffd34e', 0, 28, -130); box(60, 36, 3, '#ffd34e', 0, 52, -150); box(50, 28, 1.5, '#6a3fb0', 0, 52, -148);
@@ -13752,6 +13751,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
       if (id === 'vip') {
         var carpet = mesh(new TH.CircleGeometry(62, 40), '#c9304f', 0, 0.25, 0); carpet.rotation.x = -Math.PI / 2;
+        var vclerk = ribViolet(mat, g, 0, -150); RIB.keepers = RIB.keepers || {}; RIB.keepers.vip = { d: vclerk, x: 0, z: -150 }; label('Violet', 'VIP card', '#b388ff', 0, 128, -150, 66, 21);
         /* the spa corner: a massage bed with a towel, and a bubbling tub */
         box(46, 12, 22, '#ffffff', -86, 13, -66); box(14, 4, 20, '#9fe8c8', -100, 21, -66); [-104, -68].forEach(function (x) { box(4, 8, 20, '#d9a83a', x, 4, -66); });
         cyl(22, 20, 14, '#9fc4f0', -104, 7, -22, 20); cyl(19, 19, 1, '#dff6ff', -104, 14.2, -22, 20); for (i = 0; i < 9; i++) ball(2 + (i % 3), '#ffffff', -104 + Math.cos(i * 2.3) * 12, 17 + (i % 4) * 3, -22 + Math.sin(i * 2.3) * 12);
@@ -14582,6 +14582,16 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around, up and down too.</p></section>';
   };
   /* the doll: a small low-poly 3D girl or boy, dressed from the hero's choices. It faces +z; feet at height 0. */
+  /* Violet, the VIP card keeper: her podium, her desk with a bell and a screen, and a wave. Added to group g at (x, z), facing +z; returns the doll. */
+  function ribViolet(mat, g, x, z) {
+    var TH = THREE, vh = ribHero(); vh.name = 'Violet'; vh.skin = 1; vh.hairStyle = 1; vh.hairColor = 5; vh.top = 5; vh.bottom = 4; vh.earrings = 1; vh.necklace = 1; vh.crown = 0;
+    function put(geo, c, px, py, pz) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x + px, py, z + pz); g.add(m); return m; }
+    function bx(w, h, d, c, px, py, pz) { return put(new TH.BoxGeometry(w, h, d), c, px, py, pz); }
+    function cy(rt, rb, h, c, px, py, pz) { return put(new TH.CylinderGeometry(rt, rb, h, 24), c, px, py, pz); }
+    var clerk = ribDoll(vh, mat); cy(26, 28, 16, '#ffd34e', 0, 8, 0); cy(22, 22, 1.4, '#ffffff', 0, 16.4, 0); bx(80, 24, 22, '#8a5cd8', 0, 12, 22); bx(86, 4, 28, '#ffd34e', 0, 26, 22); bx(80, 2, 1.5, '#ffd34e', 0, 14, 33.5);
+    bx(16, 10, 2, '#2a2447', 12, 33, 20).rotation.x = -0.3; cy(5, 6, 3, '#ffd34e', -14, 29.5, 26); put(new TH.IcosahedronGeometry(3, 1), '#ff4f9a', -14, 33, 26);
+    clerk.position.set(x, 16, z); clerk.scale.setScalar(1.3); g.add(clerk); return clerk;
+  }
   function ribDoll(h, mat) {
     var TH = THREE, g = new TH.Group(), skin = RIB_SKIN[h.skin], hair = RIB_HAIRS[h.hairColor], top = RIB_TOPS[h.top], bot = RIB_BOTS[h.bottom], dc = RIB_COLS[h.dressColor], mermaid = h.body === 'mermaid', dressed = h.dress > 0, i;
     function add(parent, geo, c, x, y, z) { var m = new TH.Mesh(geo, mat(c)); m.position.set(x, y, z); parent.add(m); return m; }
@@ -15033,6 +15043,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         cyl2(1.8, 2.2, 34, '#d9a83a', -300, U + 17, -262, 8); ball2(4, '#ff4f9a', -300, U + 36, -262); box2(16, 3, 3, '#ffd34e', -300, U + 30, -262);
       box2(60, 3, 60, '#ffd34e', -300, 0.4, 320); box2(14, 60, 14, '#ffd34e', -300, 30, 345); box2(60, 14, 8, '#ff5fa2', -300, 66, 345);
     })();
+    /* Violet also stands outside, beside the VIP Desk door */
+    (function () { var vc = ribViolet(RIB.mat, sc, 196, -14); RIB.keepers = RIB.keepers || {}; RIB.keepers.town = { d: vc, x: 196, z: -14 }; sign('Violet · VIP card', '#b388ff', 196, 132, -14).scale.set(80, 17.4, 1); })();
     /* lamps and flowers round the town (the trees were taken out) */
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }

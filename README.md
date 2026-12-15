@@ -529,3 +529,6 @@ There is a new **Vehicle Shop** in the middle of the town, just past the fountai
 
 ### The VIP stairs are outside now
 The golden staircase to the **VIP Sky Lounge** is no longer inside the VIP room. It now stands outside in the town, to the north-east (up and right of the Big Painting, on the map look for the new "VIP Sky Lounge stairs" spot; walk there and its card tells you where you are). Climb the stairs, 600 up, to the lounge in the sky: the purple sofa, the big mirror, the Sky Lounge closet, the daily **VIP gift** (3 stars), a swing and a chair. The **VIP zip line** at the top swoops you down and the ride ends **inside the VIP room** (on the red carpet by the teleport circle). It needs a VIP card to go in: without one you land at the bottom of the stairs instead, and a message tells you why. Anyone can climb them now, not just VIP card holders. The VIP room itself keeps the spa, the closet and the teleport circle.
+
+### Violet is outside and inside too
+Violet, the VIP card keeper, now stands in three places: outside in the town beside the VIP Desk building (on a gold podium with her desk), in the VIP Desk lobby, and inside the VIP room at the back (where the zip line lands you). She turns to face you and waves in each one.
