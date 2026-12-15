@@ -13614,8 +13614,8 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (id === 'lobby') {
         /* the VIP desk clerk stands beside the desk, waves, and looks at you */
         var vh = ribHero(); vh.name = 'Violet'; vh.skin = 1; vh.hairStyle = 1; vh.hairColor = 5; vh.top = 5; vh.bottom = 4; vh.earrings = 1; vh.necklace = 1; vh.crown = 0;
-        var clerk = ribDoll(vh, mat); clerk.position.set(112, 0, -122); clerk.scale.setScalar(1.15); g.add(clerk); RIB.keepers = RIB.keepers || {}; RIB.keepers.lobby = { d: clerk, x: 112, z: -122 };
-        label('Violet', 'VIP desk', '#b388ff', 112, 106, -122, 60, 19);
+        var clerk = ribDoll(vh, mat); cyl(26, 28, 16, '#ffd34e', 100, 8, -96, 24); cyl(22, 22, 1.4, '#ffffff', 100, 16.4, -96, 24); clerk.position.set(100, 16, -96); clerk.scale.setScalar(1.3); g.add(clerk); RIB.keepers = RIB.keepers || {}; RIB.keepers.lobby = { d: clerk, x: 100, z: -96 };
+        label('Violet', 'VIP desk', '#b388ff', 100, 128, -96, 66, 21);
         var lc = mesh(new TH.CircleGeometry(120, 40), '#e6d4ff', 0, 0.25, 0); lc.rotation.x = -Math.PI / 2; box(60, 0.8, 250, '#c9304f', 0, 0.5, 80); box(66, 0.6, 254, '#ffd34e', 0, 0.35, 80);
         box(150, 26, 34, '#8a5cd8', 0, 13, -130); box(160, 5, 40, '#ffd34e', 0, 28, -130); box(60, 36, 3, '#ffd34e', 0, 52, -150); box(50, 28, 1.5, '#6a3fb0', 0, 52, -148);
         [-1, 0, 1].forEach(function (k) { mesh(new TH.ConeGeometry(9, k === 0 ? 26 : 18, 6), '#ffd34e', k * 18, k === 0 ? 88 : 84, -150); });
