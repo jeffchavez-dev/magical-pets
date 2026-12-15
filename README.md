@@ -473,3 +473,7 @@ The daily challenges now have a huge room of their own with no stairs: the **Cha
 While you swim, the doll now lies face down on the water, kicks its legs and swings its arms in a front crawl, and stands up again when the swim ends.
 
 The race track is now a round track: you and three rivals run once around it, leaning into the curve with arms and legs pumping. While you skate the doll wears ice skates, leans forward, pushes off and glides with its arms out. While you swim it wears flippers.
+
+### Three more daily challenges
+
+The Challenge Arena now has six daily challenges (3 stars each, once a day): Ice Skating, Swimming, Race, plus **Balloon Pop** (pop 12 balloons in 35 seconds), **Slalom** (run through 10 gates in order, the next one glows gold, in 30 seconds) and **Dodge the Balls** (keep away from six bouncing balls for 30 seconds, you have 3 hearts). Finish all six in one day for 6 bonus stars.
