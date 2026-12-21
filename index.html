@@ -15125,6 +15125,54 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     })();
     /* Violet also stands outside, beside the VIP Desk door */
     (function () { var vc = ribViolet(RIB.mat, sc, 196, -14); RIB.keepers = RIB.keepers || {}; RIB.keepers.town = { d: vc, x: 196, z: -14 }; sign('Violet · VIP card', '#b388ff', 196, 132, -14).scale.set(80, 17.4, 1); })();
+    /* Ribbon Town stands inside a castle: a stone wall with towers round each size of the town, a keep to the north, and banner towers in the courtyard */
+    (function () {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 256; var x = cv.getContext('2d'), r, k;
+      x.fillStyle = '#9a8fc0'; x.fillRect(0, 0, 256, 256);
+      for (r = 0; r < 4; r++) for (k = -1; k < 3; k++) { x.fillStyle = ['#e4dcf4', '#d8cfee', '#ece5fa', '#cfc5e8'][(r * 3 + k + 5) % 4]; x.fillRect(k * 128 + (r % 2) * 64 + 4, r * 64 + 4, 120, 56); }
+      function stone(u, v) { var t = new TH.CanvasTexture(cv); t.wrapS = t.wrapT = TH.RepeatWrapping; t.repeat.set(u, v); return new TH.MeshBasicMaterial({ map: t, side: TH.DoubleSide, fog: false }); }
+      var cache = {};
+      function solidMat(c) { return cache[c] || (cache[c] = new TH.MeshBasicMaterial({ color: c, side: TH.DoubleSide, fog: false })); }
+      function put(G, geo, m, px, py, pz, ry) { var o = new TH.Mesh(geo, m); o.position.set(px, py, pz); if (ry) o.rotation.y = ry; G.add(o); return o; }
+      var towerStone = stone(5, 5), windowMat = solidMat('#ffe58a');
+      /* one round tower: stone, a gold band, lit windows facing the town, a pointed roof and a flag */
+      function tower(G, px, pz, rad, h, roof) {
+        var face = Math.atan2(-px, -pz), sx = Math.sin(face), sz = Math.cos(face);
+        put(G, new TH.CylinderGeometry(rad, rad * 1.08, h, 14, 1, true), towerStone, px, h / 2, pz);
+        put(G, new TH.CylinderGeometry(rad * 1.18, rad * 1.18, h * 0.05, 14), solidMat('#ffd34e'), px, h, pz);
+        put(G, new TH.ConeGeometry(rad * 1.3, h * 0.45, 14), solidMat(roof), px, h * 1.25, pz);
+        put(G, new TH.CylinderGeometry(2, 2, h * 0.2, 5), solidMat('#ffd34e'), px, h * 1.55, pz);
+        put(G, new TH.PlaneGeometry(rad * 0.9, rad * 0.45), solidMat('#ff5fa2'), px + Math.cos(face) * rad * 0.45, h * 1.6, pz - Math.sin(face) * rad * 0.45, face);
+        [0.45, 0.75].forEach(function (f) { put(G, new TH.PlaneGeometry(rad * 0.3, h * 0.1), windowMat, px + sx * (rad * 1.09), h * f, pz + sz * (rad * 1.09), face); });
+      }
+      [[RIB_R1, ring1], [RIB_R2, ring2], [RIB_R3, lv3]].forEach(function (rg) {
+        var R = rg[0] + 50, G = rg[1], H = 300, n = 16, i, a, L = 2 * Math.PI * R;
+        put(G, new TH.CylinderGeometry(R, R, H, 120, 1, true), stone(Math.round(L / 260), 2), 0, H / 2, 0);
+        var teeth = Math.round(L / 150), tooth = new TH.BoxGeometry(80, 60, 40);
+        for (i = 0; i < teeth; i++) { a = i / teeth * 6.283; put(G, tooth, solidMat('#d8cfee'), Math.sin(a) * R, H + 30, Math.cos(a) * R, a); }
+        for (i = 0; i < n; i++) {
+          a = (i + 0.5) / n * 6.283; tower(G, Math.sin(a) * (R - 20), Math.cos(a) * (R - 20), 110, 460, i % 2 ? '#8a5cd8' : '#e0457b');
+          var b = i / n * 6.283, face = b + Math.PI, bx = Math.sin(b) * (R - 8), bz = Math.cos(b) * (R - 8);
+          if (i % 8) { put(G, new TH.PlaneGeometry(90, 170), solidMat(i % 2 ? '#c9304f' : '#6a3fb0'), bx, 185, bz, face); put(G, new TH.CircleGeometry(24, 5), solidMat('#ffd34e'), Math.sin(b) * (R - 11), 200, Math.cos(b) * (R - 11), face); }
+        }
+        /* the two great gates, north and south: an arched wooden door between tall towers */
+        [0, Math.PI].forEach(function (g) {
+          var gx = Math.sin(g) * (R - 14), gz = Math.cos(g) * (R - 14), ry = g + Math.PI;
+          put(G, new TH.PlaneGeometry(240, 200), solidMat('#8a5a3a'), gx, 100, gz, ry); put(G, new TH.CircleGeometry(120, 24, 0, Math.PI), solidMat('#8a5a3a'), gx, 200, gz, ry);
+          put(G, new TH.PlaneGeometry(10, 310), solidMat('#ffd34e'), Math.sin(g) * (R - 17), 155, Math.cos(g) * (R - 17), ry);
+          [-1, 1].forEach(function (s2) { var ta = g + s2 * 210 / R; tower(G, Math.sin(ta) * (R - 40), Math.cos(ta) * (R - 40), 90, 560, '#ff5fa2'); });
+        });
+        /* the keep, rising behind the north wall */
+        put(G, new TH.BoxGeometry(700, 640, 300), stone(4, 4), 0, 320, -(R + 420));
+        [[-380, 820, 110], [380, 820, 110], [-150, 960, 90], [150, 960, 90], [0, 1150, 130]].forEach(function (q) { tower(G, q[0], -(R + 300), q[2], q[1], q[0] ? '#8a5cd8' : '#e0457b'); });
+      });
+      /* banner towers in the courtyard, kept clear of the places, stairs and zip lines */
+      for (k = 0; k < 14; k++) {
+        var ang = (k + 0.5) / 14 * 6.283, cx = Math.round(Math.sin(ang) * 1150), cz = Math.round(Math.cos(ang) * 1150);
+        var busy = RIB_PLACES.some(function (q) { return Math.hypot(cx - q.x, cz - q.z) < 260; }) || RIB_LIFTS.some(function (q) { if (q.a !== 'town') return false; var xa = q.k === 'box' ? q.x0 : Math.min(q.sx, q.ex) - q.w / 2, xb = q.k === 'box' ? q.x1 : Math.max(q.sx, q.ex) + q.w / 2, za = q.k === 'box' ? q.z0 : Math.min(q.sz, q.ez) - q.w / 2, zb = q.k === 'box' ? q.z1 : Math.max(q.sz, q.ez) + q.w / 2; return cx > xa - 140 && cx < xb + 140 && cz > za - 140 && cz < zb + 140; }) || RIB_ZIPS.some(function (q) { return q.a === 'town' && Math.min(Math.hypot(cx - q.from.x, cz - q.from.z), Math.hypot(cx - q.to.x, cz - q.to.z)) < 200; });
+        if (!busy) { tower(sc, cx, cz, 44, 230, k % 2 ? '#8a5cd8' : '#e0457b'); block(cx, cz, 50); }
+      }
+    })();
     /* lamps and flowers round the town (the trees were taken out) */
     [[-150, -118], [150, -118], [-142, 42], [118, -14]].forEach(function (q) { cyl(2.4, 3.4, 60, '#6a56a8', q[0], 30, q[1], null, 8); ball(8, '#fff3a8', q[0], 64, q[1]); block(q[0], q[1], 6); });
     for (i = 0; i < 90; i++) { var fa = i * 2.399, fr = 165 + (i * 53 % 220), fx = Math.cos(fa) * fr, fz = Math.sin(fa) * fr; if (RIB_PLACES.some(function (p) { return Math.hypot(fx - p.x, fz - p.z) < 85 || Math.hypot(fx - p.fx, fz - p.fz) < 50; })) continue; cyl(0.7, 0.7, 7, '#3f9d4a', fx, 3.5, fz, null, 5); ball(3.6, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff'][i % 4], fx, 8.5, fz); }
@@ -15137,7 +15185,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (i % 2 === 0) { var fb = (i + 1) / NP * 6.283, mx2 = Math.cos((fa2 + fb) / 2) * (R + 6), mz2 = Math.sin((fa2 + fb) / 2) * (R + 6), rl = box(2.2, 2.2, 2 * Math.PI * (R + 6) / NP * 1.02, '#ff9ec9', mx2, 20, mz2, G); rl.rotation.y = -(fa2 + fb) / 2; }
       }
       for (i = 0; i < 34; i++) {
-        var ha = i / 34 * 6.283 + ri * 0.2, hr = R + 240 + (i * 41 % 120), hs = 240 + (i * 53 % 160), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
+        var ha = i / 34 * 6.283 + ri * 0.2, hr = R + 620 + (i * 41 % 120), hs = 240 + (i * 53 % 160), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
       }
     });
     for (i = 0; i < 900; i++) { var f2a = i * 2.399 + 0.5, f2r = 390 + (i * 97 % 2700), f2x = Math.cos(f2a) * f2r, f2z = Math.sin(f2a) * f2r; if (f2r > RIB_R3 - 20) continue; if (Math.abs(f2z) < 150 && f2x > 480 && f2x < 1650) continue; if (f2x > -1130 && f2x < -300 && f2z > 180 && f2z < 340) continue; var fgr = f2r < RIB_R1 - 20 ? sc : f2r < RIB_R2 - 20 ? lv2 : lv3; cyl(0.8, 0.8, 8, '#3f9d4a', f2x, 4, f2z, fgr, 5); ball(4.4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#4fd8ff'][i % 5], f2x, 9.5, f2z, fgr); }
@@ -15254,7 +15302,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       DV.v = Math.max(-SP.max * 0.4, Math.min(SP.max, DV.v));
       t.face -= kx * SP.turn * Math.max(0.6, Math.min(1, Math.abs(DV.v) / 60)) * dt;   /* left is always left: going, reversing or stopped */
       var dnx = t.x + Math.sin(t.face) * DV.v * dt, dnz = t.z + Math.cos(t.face) * DV.v * dt, dg0 = ribGround(t.area, t.x, t.z), dg1 = ribGround(t.area, dnx, dnz);
-      if (dg1 - dg0 > 9 || dg1 - dg0 < -70 || Math.hypot(dnx, dnz) > 5700) DV.v = -DV.v * 0.25; else { t.x = dnx; t.z = dnz; }
+      if (dg1 - dg0 > 9 || dg1 - dg0 < -70 || Math.hypot(dnx, dnz) > RIB_ROOMS.town.r) DV.v = -DV.v * 0.25; else { t.x = dnx; t.z = dnz; }
       moved = Math.abs(DV.v) > 8; kx = 0; ky = 0;
       if (Math.abs(DV.v) > 15 || kx) { var dwc = Math.PI - t.face, ddc = Math.atan2(Math.sin(dwc - t.cam), Math.cos(dwc - t.cam)); t.cam += ddc * Math.min(1, dt * 2.5); }
     }
@@ -16042,7 +16090,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.ride = { w: w, sw: sw, t: 0, th: 0 }; RIB.sparkle(20); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('Wheeeee! Tap an arrow to hop off.', 3000);
   };
   /* ---------- the story chapters that come before Dress Up ---------- */
-  var RIB_CHAPS = [['Build your home', 'Pick the walls, the roof and the garden.', '#ff9b3d'], ['Practice the challenges', 'Pop 8 balloons.', '#ffd34e'], ['Laundry', 'Sort, wash and hang the clothes.', '#4fb3ec'], ['Drive', 'Collect 6 stars on the road.', '#7ccf6a'], ['Bake', 'Make a cake, step by step.', '#ff7eb6'], ['Dress Up', 'See your things, then get ready in the castle.', '#b388ff']];
+  var RIB_CHAPS = [['Build your home', 'Pick the walls, the roof and the garden.', '#ff9b3d'], ['Practice the challenges', 'Pop 8 balloons.', '#ffd34e'], ['Laundry', 'Sort, wash and hang the clothes.', '#4fb3ec'], ['Drive', 'Collect 6 stars on the road.', '#7ccf6a'], ['Bake', 'Make a cake, step by step.', '#ff7eb6'], ['Ribbon Town', 'See the things we will use, then dress up in the castle town.', '#b388ff']];
   function chapEl() { return $('#ribChap'); }
   function chapShow(html, cls) {
     var h = chapEl(); if (!h) return; RIB.keys = {}; RIB.target = null; RIB.chapRun = (RIB.chapRun || 0) + 1;
@@ -16079,11 +16127,15 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       [['#ffd34e', 284], ['#7fd8ff', 312], ['#9be37f', 340], ['#ff7eb6', 366]].forEach(function (q) { a += r(q[1], 40, 18, 26, q[0], 5) + r(q[1] + 2, 36, 14, 6, '#3a1450', 2); });
       a += r(0, 200, 400, 16, '#c98a4a') + r(0, 216, 400, 84, '#8a5cd8'); for (j = 0; j < 5; j++) a += r(8 + j * 80, 226, 68, 68, '#a57ae8', 6) + o(64 + j * 80, 260, 3, '#ffd34e');
       a += r(300, 122, 84, 78, '#f4f6fc', 8) + r(310, 140, 64, 46, '#3a2a55', 6) + r(320, 168, 44, 12, '#ff9b3d', 4) + o(316, 131, 4, '#ff5fa2') + o(330, 131, 4, '#ff5fa2');
-    } else {   /* the castle hall */
-      a = r(0, 0, 400, 300, '#b9b0d4'); for (k = 0; k < 9; k++) for (j = -1; j < 9; j++) a += r(j * 50 + (k % 2) * 25 + 1, k * 25 + 1, 48, 23, ['#cbc4e0', '#c1b9d9', '#d4cee8'][(j + k + 3) % 3]);
-      [60, 340].forEach(function (x) { a += d('M' + (x - 22) + ' 150 V70 q22 -36 44 0 V150 Z', '#5a4a86') + d('M' + (x - 17) + ' 146 V72 q17 -28 34 0 V146 Z', '#9fd8ff'); });
-      [130, 270].forEach(function (x) { a += d('M' + (x - 18) + ' 20 h36 v110 l-18 -18 l-18 18 Z', '#b8233f') + o(x, 60, 9, '#ffd34e') + r(x - 22, 16, 44, 6, '#ffd34e'); });
-      a += r(0, 220, 400, 80, '#f4ecdf'); for (j = 0; j < 14; j++) a += d('M' + (j * 32) + ' 220 h16 l' + ((j - 7) * 6) + ' 80 h-20 Z', '#c9b6e4'); a += d('M180 220 H220 L262 300 H138 Z', '#b8233f');
+    } else {   /* Ribbon Town inside its castle walls */
+      a = r(0, 0, 400, 300, '#bfe3ff') + cloud(40, 40) + cloud(300, 56);
+      function twr(x, y, w, h, roof) { return r(x, y, w, h, '#ddd4f2') + d('M' + (x - 6) + ' ' + y + ' L' + (x + w / 2) + ' ' + (y - 38) + ' L' + (x + w + 6) + ' ' + y + ' Z', roof) + r(x + w / 2 - 4, y + 18, 8, 16, '#ffe58a', 4) + r(x + w / 2, y - 54, 2, 18, '#ffd34e') + d('M' + (x + w / 2 + 2) + ' ' + (y - 54) + ' l16 5 l-16 5 Z', '#ff5fa2'); }
+      a += twr(170, 66, 60, 110, '#e0457b') + twr(132, 100, 30, 80, '#8a5cd8') + twr(238, 100, 30, 80, '#8a5cd8');
+      a += r(0, 150, 400, 66, '#cfc5e8'); for (k = 0; k < 17; k++) a += r(k * 25, 138, 15, 14, '#cfc5e8');
+      a += d('M178 216 V182 q22 -30 44 0 V216 Z', '#8a5a3a') + twr(18, 110, 40, 106, '#8a5cd8') + twr(342, 110, 40, 106, '#8a5cd8');
+      [90, 290].forEach(function (x) { a += d('M' + x + ' 158 h22 v38 l-11 -9 l-11 9 Z', '#c9304f') + o(x + 11, 170, 5, '#ffd34e'); });
+      a += r(0, 216, 400, 84, '#e9dfc8'); for (k = 0; k < 4; k++) for (j = -1; j < 14; j++) a += r(j * 32 + (k % 2) * 16, 218 + k * 21, 29, 18, ['#f3ead6', '#ded3ba'][(j + k + 2) % 2], 5);
+      a += d('M180 216 H220 L250 300 H150 Z', '#b8233f');
     }
     return '<svg class="chap-scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + a + '</svg>';
   }
@@ -16092,7 +16144,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function chapBtn(act, label, data, cls) { return '<button class="btn small ' + (cls === undefined ? 'primary' : cls) + '" data-act="' + act + '"' + (data || '') + '>' + label + '</button>'; }
   /* The chapters are a journey map, like the level maps in other games: home at the bottom, the castle at the top. */
   var CHAP_SPOT = [[96, 800], [256, 672], [104, 540], [258, 414], [104, 288], [220, 130]];
-  var CHAP_STORY = ['Every story starts at home. Make yours!', 'Warm up for the big challenges.', 'Clean clothes before the big day.', 'Hop in the car. The castle is far!', 'Bring a cake to the castle party.', 'You made it! Time to get ready.'];
+  var CHAP_STORY = ['Every story starts at home. Make yours!', 'Warm up for the big challenges.', 'Clean clothes before the big day.', 'Hop in the car. The castle is far!', 'Bring a cake to the castle party.', 'You made it to Ribbon Town, inside the castle walls!'];
   function chapIcon(i) {
     var k = '#3a1450', art = [
       '<path d="M10 30 L32 10 L54 30 Z" fill="#ff5fa2"/><rect x="16" y="29" width="32" height="24" fill="#fff0b8"/><rect x="27" y="37" width="10" height="16" rx="5" fill="#8a5a3a"/>',
@@ -16233,11 +16285,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }).join('');
       return rows ? '<h4>' + t[1] + '</h4>' + rows : '';
     }).join('');
-    chapShow('<p class="chap-kick">Chapter 6</p><h3>Things we will use</h3><div class="chap-things">' + html + '</div>' + chapBtn('ribchapdress', RIB.ward ? 'Back to dressing up' : 'Start dressing up') + (RIB.ward ? '' : chapBtn('ribchapmenu', 'Map', '', 'chap-link')), 'things');
+    chapShow('<p class="chap-kick">Chapter 6</p><h3>Things we will use</h3><div class="chap-things">' + html + '</div>' + chapBtn('ribchapdress', RIB.ward ? 'Back to dressing up' : 'Enter Ribbon Town') + (RIB.ward ? '' : chapBtn('ribchapmenu', 'Map', '', 'chap-link')), 'things');
   };
   handlers.ribthings = function () { if (RIB.on) RIB.showThings(); };
   handlers.ribchapdress = function () {
-    var d = RIB.data, fresh = d.chap < 6; if (fresh) { d.chap = 6; ribSave(); } chapHide(); RIB.seenThings = true; if (!RIB.ward) handlers.ribdress(); if (fresh) RIB.addStars(3, 'chapter 6');
+    var d = RIB.data, fresh = d.chap < 6; if (fresh) { d.chap = 6; ribSave(); } chapHide(); if (!RIB.ward && d.town.area !== 'town') RIB.travel('town'); if (fresh) RIB.addStars(3, 'chapter 6');
   };
   handlers.ribchap = function (b) {
     var i = +b.dataset.i; if (!RIB.on || i > RIB.data.chap || i > 5) return; RIB.chapN = 0; RIB.chapMiss = 0; RIB.chapAt = i; chapFull();

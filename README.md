@@ -562,3 +562,8 @@ Chapters are now a journey map, like the level maps in other games. A road winds
 The chapters no longer float over the dress-up town. Each one fills the screen with where you are playing: a building plot, the challenge arena, the laundry room, the road at sunset, the kitchen and the castle hall. The map also covers the screen and has its own **Magical Pets** button. Pressing **Play** also asks the browser for full screen where it allows it (iPhone Safari does not).
 
 **Left is left, right is right.** In the Ribbon Town **Race**, the arrows were swapped on screen; they now match. When driving a vehicle in town, left and right also work the same way while reversing and while stopped, and the camera starts behind the vehicle. In the Drive chapter the keyboard arrows (and A and D) now steer too.
+
+### Ribbon Town is a castle
+The whole town now stands inside castle walls: stone with battlements, round towers with pointed roofs, flags and lit windows, two great gates, red and purple banners, a keep behind the north wall, and banner towers in the courtyard. The walls move outwards when the town grows a level, and vehicles stop at them.
+
+Chapter 6 is now **Ribbon Town**: it shows the things we will use, then **Enter Ribbon Town** takes you into the castle town (the Wardrobe Shop there is where you dress up).
