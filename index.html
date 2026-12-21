@@ -14579,6 +14579,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     Object.keys(d).forEach(function (k) {
       var v = raw[k];
       if (Array.isArray(d[k])) { if (Array.isArray(v)) d[k] = v; }
+      else if (d[k] && typeof d[k] === 'object' && !Object.keys(d[k]).length) { if (v && typeof v === 'object' && !Array.isArray(v)) d[k] = v; }   /* open lists, filled as you play (vehicles, secrets, learned...), come back whole */
       else if (d[k] && typeof d[k] === 'object') { if (v && typeof v === 'object') Object.keys(d[k]).forEach(function (j) { if (v[j] !== undefined && (d[k][j] === null || typeof v[j] === typeof d[k][j])) d[k][j] = v[j]; }); }
       else if (typeof v === typeof d[k]) d[k] = v;
     });

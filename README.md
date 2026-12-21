@@ -552,3 +552,5 @@ Eight secrets, 5 stars each, plus 20 more for finding all of them. No codes to t
 - Six sparkling things to walk into in town: behind the Big Painting, behind the Wardrobe Shop, behind the Pet Garden, behind the VIP Desk, behind your starting spot, and far out to the north-west.
 - Jump 5 times quickly in town.
 - Sit quietly in town for 10 seconds.
+
+**Fixed: bought things stay yours.** Vehicles (bought or rented by the month), found secrets, today's challenge stars and the challenge rest timers were saved but not read back when the game was opened again. They are now. A vehicle bought before this fix was lost and has to be bought once more.
