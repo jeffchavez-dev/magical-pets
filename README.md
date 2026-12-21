@@ -554,3 +554,6 @@ Eight secrets, 5 stars each, plus 20 more for finding all of them. No codes to t
 - Sit quietly in town for 10 seconds.
 
 **Fixed: bought things stay yours.** Vehicles (bought or rented by the month), found secrets, today's challenge stars and the challenge rest timers were saved but not read back when the game was opened again. They are now. A vehicle bought before this fix was lost and has to be bought once more.
+
+### The chapter map
+Chapters are now a journey map, like the level maps in other games. A road winds from home at the bottom up to the castle at the top. Each chapter is a round stop with its own picture; locked ones are grey with a padlock and the next one pulses with **You are here**. Tapping a stop opens its title card with **Play**. Finishing shows 1 to 3 stars (3 with no mistakes, 2 with one or two, 1 with more), and you can play again to get more. The top bar shows the chapter, the stars out of 18 and the secrets found.

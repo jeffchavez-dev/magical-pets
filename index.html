@@ -277,10 +277,7 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .chap-box > * { max-width: 100%; }
 .chap-box h3 { font: 700 26px var(--font-display); margin: 0; line-height: 1.1; } .chap-box p { margin: 0; } .chap-kick { font: 700 12px var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #b8397a; }
 .chap-note { font-size: 13px; color: #6a4a86; min-height: 1.2em; }
-.chap-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 7px; }
-.chap-list button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 16px; background: #f1e6ff; color: #3a1450; text-align: left; font: 700 16px var(--font-display); cursor: pointer; }
-.chap-list button:disabled { opacity: .45; cursor: default; } .chap-list i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; } .chap-list small { display: block; font-weight: 500; font-size: 12px; }
-.chap-box svg { width: 100%; max-height: 190px; background: #bfe8ff; border-radius: 16px; }
+.chap-box > svg { width: 100%; max-height: 190px; background: #bfe8ff; border-radius: 16px; }
 .chap-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; } .chap-row > span { width: 58px; font: 700 13px var(--font-display); text-align: left; }
 .chap-sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #c9b6e4; cursor: pointer; } .chap-sw.on { box-shadow: 0 0 0 4px #3a1450; }
 .chap-chip, .chap-baskets button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #f1e6ff; color: #3a1450; font: 600 13px var(--font-display); cursor: pointer; } .chap-chip.on { background: #8a4de0; color: #fff; }
@@ -302,6 +299,31 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .chap-cake { position: relative; width: 170px; height: 80px; margin-top: 14px; border-radius: 16px; background: linear-gradient(#ff9ec9 0 24px, #e8b878 24px 50px, #fff0f7 50px 56px, #e8b878 56px); } .chap-cake i { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
 .chap-things { width: 100%; max-height: 46vh; overflow-y: auto; text-align: left; } .chap-things h4 { margin: 10px 0 4px; font: 700 17px var(--font-display); color: #8a4de0; } .chap-thing { display: flex; gap: 8px; font-size: 13px; margin-bottom: 5px; } .chap-thing span { flex: none; width: 84px; font-weight: 700; } .chap-thing p { display: flex; flex-wrap: wrap; gap: 3px; } .chap-thing i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #c9b6e4; }
 .chap-thing p:not(:has(i)) { display: block; }
+.rib .rib-top { z-index: 9; }
+.rib-chap.trail { flex-direction: column; padding: 62px 0 0; background: #2b1b66; }
+.map-head { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: #3a2580; color: #fff; border-bottom: 4px solid #ffd34e; text-align: left; }
+.map-head small { display: block; font: 600 11px var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #ffd34e; } .map-head b { font: 700 19px var(--font-display); }
+.map-pill { padding: 5px 11px; border-radius: 999px; background: #ffd34e; color: #3a1450; font: 700 14px var(--font-display); } .map-pill.secret { background: #ffb3d6; }
+.map-close { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #3a1450; font: 700 14px var(--font-display); cursor: pointer; }
+.map-scroll { flex: 1; overflow-y: auto; background: linear-gradient(#2b1b66, #7fd08a); }
+.chap-map { position: relative; width: min(440px, 100%); margin: 0 auto; aspect-ratio: 360 / 920; } .map-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-node { position: absolute; transform: translate(-50%, -38px); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: none; cursor: pointer; width: 150px; }
+.map-medal { position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 6px solid var(--c); box-shadow: 0 7px 0 rgba(58,20,80,.45); transition: transform .12s; }
+.map-medal svg { width: 52px; height: 52px; } .map-node:active .map-medal { transform: translateY(5px); box-shadow: 0 2px 0 rgba(58,20,80,.45); }
+.map-medal s { position: absolute; left: -10px; top: -8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #3a1450; color: #fff; border: 2px solid #fff; text-decoration: none; font: 700 14px var(--font-display); }
+.map-medal u { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; text-decoration: none; }
+.map-node b { padding: 3px 10px; border-radius: 10px; background: #3a1450; color: #fff; font: 700 13px var(--font-display); line-height: 1.2; }
+.map-node.locked { cursor: default; } .map-node.locked .map-medal { background: #cfc8dd; border-color: #8d86a8; } .map-node.locked svg { filter: grayscale(1); opacity: .25; } .map-node.locked b { background: #6d6688; }
+.map-node.castle .map-medal { width: 108px; height: 108px; } .map-node.castle svg { width: 80px; height: 80px; } .map-node.castle { transform: translate(-50%, -54px); }
+.map-node.now .map-medal { animation: chappulse 1.3s ease-in-out infinite; }
+.map-here { position: absolute; bottom: 100%; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; background: #ff5fa2; color: #fff; white-space: nowrap; font: 700 12px var(--font-display); font-style: normal; animation: chapbob 1s ease-in-out infinite alternate; }
+@keyframes chappulse { 0%, 100% { box-shadow: 0 7px 0 rgba(58,20,80,.45), 0 0 0 0 rgba(255,211,78,.95); } 50% { box-shadow: 0 7px 0 rgba(58,20,80,.45), 0 0 0 16px rgba(255,211,78,0); } }
+.chap-stars { display: flex; justify-content: center; gap: 2px; } .chap-stars i { font-style: normal; font-size: 18px; color: #b9b2cc; -webkit-text-stroke: 1.5px #3a1450; } .chap-stars i.on { color: #ffd34e; }
+.chap-box .chap-stars i { font-size: 34px; } .chap-box .chap-stars i:nth-child(2) { transform: translateY(-8px) scale(1.25); } .rib-chap.win .chap-stars i.on { animation: chapstar .45s var(--d) backwards cubic-bezier(.3,1.8,.5,1); }
+@keyframes chapstar { from { opacity: 0; scale: 3; rotate: -60deg; } }
+.chap-banner { width: calc(100% + 32px); max-width: none !important; margin: -16px -16px 0; padding: 12px 0 8px; border-radius: 20px 20px 0 0; background: var(--c); display: flex; flex-direction: column; align-items: center; } .chap-banner small { font: 700 13px var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #3a1450; } .chap-banner svg { width: 110px; height: 110px; filter: drop-shadow(0 5px 0 rgba(58,20,80,.3)); }
+.chap-box .btn.chap-play { min-width: 200px; min-height: 52px; font-size: 20px; }
+.chap-box .btn.chap-link { background: none; box-shadow: none; color: #6a4a86; text-decoration: underline; min-height: 32px; font-size: 14px; }
 .rib-pad { position: absolute; right: 10px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 5px; }
 .rib-pad button { border: 0; border-radius: 14px; background: rgba(255,95,162,.88); color: #fff; font-size: 19px; touch-action: none; cursor: pointer; }
 .rib-pad [data-rk="up"] { grid-column: 2; grid-row: 1; } .rib-pad [data-rk="left"] { grid-column: 1; grid-row: 2; } .rib-pad [data-rk="down"] { grid-column: 2; grid-row: 2; } .rib-pad [data-rk="right"] { grid-column: 3; grid-row: 2; }
@@ -14569,7 +14591,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, vehicles: {}, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, chap: 0, hunt: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, chap: 0, chapStars: {}, hunt: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -16003,17 +16025,52 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   }
   function chapHide() { var h = chapEl(); RIB.chapRun = (RIB.chapRun || 0) + 1; if (h) { h.hidden = true; h.innerHTML = ''; } }
   function chapBtn(act, label, data, cls) { return '<button class="btn small ' + (cls === undefined ? 'primary' : cls) + '" data-act="' + act + '"' + (data || '') + '>' + label + '</button>'; }
+  /* The chapters are a journey map, like the level maps in other games: home at the bottom, the castle at the top. */
+  var CHAP_SPOT = [[96, 800], [256, 672], [104, 540], [258, 414], [104, 288], [220, 130]];
+  var CHAP_STORY = ['Every story starts at home. Make yours!', 'Warm up for the big challenges.', 'Clean clothes before the big day.', 'Hop in the car. The castle is far!', 'Bring a cake to the castle party.', 'You made it! Time to get ready.'];
+  function chapIcon(i) {
+    var k = '#3a1450', art = [
+      '<path d="M10 30 L32 10 L54 30 Z" fill="#ff5fa2"/><rect x="16" y="29" width="32" height="24" fill="#fff0b8"/><rect x="27" y="37" width="10" height="16" rx="5" fill="#8a5a3a"/>',
+      '<ellipse cx="23" cy="24" rx="12" ry="15" fill="#ff5fa2"/><ellipse cx="42" cy="28" rx="12" ry="15" fill="#4fb3ec"/><path d="M23 39 Q28 48 32 56 M42 43 Q36 50 32 56" fill="none" stroke="' + k + '" stroke-width="2"/><ellipse cx="19" cy="18" rx="3" ry="5" fill="#fff" opacity=".7"/>',
+      '<path d="M14 18 L24 12 Q32 20 40 12 L50 18 L45 28 L42 26 L42 34 L22 34 L22 26 L19 28 Z" fill="#8a4de0"/><path d="M10 34 H54 L48 54 H16 Z" fill="#c98a4a"/><path d="M13 42 H51 M22 34 L25 54 M42 34 L39 54" stroke="#8a5a2a" stroke-width="2.5"/>',
+      '<path d="M8 40 Q8 32 16 31 L22 20 Q24 18 28 18 H40 Q44 18 46 21 L51 31 Q57 33 57 40 V45 H8 Z" fill="#e0457b"/><path d="M24 30 L28 23 H34 V30 Z M37 30 V23 H42 L46 30 Z" fill="#dff6ff"/><circle cx="19" cy="45" r="7" fill="' + k + '"/><circle cx="46" cy="45" r="7" fill="' + k + '"/><circle cx="19" cy="45" r="2.5" fill="#fff"/><circle cx="46" cy="45" r="2.5" fill="#fff"/>',
+      '<rect x="12" y="32" width="40" height="22" rx="4" fill="#e8b878"/><path d="M12 36 Q12 26 20 26 H44 Q52 26 52 36 Q47 42 42 36 Q37 42 32 36 Q27 42 22 36 Q17 42 12 36 Z" fill="#ff9ec9"/><rect x="30" y="14" width="4" height="12" fill="#4fb3ec"/><path d="M32 4 Q38 11 32 14 Q26 11 32 4 Z" fill="#ffb23e"/>',
+      '<path d="M8 56 V22 h4 v4 h4 v-4 h4 v12 h6 V14 L32 4 l6 10 v20 h6 V22 h4 v4 h4 v-4 h4 v34 Z" fill="#fff0f7" stroke="#8a4de0" stroke-width="2"/><path d="M25 14 L32 3 L39 14 Z" fill="#ff5fa2"/><path d="M27 56 V46 q5 -8 10 0 V56 Z" fill="#8a4de0"/><circle cx="32" cy="24" r="4" fill="#ffd34e"/>'];
+    return '<svg viewBox="0 0 64 64" aria-hidden="true">' + art[i] + '</svg>';
+  }
+  function chapStarRow(n) { return '<span class="chap-stars" aria-label="' + n + ' of 3 stars">' + [0, 1, 2].map(function (k) { return '<i class="' + (k < n ? 'on' : '') + '" style="--d:' + k * 0.22 + 's">★</i>'; }).join('') + '</span>'; }
+  function chapGot(i) { return i < RIB.data.chap ? RIB.data.chapStars[i] || 3 : 0; }
   RIB.chapMenu = function () {
-    var done = RIB.data.chap, found = Object.keys(RIB.data.hunt).length;
-    chapShow('<p class="chap-kick">Ribbon&rsquo;s story</p><h3>Chapters</h3><ol class="chap-list">' + RIB_CHAPS.map(function (c, i) {
-      var open = i <= done;
-      return '<li><button data-act="ribchap" data-i="' + i + '"' + (open ? '' : ' disabled') + '><i style="background:' + c[2] + '">' + (i < done ? '✓' : i + 1) + '</i><b>' + c[0] + '<small>' + (open ? c[1] : 'Finish chapter ' + i + ' first') + '</small></b></button></li>';
-    }).join('') + '</ol>' + (done >= 6 ? chapBtn('ribchapclose', 'Back to town', '', '') : '') + '<p class="chap-note">Secrets found: ' + found + ' of ' + RIB_HUNT_TOTAL + '. No codes needed, just look around.</p>');
+    var done = RIB.data.chap, found = Object.keys(RIB.data.hunt).length, total = 0, i;
+    for (i = 0; i < 6; i++) total += chapGot(i);
+    var road = 'M180 920 C180 860 96 870 96 800 C96 730 256 750 256 672 C256 594 104 620 104 540 C104 466 258 490 258 414 C258 338 104 366 104 288 C104 208 220 224 220 130';
+    var trees = [[40, 870], [310, 800], [52, 700], [322, 560], [44, 420], [316, 300], [50, 180], [320, 880], [180, 610], [186, 350]].map(function (t, k) {
+      return '<g transform="translate(' + t[0] + ' ' + t[1] + ')"><rect x="-3" y="6" width="6" height="14" fill="#8a5a3a"/><circle cy="0" r="15" fill="' + (k % 3 ? '#5fbf7a' : '#ff9ec9') + '"/><circle cx="-5" cy="-5" r="5" fill="#fff" opacity=".35"/></g>';
+    }).join('');
+    var sky = [[30, 40], [90, 90], [310, 60], [280, 190], [60, 240], [330, 130], [150, 30]].map(function (q) { return '<text x="' + q[0] + '" y="' + q[1] + '" font-size="12" fill="#fff6b0">✦</text>'; }).join('');
+    var bg = '<svg class="map-bg" viewBox="0 0 360 920" aria-hidden="true"><defs><linearGradient id="mapsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b66"/><stop offset=".22" stop-color="#7a52c8"/><stop offset=".45" stop-color="#ffb3d6"/><stop offset=".55" stop-color="#bdeca8"/><stop offset="1" stop-color="#7fd08a"/></linearGradient></defs>' +
+      '<rect width="360" height="920" fill="url(#mapsky)"/>' + sky + '<path d="M0 430 Q90 370 190 420 T360 405 V520 H0 Z" fill="#bdeca8"/><path d="M110 196 Q180 140 220 150 Q300 140 350 200 Z" fill="#9a7ad8"/>' +
+      '<ellipse cx="190" cy="760" rx="44" ry="18" fill="#8fd8ff"/>' + trees +
+      '<path d="' + road + '" fill="none" stroke="#b8793f" stroke-width="34" stroke-linecap="round"/><path d="' + road + '" fill="none" stroke="#ffe9b8" stroke-width="26" stroke-linecap="round"/><path d="' + road + '" fill="none" stroke="#e0a45a" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/></svg>';
+    var nodes = RIB_CHAPS.map(function (c, i) {
+      var open = i <= done, now = i === done, got = chapGot(i), q = CHAP_SPOT[i];
+      return '<button class="map-node' + (open ? '' : ' locked') + (now ? ' now' : '') + (i === 5 ? ' castle' : '') + '" style="left:' + (q[0] / 3.6) + '%;top:' + (q[1] / 9.2) + '%;--c:' + c[2] + '" data-act="ribchapcard" data-i="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="Chapter ' + (i + 1) + ', ' + c[0] + (open ? '' : ', locked') + '">' +
+        (now ? '<em class="map-here">You are here</em>' : '') + '<span class="map-medal">' + chapIcon(i) + (open ? '' : '<u aria-hidden="true">🔒</u>') + '<s>' + (i + 1) + '</s></span>' + (i < done ? chapStarRow(got) : '') + '<b>' + c[0] + '</b></button>';
+    }).join('');
+    var h = chapEl(); if (!h) return; RIB.keys = {}; RIB.target = null; RIB.chapRun = (RIB.chapRun || 0) + 1; h.hidden = false; h.className = 'rib-chap trail';
+    h.innerHTML = '<div class="map-head"><div><small>Ribbon&rsquo;s journey</small><b>' + (done >= 6 ? 'Journey complete!' : 'Chapter ' + (done + 1) + ' of 6') + '</b></div><span class="map-pill">★ ' + total + ' / 18</span><span class="map-pill secret">Secrets ' + found + ' / ' + RIB_HUNT_TOTAL + '</span>' + (done >= 6 ? '<button class="map-close" data-act="ribchapclose">Town</button>' : '') + '</div><div class="map-scroll"><div class="chap-map">' + bg + nodes + '</div></div>';
+    var sc = h.querySelector('.map-scroll'), n = h.querySelectorAll('.map-node')[Math.min(5, done)]; sc.scrollTop = n.offsetTop - sc.clientHeight / 2;
+  };
+  /* the title card of a chapter */
+  handlers.ribchapcard = function (b) {
+    var i = +b.dataset.i; if (!RIB.on || i > RIB.data.chap || i > 5) return; var c = RIB_CHAPS[i];
+    chapShow('<div class="chap-banner" style="--c:' + c[2] + '"><small>Chapter ' + (i + 1) + '</small>' + chapIcon(i) + '</div><h3>' + c[0] + '</h3><p>' + CHAP_STORY[i] + '</p><p class="chap-note">Goal: ' + c[1] + '</p>' + (i < RIB.data.chap ? chapStarRow(chapGot(i)) : '') + chapBtn('ribchap', i < RIB.data.chap ? 'Play again' : 'Play', ' data-i="' + i + '"', 'primary chap-play') + chapBtn('ribchapmenu', 'Back to map', '', 'chap-link'), 'card');
   };
   function chapDone(i, msg) {
-    var d = RIB.data, fresh = d.chap <= i; if (fresh) { d.chap = i + 1; ribSave(); RIB.addStars(3, 'chapter ' + (i + 1)); }
+    var d = RIB.data, fresh = d.chap <= i, got = !RIB.chapMiss ? 3 : RIB.chapMiss <= 2 ? 2 : 1;
+    d.chapStars[i] = Math.max(got, d.chapStars[i] || 0); if (fresh) { d.chap = i + 1; RIB.addStars(3, 'chapter ' + (i + 1)); } ribSave();
     try { auChime(); } catch (e) { /* sound is optional */ }
-    chapShow('<p class="chap-kick">Chapter ' + (i + 1) + ' done</p><h3>' + msg + '</h3><p>' + (i < 5 ? 'Next: ' + RIB_CHAPS[i + 1][0] + '.' : '') + '</p>' + chapBtn('ribchap', 'Next chapter', ' data-i="' + (i + 1) + '"') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    chapShow('<div class="chap-banner" style="--c:' + RIB_CHAPS[i][2] + '"><small>Chapter ' + (i + 1) + ' complete</small>' + chapIcon(i) + '</div>' + chapStarRow(got) + '<h3>' + msg + '</h3>' + (i < 5 ? '<p>Next up: <b>' + RIB_CHAPS[i + 1][0] + '</b></p>' : '') + chapBtn('ribchapcard', 'Next chapter', ' data-i="' + (i + 1) + '"', 'primary chap-play') + chapBtn('ribchapmenu', 'Back to map', '', 'chap-link'), 'card win');
   }
   /* 1: build your home */
   var CHAP_HOME = { walls: ['#ffc2dd', '#bfe3ff', '#fff0b8', '#d9c8ff'], roof: ['#ff5fa2', '#8a4de0', '#4fb3ec', '#e0457b'], door: ['#8a5a3a', '#ff9b3d', '#3fbf8a', '#2a2447'], extra: ['Flowers', 'Fence', 'Flag', 'Chimney'] };
@@ -16030,36 +16087,36 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var row = function (k, t) { return '<div class="chap-row"><span>' + t + '</span>' + CHAP_HOME[k].map(function (c, i) { return '<button class="chap-sw' + (h[k] === i ? ' on' : '') + '" style="background:' + c + '" data-act="ribchaphome" data-k="' + k + '" data-v="' + i + '" aria-label="' + t + ' ' + (i + 1) + '" aria-pressed="' + (h[k] === i) + '"></button>'; }).join('') + '</div>'; };
     chapShow('<p class="chap-kick">Chapter 1</p><h3>Build your home</h3>' + svg + row('walls', 'Walls') + row('roof', 'Roof') + row('door', 'Door') +
       '<div class="chap-row"><span>Garden</span>' + CHAP_HOME.extra.map(function (n) { return '<button class="chap-chip' + (x[n] ? ' on' : '') + '" data-act="ribchaphome" data-k="extra" data-v="' + n + '" aria-pressed="' + !!x[n] + '">' + n + '</button>'; }).join('') + '</div>' +
-      chapBtn('ribchapwin', 'Move in', ' data-i="0"') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+      chapBtn('ribchapwin', 'Move in', ' data-i="0"') + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
   }
   handlers.ribchaphome = function (b) { var h = RIB.chapHome; if (!h) return; if (b.dataset.k === 'extra') h.extra[b.dataset.v] = !h.extra[b.dataset.v]; else h[b.dataset.k] = +b.dataset.v; chapHomeDraw(); };
   /* 2: practice the challenges */
   function chapPop() {
     RIB.chapN = 0; var cols = ['#ff5fa2', '#ffd34e', '#4fb3ec', '#7ccf6a', '#b388ff'], html = '';
     for (var i = 0; i < 12; i++) html += '<button class="chap-balloon" data-act="ribchappop" aria-label="Balloon" style="left:' + (4 + (i % 4) * 24 + (i % 3) * 2) + '%;top:' + (6 + Math.floor(i / 4) * 30 + (i % 2) * 7) + '%;background:' + cols[i % 5] + ';animation-delay:-' + (i * 0.37).toFixed(2) + 's"></button>';
-    chapShow('<p class="chap-kick">Chapter 2</p><h3>Practice the challenges</h3><p>Pop 8 balloons. <b id="chapCount">0 of 8</b></p><div class="chap-field">' + html + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    chapShow('<p class="chap-kick">Chapter 2</p><h3>Practice the challenges</h3><p>Pop 8 balloons. <b id="chapCount">0 of 8</b></p><div class="chap-field">' + html + '</div>' + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
   }
   handlers.ribchappop = function (b) { if (b.disabled) return; b.disabled = true; b.classList.add('popped'); RIB.chapN++; var c = $('#chapCount'); if (c) c.textContent = RIB.chapN + ' of 8'; if (RIB.chapN === 8) chapDone(1, 'Great popping!'); };
   /* 3: laundry */
   var CHAP_WASH = [['White sock', '#ffffff', 0], ['Pink dress', '#ff7eb6', 1], ['Silk scarf', '#d9c8ff', 2], ['White shirt', '#ffffff', 0], ['Blue jeans', '#3a6fc4', 1], ['Lace ribbon', '#ffd9ec', 2], ['White towel', '#ffffff', 0], ['Red skirt', '#e0457b', 1]];
   function chapLaundry(msg) {
     var i = RIB.chapN, it = CHAP_WASH[i], head = '<p class="chap-kick">Chapter 3</p><h3>Laundry</h3>';
-    if (it) chapShow(head + '<p>Which basket? ' + (i + 1) + ' of ' + CHAP_WASH.length + '</p><div class="chap-cloth" style="background:' + it[1] + '"></div><p><b>' + it[0] + '</b></p><div class="chap-baskets">' + ['Whites', 'Colours', 'Delicates'].map(function (n, k) { return '<button data-act="ribchapsort" data-v="' + k + '">' + n + '</button>'; }).join('') + '</div><p class="chap-note" aria-live="polite">' + (msg || 'Delicates are silk and lace.') + '</p>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
-    else chapShow(head + '<p>All sorted. Now wash them.</p><div class="chap-washer"><i></i></div>' + chapBtn('ribchapwash', 'Start the washer') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    if (it) chapShow(head + '<p>Which basket? ' + (i + 1) + ' of ' + CHAP_WASH.length + '</p><div class="chap-cloth" style="background:' + it[1] + '"></div><p><b>' + it[0] + '</b></p><div class="chap-baskets">' + ['Whites', 'Colours', 'Delicates'].map(function (n, k) { return '<button data-act="ribchapsort" data-v="' + k + '">' + n + '</button>'; }).join('') + '</div><p class="chap-note" aria-live="polite">' + (msg || 'Delicates are silk and lace.') + '</p>' + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
+    else chapShow(head + '<p>All sorted. Now wash them.</p><div class="chap-washer"><i></i></div>' + chapBtn('ribchapwash', 'Start the washer') + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
   }
-  handlers.ribchapsort = function (b) { var it = CHAP_WASH[RIB.chapN]; if (!it) return; if (+b.dataset.v === it[2]) { RIB.chapN++; chapLaundry('Yes!'); } else chapLaundry('Try another basket.'); };
+  handlers.ribchapsort = function (b) { var it = CHAP_WASH[RIB.chapN]; if (!it) return; if (+b.dataset.v === it[2]) { RIB.chapN++; chapLaundry('Yes!'); } else { RIB.chapMiss++; chapLaundry('Try another basket.'); } };
   handlers.ribchapwash = function (b) {
     var w = chapEl().querySelector('.chap-washer'); if (!w) return; b.disabled = true; b.textContent = 'Washing...'; w.classList.add('spin'); var run = RIB.chapRun;
     setTimeout(function () {
       if (RIB.chapRun !== run || !chapEl()) return;
-      chapShow('<p class="chap-kick">Chapter 3</p><h3>Hang them up</h3><p>Tap each one onto the line.</p><div class="chap-line">' + CHAP_WASH.map(function (c) { return '<button data-act="ribchaphang" style="background:' + c[1] + '" aria-label="Hang the ' + c[0] + '"></button>'; }).join('') + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+      chapShow('<p class="chap-kick">Chapter 3</p><h3>Hang them up</h3><p>Tap each one onto the line.</p><div class="chap-line">' + CHAP_WASH.map(function (c) { return '<button data-act="ribchaphang" style="background:' + c[1] + '" aria-label="Hang the ' + c[0] + '"></button>'; }).join('') + '</div>' + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
       RIB.chapN = 0;
     }, 3200);
   };
   handlers.ribchaphang = function (b) { if (b.classList.contains('hung')) return; b.classList.add('hung'); if (++RIB.chapN === CHAP_WASH.length) chapDone(2, 'All clean and hanging!'); };
   /* 4: drive. Three lanes, collect stars; a cone only takes one star away, so nobody loses. */
   function chapDrive() {
-    chapShow('<p class="chap-kick">Chapter 4</p><h3>Drive</h3><p>Stars <b id="chapCount">0 of 6</b>. Cones take one away.</p><div class="chap-road"><div class="chap-car"></div></div><div class="chap-steer">' + chapBtn('ribchapsteer', '&#9664; Left', ' data-v="-1"') + chapBtn('ribchapsteer', 'Right &#9654;', ' data-v="1"') + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    chapShow('<p class="chap-kick">Chapter 4</p><h3>Drive</h3><p>Stars <b id="chapCount">0 of 6</b>. Cones take one away.</p><div class="chap-road"><div class="chap-car"></div></div><div class="chap-steer">' + chapBtn('ribchapsteer', '&#9664; Left', ' data-v="-1"') + chapBtn('ribchapsteer', 'Right &#9654;', ' data-v="1"') + '</div>' + chapBtn('ribchapmenu', 'Map', '', 'chap-link'));
     var road = chapEl().querySelector('.chap-road'), car = road.querySelector('.chap-car'), run = RIB.chapRun, things = [], last = null, wait = 0, n = 0;
     RIB.chapLane = 1; RIB.chapN = 0; car.style.left = '50%';
     function step(ts) {
@@ -16068,7 +16125,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (wait <= 0) { wait = 0.85; n++; var lane = (n * 7 + (n >> 1)) % 3, cone = n % 4 === 3, el = document.createElement('i'); el.className = cone ? 'chap-cone' : 'chap-star'; el.textContent = cone ? '▲' : '★'; el.style.left = (lane * 33.3 + 16.7) + '%'; road.appendChild(el); things.push({ el: el, lane: lane, y: -10, cone: cone }); }
       things = things.filter(function (q) {
         q.y += 46 * dt; q.el.style.top = q.y + '%';
-        if (q.y > 72 && q.y < 90 && q.lane === RIB.chapLane) { RIB.chapN = Math.max(0, RIB.chapN + (q.cone ? -1 : 1)); var c = $('#chapCount'); if (c) c.textContent = RIB.chapN + ' of 6'; q.el.remove(); return false; }
+        if (q.y > 72 && q.y < 90 && q.lane === RIB.chapLane) { if (q.cone) RIB.chapMiss++; RIB.chapN = Math.max(0, RIB.chapN + (q.cone ? -1 : 1)); var c = $('#chapCount'); if (c) c.textContent = RIB.chapN + ' of 6'; q.el.remove(); return false; }
         if (q.y > 105) { q.el.remove(); return false; }
         return true;
       });
@@ -16082,7 +16139,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   /* 5: bake */
   var CHAP_BAKE = ['Flour', 'Eggs', 'Sugar', 'Milk'], CHAP_TOP = [['Strawberries', '#e0457b'], ['Sprinkles', '#4fb3ec'], ['Stars', '#ffd34e']];
   function chapBake(msg) {
-    var B = RIB.chapBake, head = '<p class="chap-kick">Chapter 5</p><h3>Bake a cake</h3>', back = chapBtn('ribchapmenu', 'All chapters', '', '');
+    var B = RIB.chapBake, head = '<p class="chap-kick">Chapter 5</p><h3>Bake a cake</h3>', back = chapBtn('ribchapmenu', 'Map', '', 'chap-link');
     var bowl = '<div class="chap-bowl"><i style="height:' + Math.min(100, B.in * 25) + '%"></i></div>';
     if (B.in < 4) chapShow(head + '<p>Put in: <b>' + CHAP_BAKE[B.in] + '</b></p>' + bowl + '<div class="chap-baskets">' + ['Sugar', 'Milk', 'Flour', 'Eggs'].map(function (n) { return '<button data-act="ribchapbake" data-v="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="chap-note" aria-live="polite">' + (msg || '') + '</p>' + back);
     else if (B.stir < 8) chapShow(head + '<p>Stir it! ' + B.stir + ' of 8</p><div class="chap-bowl mix" style="--turn:' + B.stir * 45 + 'deg"><i style="height:100%"></i></div>' + chapBtn('ribchapstir', 'Stir') + back);
@@ -16091,12 +16148,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       B.t0 = Date.now();
     } else chapShow(head + '<p>Decorate it. Pick at least one.</p><div class="chap-cake">' + CHAP_TOP.map(function (t, k) { if (!B.top[k]) return ''; var s = ''; for (var i = 0; i < 5; i++) s += '<i style="background:' + t[1] + ';left:' + (10 + i * 19 + k * 4) + '%;top:' + (-4 + k * 7) + 'px"></i>'; return s; }).join('') + '</div><div class="chap-row">' + CHAP_TOP.map(function (t, k) { return '<button class="chap-chip' + (B.top[k] ? ' on' : '') + '" data-act="ribchaptop" data-v="' + k + '" aria-pressed="' + !!B.top[k] + '">' + t[0] + '</button>'; }).join('') + '</div>' + (Object.keys(B.top).some(function (k) { return B.top[k]; }) ? chapBtn('ribchapwin', 'Serve the cake', ' data-i="4"') : '') + back);
   }
-  handlers.ribchapbake = function (b) { var B = RIB.chapBake; if (b.dataset.v === CHAP_BAKE[B.in]) { B.in++; chapBake(); } else chapBake('Not yet. Add the ' + CHAP_BAKE[B.in].toLowerCase() + ' first.'); };
+  handlers.ribchapbake = function (b) { var B = RIB.chapBake; if (b.dataset.v === CHAP_BAKE[B.in]) { B.in++; chapBake(); } else { RIB.chapMiss++; chapBake('Not yet. Add the ' + CHAP_BAKE[B.in].toLowerCase() + ' first.'); } };
   handlers.ribchapstir = function () { RIB.chapBake.stir++; chapBake(); };
   handlers.ribchapout = function () {
     /* the marker goes across and back in 4 seconds, as the CSS animation does */
     var B = RIB.chapBake, u = ((Date.now() - B.t0) / 2000) % 2, p = u < 1 ? u : 2 - u;
-    if (p >= 0.52 && p <= 0.82) { B.baked = true; chapBake(); } else chapBake(p < 0.52 ? 'Still a bit soft. Try again.' : 'A bit too long. Try again.');
+    if (p >= 0.52 && p <= 0.82) { B.baked = true; chapBake(); } else { RIB.chapMiss++; chapBake(p < 0.52 ? 'Still a bit soft. Try again.' : 'A bit too long. Try again.'); }
   };
   handlers.ribchaptop = function (b) { var t = RIB.chapBake.top; t[b.dataset.v] = !t[b.dataset.v]; chapBake(); };
   /* 6: everything you will use, then dress up */
@@ -16109,14 +16166,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }).join('');
       return rows ? '<h4>' + t[1] + '</h4>' + rows : '';
     }).join('');
-    chapShow('<p class="chap-kick">Chapter 6</p><h3>Things we will use</h3><div class="chap-things">' + html + '</div>' + chapBtn('ribchapdress', RIB.ward ? 'Back to dressing up' : 'Start dressing up') + (RIB.ward ? '' : chapBtn('ribchapmenu', 'All chapters', '', '')), 'things');
+    chapShow('<p class="chap-kick">Chapter 6</p><h3>Things we will use</h3><div class="chap-things">' + html + '</div>' + chapBtn('ribchapdress', RIB.ward ? 'Back to dressing up' : 'Start dressing up') + (RIB.ward ? '' : chapBtn('ribchapmenu', 'Map', '', 'chap-link')), 'things');
   };
   handlers.ribthings = function () { if (RIB.on) RIB.showThings(); };
   handlers.ribchapdress = function () {
     var d = RIB.data, fresh = d.chap < 6; if (fresh) { d.chap = 6; ribSave(); } chapHide(); RIB.seenThings = true; if (!RIB.ward) handlers.ribdress(); if (fresh) RIB.addStars(3, 'chapter 6');
   };
   handlers.ribchap = function (b) {
-    var i = +b.dataset.i; if (!RIB.on || i > RIB.data.chap || i > 5) return; RIB.chapN = 0;
+    var i = +b.dataset.i; if (!RIB.on || i > RIB.data.chap || i > 5) return; RIB.chapN = 0; RIB.chapMiss = 0;
     if (i === 0) { RIB.chapHome = { walls: 0, roof: 0, door: 0, extra: {} }; chapHomeDraw(); }
     else if (i === 1) chapPop(); else if (i === 2) chapLaundry(); else if (i === 3) chapDrive();
     else if (i === 4) { RIB.chapBake = { in: 0, stir: 0, baked: false, top: {} }; chapBake(); }
