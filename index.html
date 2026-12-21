@@ -271,6 +271,37 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-act button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(138,77,224,.95); color: #fff; font: 600 13px var(--font-display); cursor: pointer; }
 .rib-act button.on { background: #ffd86b; color: #4a3200; }
 .rib.dressing .rib-act, .rib.shopping .rib-act { display: none; }
+.rib-chap { position: absolute; inset: 0; z-index: 8; overflow-y: auto; display: flex; padding: 70px 12px 20px; background: rgba(42,26,85,.82); color: #3a1450; }
+.rib-chap[hidden] { display: none; }
+.chap-box { margin: auto; width: min(400px, 100%); padding: 16px; border-radius: 24px; background: #fff8fc; border: 4px solid #ffd34e; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.chap-box > * { max-width: 100%; }
+.chap-box h3 { font: 700 26px var(--font-display); margin: 0; line-height: 1.1; } .chap-box p { margin: 0; } .chap-kick { font: 700 12px var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #b8397a; }
+.chap-note { font-size: 13px; color: #6a4a86; min-height: 1.2em; }
+.chap-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 7px; }
+.chap-list button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 16px; background: #f1e6ff; color: #3a1450; text-align: left; font: 700 16px var(--font-display); cursor: pointer; }
+.chap-list button:disabled { opacity: .45; cursor: default; } .chap-list i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; } .chap-list small { display: block; font-weight: 500; font-size: 12px; }
+.chap-box svg { width: 100%; max-height: 190px; background: #bfe8ff; border-radius: 16px; }
+.chap-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; } .chap-row > span { width: 58px; font: 700 13px var(--font-display); text-align: left; }
+.chap-sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #c9b6e4; cursor: pointer; } .chap-sw.on { box-shadow: 0 0 0 4px #3a1450; }
+.chap-chip, .chap-baskets button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #f1e6ff; color: #3a1450; font: 600 13px var(--font-display); cursor: pointer; } .chap-chip.on { background: #8a4de0; color: #fff; }
+.chap-baskets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .chap-baskets button { min-height: 56px; min-width: 92px; border-radius: 10px 10px 22px 22px; background: #e8b878; border-top: 6px solid #a9713a; font-size: 15px; }
+.chap-field { position: relative; width: 100%; height: 300px; border-radius: 16px; background: linear-gradient(#bfe8ff, #ffe0f1); overflow: hidden; }
+.chap-balloon { position: absolute; width: 52px; height: 64px; border: 0; border-radius: 50% 50% 48% 48%; box-shadow: inset -8px -10px 0 rgba(0,0,0,.14); cursor: pointer; animation: chapbob 2.4s ease-in-out infinite alternate; } .chap-balloon.popped { visibility: hidden; }
+@keyframes chapbob { to { transform: translateY(14px); } }
+.chap-cloth { width: 90px; height: 90px; border-radius: 14px 40px 14px 40px; border: 3px solid #3a1450; }
+.chap-washer { width: 130px; height: 130px; border-radius: 22px; background: #dfe6f5; display: grid; place-items: center; } .chap-washer i { width: 88px; height: 88px; border-radius: 50%; border: 8px solid #8a86a8; background: conic-gradient(#fff 0 90deg, #ff7eb6 0 180deg, #7fd8ff 0 270deg, #e0457b 0); } .chap-washer.spin i { animation: chapspin .6s linear infinite; }
+@keyframes chapspin { to { transform: rotate(360deg); } }
+.chap-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; padding-top: 14px; margin-bottom: 30px; border-top: 4px solid #8a5a3a; } .chap-line button { width: 54px; height: 54px; border: 3px solid #3a1450; border-radius: 6px 6px 20px 20px; cursor: pointer; transform: translateY(26px) rotate(8deg); opacity: .65; transition: transform .2s; } .chap-line button.hung { transform: none; opacity: 1; }
+.chap-road { position: relative; width: 100%; height: 280px; border-radius: 16px; overflow: hidden; background: repeating-linear-gradient(90deg, #5a5670 0 calc(33.3% - 2px), #fff8 calc(33.3% - 2px) 33.3%); }
+.chap-road i { position: absolute; transform: translate(-50%, -50%); font-style: normal; font-size: 34px; } .chap-star { color: #ffd34e; } .chap-cone { color: #ff7a2f; }
+.chap-car { position: absolute; bottom: 12%; width: 46px; height: 64px; margin-left: -23px; border-radius: 16px; background: #ff5fa2; box-shadow: inset 0 14px 0 -4px #dff6ff; transition: left .15s; }
+.chap-steer { display: flex; gap: 14px; }
+.chap-bowl { width: 130px; height: 80px; border-radius: 8px 8px 70px 70px; background: #bfe3ff; overflow: hidden; display: flex; align-items: flex-end; } .chap-bowl i { width: 100%; background: #ffe3a8; transform: rotate(var(--turn, 0deg)) scale(1); } .chap-bowl.mix i { border-radius: 40%; }
+.chap-oven { position: relative; width: 100%; height: 30px; border-radius: 999px; background: #f1e6ff; } .chap-oven i { position: absolute; left: 52%; width: 30%; top: 0; bottom: 0; background: #7ccf6a; } .chap-oven s { position: absolute; top: -4px; width: 10px; height: 38px; margin-left: -5px; border-radius: 6px; background: #3a1450; animation: chapslide 2s linear infinite alternate; }
+@keyframes chapslide { from { left: 0; } to { left: 100%; } }
+.chap-cake { position: relative; width: 170px; height: 80px; margin-top: 14px; border-radius: 16px; background: linear-gradient(#ff9ec9 0 24px, #e8b878 24px 50px, #fff0f7 50px 56px, #e8b878 56px); } .chap-cake i { position: absolute; width: 13px; height: 13px; border-radius: 50%; }
+.chap-things { width: 100%; max-height: 46vh; overflow-y: auto; text-align: left; } .chap-things h4 { margin: 10px 0 4px; font: 700 17px var(--font-display); color: #8a4de0; } .chap-thing { display: flex; gap: 8px; font-size: 13px; margin-bottom: 5px; } .chap-thing span { flex: none; width: 84px; font-weight: 700; } .chap-thing p { display: flex; flex-wrap: wrap; gap: 3px; } .chap-thing i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #c9b6e4; }
+.chap-thing p:not(:has(i)) { display: block; }
 .rib-pad { position: absolute; right: 10px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 5px; }
 .rib-pad button { border: 0; border-radius: 14px; background: rgba(255,95,162,.88); color: #fff; font-size: 19px; touch-action: none; cursor: pointer; }
 .rib-pad [data-rk="up"] { grid-column: 2; grid-row: 1; } .rib-pad [data-rk="left"] { grid-column: 1; grid-row: 2; } .rib-pad [data-rk="down"] { grid-column: 2; grid-row: 2; } .rib-pad [data-rk="right"] { grid-column: 3; grid-row: 2; }
@@ -14538,7 +14569,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, vehicles: {}, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, chap: 0, hunt: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -14576,8 +14607,9 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-bag" id="ribBag" aria-live="polite"></div>' +
       '<div class="rib-card" id="ribCard" hidden></div>' +
       '<div class="rib-ward" id="ribWard" hidden></div>' +
+      '<div class="rib-chap" id="ribChap" hidden></div>' +
       '<div class="rib-lyric" id="ribLyric" aria-live="off"></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button><button data-act="ribdrive" id="ribDriveBtn" aria-pressed="false">Drive</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribchapmenu">Chapters</button><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button><button data-act="ribdrive" id="ribDriveBtn" aria-pressed="false">Drive</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around, up and down too.</p></section>';
   };
@@ -14768,12 +14800,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (inTown) { t.x = p.fx; t.z = p.fz; t.face = Math.atan2(-p.fx, -p.fz); t.cam = Math.atan2(p.x - p.fx, -(p.z - p.fz)); } else if (back) { t.face = Math.atan2(-t.x, -t.z); t.cam = Math.atan2(Math.sin(t.face + Math.PI), Math.cos(t.face + Math.PI)); RIB.quiet = 'contest'; } else { t.face = 0; t.cam = 0; RIB.quiet = 'vipcloset'; }
     RIB.ward = { back: back, tab: 'body', spin: 0, sure: null, msg: '', scroll: 0 }; RIB.snap = REDUCE; RIB.w = 0;
     var el = $('.rib'); if (el) el.classList.add('dressing');
-    RIB.renderWard(); var wp = $('#ribWard'); if (wp) { wp.classList.add('fresh'); setTimeout(function () { wp.classList.remove('fresh'); }, 400); } ribSave();
+    RIB.renderWard(); var wp = $('#ribWard'); if (wp) { wp.classList.add('fresh'); setTimeout(function () { wp.classList.remove('fresh'); }, 400); } ribSave(); if (!RIB.seenThings) { RIB.seenThings = true; RIB.showThings(); }
   };
   RIB.closeWard = function () {
     if (!RIB.ward) return; RIB.deckVip = false;
     var back = RIB.ward.back;
-    RIB.ward = null; RIB.w = 0; RIB.snap = true;
+    RIB.ward = null; RIB.w = 0; RIB.snap = true; RIB.castleOff(); chapHide();
     var el = $('.rib'); if (el) el.classList.remove('dressing');
     var w = $('#ribWard'); if (w) { w.hidden = true; w.innerHTML = ''; }
     ribSave();
@@ -14817,7 +14849,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }
     host.hidden = false;
     host.innerHTML = '<div class="rib-tabs" role="tablist">' + RIB_TABS.map(function (t) { return '<button role="tab" aria-selected="' + (W.tab === t[0]) + '" class="' + (W.tab === t[0] ? 'on' : '') + '" data-act="ribtab" data-t="' + t[0] + '">' + t[1] + (t[0] === 'saved' && RIB.data.wardrobe.length ? ' (' + RIB.data.wardrobe.length + ')' : '') + '</button>'; }).join('') + '</div>' +
-      '<div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribdone">Done</button></div>';
+      '<div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribthings">All things</button><button class="btn small" data-act="ribdone">Done</button></div>';
     W.shownTab = W.tab; host.querySelector('.rib-wbody').scrollTop = top;
   };
   RIB.pick = function (k, i) {
@@ -14876,7 +14908,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     RIB.target = null; RIB.snap = true; RIB.quiet = p.id; RIB.card(p); ribSave();
   };
   RIB.start = function () {
-    RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.gy = null; RIB.hiT = null; RIB.fogBase = null; RIB.bnY = 0; RIB.bnV = 0; RIB.airY = 0; RIB.safe = null; RIB.zoom = 1; RIB.zs = null; RIB.sing = null; RIB.chal = null; RIB.hallRoomStar = null; RIB.singPick = null; RIB.singVoice = true; if (RIB.castleGemsRoll) RIB.castleGemsRoll(); RIB.zip = null; RIB.slide = null; RIB.doorOpen = false; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
+    RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.castle = null; RIB.hunt = null; RIB.seenThings = false; RIB.gy = null; RIB.hiT = null; RIB.fogBase = null; RIB.bnY = 0; RIB.bnV = 0; RIB.airY = 0; RIB.safe = null; RIB.zoom = 1; RIB.zs = null; RIB.sing = null; RIB.chal = null; RIB.hallRoomStar = null; RIB.singPick = null; RIB.singVoice = true; if (RIB.castleGemsRoll) RIB.castleGemsRoll(); RIB.zip = null; RIB.slide = null; RIB.doorOpen = false; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
     var view = $('#ribView'); if (!view) return;
     RIB.kd = function (ev) { if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.spa) { RIB.endSpa(false); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
     RIB.pu = function () { RIB.keys = {}; };
@@ -14886,7 +14918,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     try { if (window.THREE) r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { r = null; }
     if (!r) { view.innerHTML = '<p class="rib-no">This device cannot show the 3D town. Use the buttons to visit each place.</p>'; RIB.paintPlace(); RIB.applyPaint(); RIB.bag(); return; }
     RIB.r = r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setClearColor(0x000000, 0); view.appendChild(r.domElement);
-    RIB.build(); RIB.applyLevel(false); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag();
+    RIB.build(); RIB.applyLevel(false); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag(); if (RIB.data.chap < 6) RIB.chapMenu();
     var down = null, ptrs = {}, pinch0 = null;
     function ribZoomBy(f) { RIB.zoom = Math.max(0.4, Math.min(2.6, (RIB.zoom || 1) * f)); }
     function pinchDist() { var k = Object.keys(ptrs); return k.length === 2 ? Math.hypot(ptrs[k[0]].x - ptrs[k[1]].x, ptrs[k[0]].y - ptrs[k[1]].y) : 0; }
@@ -15294,6 +15326,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var cx = wx - Math.sin(t.cam) * camD, cz = wz + Math.cos(t.cam) * camD, cy = gy + (82 + 260 * hT + 330 * up2 * hT) * zm, k = RIB.snap || REDUCE ? 1 : Math.min(1, dt * 7);
       RIB.camPos.x += (cx - RIB.camPos.x) * k; RIB.camPos.y += (cy - RIB.camPos.y) * k; RIB.camPos.z += (cz - RIB.camPos.z) * k; RIB.snap = false;
       var fwd = 40 + 40 * hT, lx = wx + Math.sin(t.cam) * fwd, ly = 36 + gy - (50 + 60 * up2) * hT, lz = wz - Math.cos(t.cam) * fwd;
+      RIB.huntTick(t, dt); if (RIB.ward) RIB.castleTick(t);
       RIB.vipTick += dt; if (RIB.vipTick > 2) { RIB.vipTick = 0; if (!ribVip() && !RIB.deckVip) RIB.checkVip(); }
       if (RIB.ward) {
         /* the camera comes round to face the doll; closer for hair, jewels and face. The doll sits clear of the wardrobe panel. */
@@ -15960,7 +15993,209 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     var t = RIB.data.town; RIB.card(null); RIB.quiet = w.id; t.x = w.x; t.z = w.z; t.face = 0; RIB.target = null; RIB.keys = {}; RIB.hop = -1;
     RIB.ride = { w: w, sw: sw, t: 0, th: 0 }; RIB.sparkle(20); try { auChime(); } catch (e) { /* sound is optional */ } RIB.toast('Wheeeee! Tap an arrow to hop off.', 3000);
   };
-  handlers.ribjump = function () { if (RIB.on && RIB.doll && !RIB.drive) RIB.hop = 0; };
+  /* ---------- the story chapters that come before Dress Up ---------- */
+  var RIB_CHAPS = [['Build your home', 'Pick the walls, the roof and the garden.', '#ff9b3d'], ['Practice the challenges', 'Pop 8 balloons.', '#ffd34e'], ['Laundry', 'Sort, wash and hang the clothes.', '#4fb3ec'], ['Drive', 'Collect 6 stars on the road.', '#7ccf6a'], ['Bake', 'Make a cake, step by step.', '#ff7eb6'], ['Dress Up', 'See your things, then get ready in the castle.', '#b388ff']];
+  function chapEl() { return $('#ribChap'); }
+  function chapShow(html, cls) {
+    var h = chapEl(); if (!h) return; RIB.keys = {}; RIB.target = null; RIB.chapRun = (RIB.chapRun || 0) + 1;
+    h.hidden = false; h.className = 'rib-chap ' + (cls || ''); h.innerHTML = '<div class="chap-box">' + html + '</div>'; h.scrollTop = 0;
+  }
+  function chapHide() { var h = chapEl(); RIB.chapRun = (RIB.chapRun || 0) + 1; if (h) { h.hidden = true; h.innerHTML = ''; } }
+  function chapBtn(act, label, data, cls) { return '<button class="btn small ' + (cls === undefined ? 'primary' : cls) + '" data-act="' + act + '"' + (data || '') + '>' + label + '</button>'; }
+  RIB.chapMenu = function () {
+    var done = RIB.data.chap, found = Object.keys(RIB.data.hunt).length;
+    chapShow('<p class="chap-kick">Ribbon&rsquo;s story</p><h3>Chapters</h3><ol class="chap-list">' + RIB_CHAPS.map(function (c, i) {
+      var open = i <= done;
+      return '<li><button data-act="ribchap" data-i="' + i + '"' + (open ? '' : ' disabled') + '><i style="background:' + c[2] + '">' + (i < done ? '✓' : i + 1) + '</i><b>' + c[0] + '<small>' + (open ? c[1] : 'Finish chapter ' + i + ' first') + '</small></b></button></li>';
+    }).join('') + '</ol>' + (done >= 6 ? chapBtn('ribchapclose', 'Back to town', '', '') : '') + '<p class="chap-note">Secrets found: ' + found + ' of ' + RIB_HUNT_TOTAL + '. No codes needed, just look around.</p>');
+  };
+  function chapDone(i, msg) {
+    var d = RIB.data, fresh = d.chap <= i; if (fresh) { d.chap = i + 1; ribSave(); RIB.addStars(3, 'chapter ' + (i + 1)); }
+    try { auChime(); } catch (e) { /* sound is optional */ }
+    chapShow('<p class="chap-kick">Chapter ' + (i + 1) + ' done</p><h3>' + msg + '</h3><p>' + (i < 5 ? 'Next: ' + RIB_CHAPS[i + 1][0] + '.' : '') + '</p>' + chapBtn('ribchap', 'Next chapter', ' data-i="' + (i + 1) + '"') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+  }
+  /* 1: build your home */
+  var CHAP_HOME = { walls: ['#ffc2dd', '#bfe3ff', '#fff0b8', '#d9c8ff'], roof: ['#ff5fa2', '#8a4de0', '#4fb3ec', '#e0457b'], door: ['#8a5a3a', '#ff9b3d', '#3fbf8a', '#2a2447'], extra: ['Flowers', 'Fence', 'Flag', 'Chimney'] };
+  function chapHomeDraw() {
+    var h = RIB.chapHome, x = h.extra;
+    var svg = '<svg viewBox="0 0 240 170" role="img" aria-label="Your home"><rect x="0" y="140" width="240" height="30" fill="#9fdc8a"/>' +
+      (x.Chimney ? '<rect x="160" y="30" width="18" height="40" fill="#b5563f"/><circle cx="172" cy="18" r="8" fill="#fff"/><circle cx="184" cy="8" r="6" fill="#fff"/>' : '') +
+      '<rect x="60" y="70" width="120" height="75" fill="' + CHAP_HOME.walls[h.walls] + '"/><path d="M48 74 L120 22 L192 74 Z" fill="' + CHAP_HOME.roof[h.roof] + '"/>' +
+      '<rect x="106" y="102" width="28" height="43" rx="12" fill="' + CHAP_HOME.door[h.door] + '"/><circle cx="127" cy="125" r="2.5" fill="#ffd34e"/>' +
+      [72, 148].map(function (wx) { return '<rect x="' + wx + '" y="92" width="22" height="22" rx="3" fill="#dff6ff" stroke="#fff" stroke-width="3"/>'; }).join('') +
+      (x.Flag ? '<path d="M120 22 V2" stroke="#2a2447" stroke-width="2"/><path d="M121 3 L142 9 L121 15 Z" fill="#ffd34e"/>' : '') +
+      (x.Fence ? [8, 22, 36, 196, 210, 224].map(function (fx) { return '<path d="M' + fx + ' 150 V126 l4 -6 l4 6 V150 Z" fill="#fff"/>'; }).join('') : '') +
+      (x.Flowers ? [50, 66, 82, 158, 174, 190].map(function (fx, k) { return '<circle cx="' + fx + '" cy="152" r="6" fill="' + ['#ff5fa2', '#ffd34e', '#b388ff'][k % 3] + '"/><circle cx="' + fx + '" cy="152" r="2" fill="#fff"/>'; }).join('') : '') + '</svg>';
+    var row = function (k, t) { return '<div class="chap-row"><span>' + t + '</span>' + CHAP_HOME[k].map(function (c, i) { return '<button class="chap-sw' + (h[k] === i ? ' on' : '') + '" style="background:' + c + '" data-act="ribchaphome" data-k="' + k + '" data-v="' + i + '" aria-label="' + t + ' ' + (i + 1) + '" aria-pressed="' + (h[k] === i) + '"></button>'; }).join('') + '</div>'; };
+    chapShow('<p class="chap-kick">Chapter 1</p><h3>Build your home</h3>' + svg + row('walls', 'Walls') + row('roof', 'Roof') + row('door', 'Door') +
+      '<div class="chap-row"><span>Garden</span>' + CHAP_HOME.extra.map(function (n) { return '<button class="chap-chip' + (x[n] ? ' on' : '') + '" data-act="ribchaphome" data-k="extra" data-v="' + n + '" aria-pressed="' + !!x[n] + '">' + n + '</button>'; }).join('') + '</div>' +
+      chapBtn('ribchapwin', 'Move in', ' data-i="0"') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+  }
+  handlers.ribchaphome = function (b) { var h = RIB.chapHome; if (!h) return; if (b.dataset.k === 'extra') h.extra[b.dataset.v] = !h.extra[b.dataset.v]; else h[b.dataset.k] = +b.dataset.v; chapHomeDraw(); };
+  /* 2: practice the challenges */
+  function chapPop() {
+    RIB.chapN = 0; var cols = ['#ff5fa2', '#ffd34e', '#4fb3ec', '#7ccf6a', '#b388ff'], html = '';
+    for (var i = 0; i < 12; i++) html += '<button class="chap-balloon" data-act="ribchappop" aria-label="Balloon" style="left:' + (4 + (i % 4) * 24 + (i % 3) * 2) + '%;top:' + (6 + Math.floor(i / 4) * 30 + (i % 2) * 7) + '%;background:' + cols[i % 5] + ';animation-delay:-' + (i * 0.37).toFixed(2) + 's"></button>';
+    chapShow('<p class="chap-kick">Chapter 2</p><h3>Practice the challenges</h3><p>Pop 8 balloons. <b id="chapCount">0 of 8</b></p><div class="chap-field">' + html + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+  }
+  handlers.ribchappop = function (b) { if (b.disabled) return; b.disabled = true; b.classList.add('popped'); RIB.chapN++; var c = $('#chapCount'); if (c) c.textContent = RIB.chapN + ' of 8'; if (RIB.chapN === 8) chapDone(1, 'Great popping!'); };
+  /* 3: laundry */
+  var CHAP_WASH = [['White sock', '#ffffff', 0], ['Pink dress', '#ff7eb6', 1], ['Silk scarf', '#d9c8ff', 2], ['White shirt', '#ffffff', 0], ['Blue jeans', '#3a6fc4', 1], ['Lace ribbon', '#ffd9ec', 2], ['White towel', '#ffffff', 0], ['Red skirt', '#e0457b', 1]];
+  function chapLaundry(msg) {
+    var i = RIB.chapN, it = CHAP_WASH[i], head = '<p class="chap-kick">Chapter 3</p><h3>Laundry</h3>';
+    if (it) chapShow(head + '<p>Which basket? ' + (i + 1) + ' of ' + CHAP_WASH.length + '</p><div class="chap-cloth" style="background:' + it[1] + '"></div><p><b>' + it[0] + '</b></p><div class="chap-baskets">' + ['Whites', 'Colours', 'Delicates'].map(function (n, k) { return '<button data-act="ribchapsort" data-v="' + k + '">' + n + '</button>'; }).join('') + '</div><p class="chap-note" aria-live="polite">' + (msg || 'Delicates are silk and lace.') + '</p>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    else chapShow(head + '<p>All sorted. Now wash them.</p><div class="chap-washer"><i></i></div>' + chapBtn('ribchapwash', 'Start the washer') + chapBtn('ribchapmenu', 'All chapters', '', ''));
+  }
+  handlers.ribchapsort = function (b) { var it = CHAP_WASH[RIB.chapN]; if (!it) return; if (+b.dataset.v === it[2]) { RIB.chapN++; chapLaundry('Yes!'); } else chapLaundry('Try another basket.'); };
+  handlers.ribchapwash = function (b) {
+    var w = chapEl().querySelector('.chap-washer'); if (!w) return; b.disabled = true; b.textContent = 'Washing...'; w.classList.add('spin'); var run = RIB.chapRun;
+    setTimeout(function () {
+      if (RIB.chapRun !== run || !chapEl()) return;
+      chapShow('<p class="chap-kick">Chapter 3</p><h3>Hang them up</h3><p>Tap each one onto the line.</p><div class="chap-line">' + CHAP_WASH.map(function (c) { return '<button data-act="ribchaphang" style="background:' + c[1] + '" aria-label="Hang the ' + c[0] + '"></button>'; }).join('') + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+      RIB.chapN = 0;
+    }, 3200);
+  };
+  handlers.ribchaphang = function (b) { if (b.classList.contains('hung')) return; b.classList.add('hung'); if (++RIB.chapN === CHAP_WASH.length) chapDone(2, 'All clean and hanging!'); };
+  /* 4: drive. Three lanes, collect stars; a cone only takes one star away, so nobody loses. */
+  function chapDrive() {
+    chapShow('<p class="chap-kick">Chapter 4</p><h3>Drive</h3><p>Stars <b id="chapCount">0 of 6</b>. Cones take one away.</p><div class="chap-road"><div class="chap-car"></div></div><div class="chap-steer">' + chapBtn('ribchapsteer', '&#9664; Left', ' data-v="-1"') + chapBtn('ribchapsteer', 'Right &#9654;', ' data-v="1"') + '</div>' + chapBtn('ribchapmenu', 'All chapters', '', ''));
+    var road = chapEl().querySelector('.chap-road'), car = road.querySelector('.chap-car'), run = RIB.chapRun, things = [], last = null, wait = 0, n = 0;
+    RIB.chapLane = 1; RIB.chapN = 0; car.style.left = '50%';
+    function step(ts) {
+      if (RIB.chapRun !== run || !road.isConnected) return;
+      var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts; wait -= dt;
+      if (wait <= 0) { wait = 0.85; n++; var lane = (n * 7 + (n >> 1)) % 3, cone = n % 4 === 3, el = document.createElement('i'); el.className = cone ? 'chap-cone' : 'chap-star'; el.textContent = cone ? '▲' : '★'; el.style.left = (lane * 33.3 + 16.7) + '%'; road.appendChild(el); things.push({ el: el, lane: lane, y: -10, cone: cone }); }
+      things = things.filter(function (q) {
+        q.y += 46 * dt; q.el.style.top = q.y + '%';
+        if (q.y > 72 && q.y < 90 && q.lane === RIB.chapLane) { RIB.chapN = Math.max(0, RIB.chapN + (q.cone ? -1 : 1)); var c = $('#chapCount'); if (c) c.textContent = RIB.chapN + ' of 6'; q.el.remove(); return false; }
+        if (q.y > 105) { q.el.remove(); return false; }
+        return true;
+      });
+      if (RIB.chapN >= 6) return chapDone(3, 'You can drive!');
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function chapSteer(k) { var car = chapEl() && chapEl().querySelector('.chap-car'); if (!car) return false; RIB.chapLane = Math.max(0, Math.min(2, RIB.chapLane + k)); car.style.left = (RIB.chapLane * 33.3 + 16.7) + '%'; return true; }
+  handlers.ribchapsteer = function (b) { chapSteer(+b.dataset.v); };
+  /* 5: bake */
+  var CHAP_BAKE = ['Flour', 'Eggs', 'Sugar', 'Milk'], CHAP_TOP = [['Strawberries', '#e0457b'], ['Sprinkles', '#4fb3ec'], ['Stars', '#ffd34e']];
+  function chapBake(msg) {
+    var B = RIB.chapBake, head = '<p class="chap-kick">Chapter 5</p><h3>Bake a cake</h3>', back = chapBtn('ribchapmenu', 'All chapters', '', '');
+    var bowl = '<div class="chap-bowl"><i style="height:' + Math.min(100, B.in * 25) + '%"></i></div>';
+    if (B.in < 4) chapShow(head + '<p>Put in: <b>' + CHAP_BAKE[B.in] + '</b></p>' + bowl + '<div class="chap-baskets">' + ['Sugar', 'Milk', 'Flour', 'Eggs'].map(function (n) { return '<button data-act="ribchapbake" data-v="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="chap-note" aria-live="polite">' + (msg || '') + '</p>' + back);
+    else if (B.stir < 8) chapShow(head + '<p>Stir it! ' + B.stir + ' of 8</p><div class="chap-bowl mix" style="--turn:' + B.stir * 45 + 'deg"><i style="height:100%"></i></div>' + chapBtn('ribchapstir', 'Stir') + back);
+    else if (!B.baked) {
+      chapShow(head + '<p>Take it out when the marker is in the <b>green</b>.</p><div class="chap-oven"><i></i><s></s></div>' + chapBtn('ribchapout', 'Take it out') + '<p class="chap-note" aria-live="polite">' + (msg || '') + '</p>' + back);
+      B.t0 = Date.now();
+    } else chapShow(head + '<p>Decorate it. Pick at least one.</p><div class="chap-cake">' + CHAP_TOP.map(function (t, k) { if (!B.top[k]) return ''; var s = ''; for (var i = 0; i < 5; i++) s += '<i style="background:' + t[1] + ';left:' + (10 + i * 19 + k * 4) + '%;top:' + (-4 + k * 7) + 'px"></i>'; return s; }).join('') + '</div><div class="chap-row">' + CHAP_TOP.map(function (t, k) { return '<button class="chap-chip' + (B.top[k] ? ' on' : '') + '" data-act="ribchaptop" data-v="' + k + '" aria-pressed="' + !!B.top[k] + '">' + t[0] + '</button>'; }).join('') + '</div>' + (Object.keys(B.top).some(function (k) { return B.top[k]; }) ? chapBtn('ribchapwin', 'Serve the cake', ' data-i="4"') : '') + back);
+  }
+  handlers.ribchapbake = function (b) { var B = RIB.chapBake; if (b.dataset.v === CHAP_BAKE[B.in]) { B.in++; chapBake(); } else chapBake('Not yet. Add the ' + CHAP_BAKE[B.in].toLowerCase() + ' first.'); };
+  handlers.ribchapstir = function () { RIB.chapBake.stir++; chapBake(); };
+  handlers.ribchapout = function () {
+    /* the marker goes across and back in 4 seconds, as the CSS animation does */
+    var B = RIB.chapBake, u = ((Date.now() - B.t0) / 2000) % 2, p = u < 1 ? u : 2 - u;
+    if (p >= 0.52 && p <= 0.82) { B.baked = true; chapBake(); } else chapBake(p < 0.52 ? 'Still a bit soft. Try again.' : 'A bit too long. Try again.');
+  };
+  handlers.ribchaptop = function (b) { var t = RIB.chapBake.top; t[b.dataset.v] = !t[b.dataset.v]; chapBake(); };
+  /* 6: everything you will use, then dress up */
+  RIB.showThings = function () {
+    var h = RIB.data.hero;
+    var html = RIB_TABS.filter(function (t) { return t[0] !== 'saved'; }).map(function (t) {
+      var rows = RIB_FIELDS.filter(function (f) { return f.tab === t[0] && (!f.mermaid || h.body === 'mermaid') && (!f.bonus || ribBonusOpen(f.k)); }).map(function (f) {
+        var list = f.cols || f.names;
+        return '<div class="chap-thing"><span>' + f.t + '</span><p>' + (f.cols ? list.map(function (c) { return '<i style="background:' + ribCss(c) + '"></i>'; }).join('') : list.filter(function (n) { return n !== 'None'; }).join(', ')) + '</p></div>';
+      }).join('');
+      return rows ? '<h4>' + t[1] + '</h4>' + rows : '';
+    }).join('');
+    chapShow('<p class="chap-kick">Chapter 6</p><h3>Things we will use</h3><div class="chap-things">' + html + '</div>' + chapBtn('ribchapdress', RIB.ward ? 'Back to dressing up' : 'Start dressing up') + (RIB.ward ? '' : chapBtn('ribchapmenu', 'All chapters', '', '')), 'things');
+  };
+  handlers.ribthings = function () { if (RIB.on) RIB.showThings(); };
+  handlers.ribchapdress = function () {
+    var d = RIB.data, fresh = d.chap < 6; if (fresh) { d.chap = 6; ribSave(); } chapHide(); RIB.seenThings = true; if (!RIB.ward) handlers.ribdress(); if (fresh) RIB.addStars(3, 'chapter 6');
+  };
+  handlers.ribchap = function (b) {
+    var i = +b.dataset.i; if (!RIB.on || i > RIB.data.chap || i > 5) return; RIB.chapN = 0;
+    if (i === 0) { RIB.chapHome = { walls: 0, roof: 0, door: 0, extra: {} }; chapHomeDraw(); }
+    else if (i === 1) chapPop(); else if (i === 2) chapLaundry(); else if (i === 3) chapDrive();
+    else if (i === 4) { RIB.chapBake = { in: 0, stir: 0, baked: false, top: {} }; chapBake(); }
+    else RIB.showThings();
+  };
+  handlers.ribchapwin = function (b) { var i = +b.dataset.i; chapDone(i, i === 0 ? 'Welcome home!' : 'Yummy cake!'); };
+  handlers.ribchapmenu = function () { if (RIB.on) RIB.chapMenu(); };
+  handlers.ribchapclose = function () { chapHide(); };
+
+  /* ---------- the castle hall you dress up in ---------- */
+  function ribCastle() {
+    var TH = THREE, g = new TH.Group(), R = 230, H = 330, i;
+    function tex(w, h, draw, rx, ry) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); var t = new TH.CanvasTexture(c); t.wrapS = t.wrapT = TH.RepeatWrapping; t.repeat.set(rx, ry); return t; }
+    function flat(geo, c, x, y, z, o) { var m = new TH.Mesh(geo, new TH.MeshBasicMaterial(Object.assign({ color: c, side: TH.DoubleSide, fog: false }, o || {}))); m.position.set(x, y, z); g.add(m); return m; }
+    var stone = tex(256, 256, function (x) { x.fillStyle = '#8d86a8'; x.fillRect(0, 0, 256, 256); for (var r = 0; r < 4; r++) for (var k = -1; k < 3; k++) { x.fillStyle = ['#c9c2dd', '#bdb5d4', '#d3cde6', '#b4accd'][(r * 3 + k + 5) % 4]; x.fillRect(k * 128 + (r % 2) * 64 + 3, r * 64 + 3, 122, 58); } }, 14, 4);
+    var tiles = tex(128, 128, function (x) { x.fillStyle = '#f4ecdf'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#c9b6e4'; x.fillRect(0, 0, 64, 64); x.fillRect(64, 64, 64, 64); }, 12, 12);
+    flat(new TH.CylinderGeometry(R, R, H, 48, 1, true), '#ffffff', 0, H / 2, 0, { map: stone });
+    flat(new TH.CircleGeometry(R, 48), '#ffffff', 0, 0.3, 0, { map: tiles }).rotation.x = -Math.PI / 2;
+    flat(new TH.CircleGeometry(R, 48), '#4a2f7a', 0, H, 0).rotation.x = Math.PI / 2;
+    /* the red carpet runs from the throne to where you stand */
+    flat(new TH.PlaneGeometry(56, 2 * R - 20), '#ffd34e', 0, 0.5, 0).rotation.x = -Math.PI / 2;
+    flat(new TH.PlaneGeometry(48, 2 * R - 20), '#b8233f', 0, 0.7, 0).rotation.x = -Math.PI / 2;
+    /* round the wall: tall arched windows, red banners, torches and pillars */
+    for (i = 0; i < 16; i++) {
+      var a = i / 16 * Math.PI * 2, w = new TH.Group(); w.position.set(Math.sin(a) * (R - 3), 0, Math.cos(a) * (R - 3)); w.rotation.y = a + Math.PI; g.add(w);
+      var put = function (geo, c, x, y, z) { var m = flat(geo, c, x, y, z); g.remove(m); w.add(m); return m; };
+      if (i % 2 === 0) {
+        put(new TH.PlaneGeometry(40, 70), '#5a4a86', 0, 75, 1); put(new TH.CircleGeometry(20, 24, 0, Math.PI), '#5a4a86', 0, 110, 1);
+        put(new TH.PlaneGeometry(32, 66), '#9fd8ff', 0, 77, 2); put(new TH.CircleGeometry(16, 24, 0, Math.PI), '#9fd8ff', 0, 110, 2);
+        put(new TH.PlaneGeometry(3, 82), '#5a4a86', 0, 85, 3); put(new TH.PlaneGeometry(32, 3), '#5a4a86', 0, 88, 3);
+      } else {
+        put(new TH.PlaneGeometry(30, 80), '#b8233f', 0, 100, 2); put(new TH.CircleGeometry(15, 3, -Math.PI / 2), '#b8233f', 0, 56, 2);
+        put(new TH.PlaneGeometry(36, 4), '#ffd34e', 0, 142, 3); put(new TH.CircleGeometry(8, 5, Math.PI / 2), '#ffd34e', 0, 108, 3);
+      }
+      var b = a + Math.PI / 16, px = Math.sin(b) * (R - 12), pz = Math.cos(b) * (R - 12);
+      flat(new TH.CylinderGeometry(7, 8, H, 10), '#e6e0f2', px, H / 2, pz); flat(new TH.CylinderGeometry(11, 11, 8, 10), '#ffd34e', px, 4, pz);
+      flat(new TH.IcosahedronGeometry(5, 1), '#ffb23e', px * 0.95, 66, pz * 0.95); flat(new TH.IcosahedronGeometry(10, 1), '#ffd98a', px * 0.95, 68, pz * 0.95, { transparent: true, opacity: 0.35, depthWrite: false });
+    }
+    /* the throne, behind you */
+    flat(new TH.BoxGeometry(84, 8, 44), '#7a5ab8', 0, 4, -R + 46); flat(new TH.BoxGeometry(34, 14, 26), '#b8233f', 0, 15, -R + 40); flat(new TH.BoxGeometry(40, 58, 6), '#ffd34e', 0, 50, -R + 26); flat(new TH.BoxGeometry(28, 44, 2), '#b8233f', 0, 48, -R + 30);
+    [-20, 20].forEach(function (x) { flat(new TH.BoxGeometry(6, 16, 28), '#ffd34e', x, 22, -R + 40); flat(new TH.IcosahedronGeometry(5, 1), '#ffd34e', x, 82, -R + 26); });
+    /* a gold chandelier */
+    var ring = flat(new TH.TorusGeometry(46, 3, 8, 32), '#ffd34e', 0, 190, -40); ring.rotation.x = Math.PI / 2; flat(new TH.CylinderGeometry(1, 1, H - 190, 6), '#ffd34e', 0, (H + 190) / 2, -40);
+    for (i = 0; i < 10; i++) flat(new TH.IcosahedronGeometry(5, 1), '#fff3a8', Math.cos(i / 10 * 6.283) * 46, 197, -40 + Math.sin(i / 10 * 6.283) * 46);
+    return g;
+  }
+  RIB.castleTick = function (t) {
+    var sc = RIB.scene; if (!sc || !RIB.doll) return;
+    if (!RIB.castle) { RIB.castle = ribCastle(); sc.add(RIB.castle); RIB.castleHid = []; }
+    var c = RIB.castle; c.position.set(RIB.doll.position.x, RIB.gy || 0, RIB.doll.position.z); c.rotation.y = t.face;
+    sc.children.forEach(function (o) { if (o === c || o === RIB.doll) o.visible = true; else if (!o.isLight && o.visible) { o.visible = false; RIB.castleHid.push(o); } });
+  };
+  RIB.castleOff = function () { if (!RIB.castle) return; RIB.castle.visible = false; RIB.castleHid.forEach(function (o) { o.visible = true; }); RIB.castleHid = []; };
+
+  /* ---------- secrets you find by looking around: no codes ---------- */
+  var RIB_HUNT = [['key', 'a golden key', -60, -390, '#ffd34e'], ['pearl', 'a lost pearl', -345, -165, '#ffffff'], ['crown', 'a tiny crown', -330, 275, '#ff9b3d'], ['gem', 'a purple gem', 345, -165, '#b388ff'], ['shell', 'a pink shell', 75, 440, '#ff7eb6'], ['moon', 'a moon stone', -700, -560, '#7fe8ff']];
+  var RIB_HUNT_TOTAL = RIB_HUNT.length + 2;
+  function ribHuntGot(id, name) {
+    var d = RIB.data; if (d.hunt[id]) return; d.hunt[id] = true; ribSave(); var n = Object.keys(d.hunt).length;
+    try { auChime(); } catch (e) { /* sound is optional */ } RIB.sparkle(30);
+    RIB.addStars(5, 'secret found'); RIB.toast('Secret ' + n + ' of ' + RIB_HUNT_TOTAL + ': ' + name + '!', 3200);
+    if (n === RIB_HUNT_TOTAL) RIB.addStars(20, 'you found every secret');
+  }
+  RIB.huntTick = function (t, dt) {
+    var sc = RIB.scene, d = RIB.data; if (!sc) return;
+    if (!RIB.hunt) RIB.hunt = RIB_HUNT.map(function (q) {
+      var g = new THREE.Group(), m = new THREE.Mesh(q[0] === 'key' ? new THREE.TorusGeometry(5, 1.8, 8, 16) : new THREE.OctahedronGeometry(6), new THREE.MeshBasicMaterial({ color: q[4] })); g.add(m); g.position.set(q[2], 12, q[3]); sc.add(g); return g;
+    });
+    var town = t.area === 'town' && !RIB.ward;
+    RIB.hunt.forEach(function (g, i) {
+      var q = RIB_HUNT[i]; g.visible = town && !d.hunt[q[0]]; if (!g.visible) return;
+      g.rotation.y += dt * 2; g.position.y = 12 + Math.sin(RIB.t * 3 + i) * 2;
+      if (Math.hypot(t.x - q[2], t.z - q[3]) < 26 && (RIB.gy || 0) < 30) ribHuntGot(q[0], q[1]);
+    });
+    /* sitting quietly in town for ten seconds is a secret too */
+    RIB.sitT = RIB.sit && t.area === 'town' ? (RIB.sitT || 0) + dt : 0; if (RIB.sitT > 10) ribHuntGot('rest', 'the quiet moment');
+  };
+  function ribHuntJump() { var now = Date.now(); RIB.jumps = now - (RIB.jumpAt || 0) < 1500 ? RIB.jumps + 1 : 1; RIB.jumpAt = now; if (RIB.jumps >= 5 && RIB.data.town.area === 'town') ribHuntGot('jumps', 'the five happy jumps'); }
+
+  handlers.ribjump = function () { if (RIB.on && RIB.doll && !RIB.drive) { RIB.hop = 0; ribHuntJump(); } };
   /* ---------- vehicles you can drive around the town ---------- */
   var RIB_VEHICLES = [{ id: 'bike', n: 'Bike', max: 200, acc: 150, turn: 2.6, seatY: 26, seatZ: -2, pedal: true, buy: 10, rent: 2, month: 6 }, { id: 'car', n: 'Car', max: 300, acc: 220, turn: 2.2, seatY: 14, seatZ: -4, buy: 25, rent: 5, month: 15 }, { id: 'tractor', n: 'Tractor', max: 130, acc: 90, turn: 1.8, seatY: 36, seatZ: -12, buy: 30, rent: 6, month: 18 }, { id: 'bus', n: 'Bus', max: 190, acc: 110, turn: 1.4, seatY: 28, seatZ: 30, buy: 40, rent: 8, month: 24 }, { id: 'fire', n: 'Fire truck', max: 250, acc: 150, turn: 1.7, seatY: 30, seatZ: 12, buy: 50, rent: 10, month: 30 }];
   var RIB_RENT_MS = 300000, RIB_MONTH_MS = 30 * 86400000;   /* a month, like the VIP card */

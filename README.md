@@ -532,3 +532,23 @@ The golden staircase to the **VIP Sky Lounge** is no longer inside the VIP room.
 
 ### Violet is outside and inside too
 Violet, the VIP card keeper, now stands in three places: outside in the town beside the VIP Desk building (on a gold podium with her desk), in the VIP Desk lobby, and inside the VIP room at the back (where the zip line lands you). She turns to face you and waves in each one.
+
+### Chapters come before Dress Up
+Ribbon's Dress Up now opens on **Chapters**. They unlock one at a time, each gives 3 stars the first time, and nothing can be failed for good:
+1. **Build your home:** pick the walls, roof and door, add flowers, a fence, a flag or a chimney, then Move in.
+2. **Practice the challenges:** pop 8 balloons.
+3. **Laundry:** sort 8 clothes into Whites, Colours and Delicates, wash, then hang them up.
+4. **Drive:** steer between three lanes and collect 6 stars (a cone takes one away).
+5. **Bake:** add flour, eggs, sugar and milk in order, stir 8 times, take the cake out on green, decorate.
+6. **Dress Up:** a list of all the things you will use, then Start dressing up.
+
+The **Chapters** button replays any chapter you have reached.
+
+### Dressing up in the castle
+Dressing up now happens inside a castle hall: stone walls, arched windows, red banners, torches, a chandelier, a red carpet and a throne behind you. The list of things to use shows the first time you dress up in a visit, and **All things** in the wardrobe shows it again.
+
+### Secrets without codes (spoilers)
+Eight secrets, 5 stars each, plus 20 more for finding all of them. No codes to type:
+- Six sparkling things to walk into in town: behind the Big Painting, behind the Wardrobe Shop, behind the Pet Garden, behind the VIP Desk, behind your starting spot, and far out to the north-west.
+- Jump 5 times quickly in town.
+- Sit quietly in town for 10 seconds.
