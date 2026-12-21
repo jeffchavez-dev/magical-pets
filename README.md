@@ -573,3 +573,6 @@ The wide town ground is now a stone castle courtyard, the green hills around tow
 
 ### Princess style
 Press **Princess** in town, or **Princess style: the whole look** in the wardrobe, to put on everything at once: the new Princess gown, tiara, glass slippers, pearls, royal scepter and royal cape. Press again to get your own clothes back. The new things can also be picked one by one, plus a Princess veil under "Cape and veil".
+
+### Secret doors and secret rooms
+The six shiny secrets now hide in secret rooms, with no codes. Each door is a little stone arch that looks plain until you walk into it: behind The Big Painting to the left (Secret Library), past the Wardrobe Shop (Pearl Bath), behind the Pet Garden (Hidden Throne Room), past the VIP Desk (Crystal Cave), behind the Vehicle Shop (Indoor Beach) and far past Star Meadow (Moon Room). Walk up to the treasure to take it (5 stars), and walk into the gold door to leave. A door you have found shows its colour. Jumping 5 times and sitting quietly are still secrets too.
