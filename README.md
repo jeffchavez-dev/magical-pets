@@ -570,3 +570,6 @@ Chapter 6 is now **Ribbon Town**: it shows the things we will use, then **Enter 
 
 ### More castle inside
 The wide town ground is now a stone castle courtyard, the green hills around town are gone, and the rooms you walk into are castle halls with stone walls, torches, arched windows and banners (the Secret Sea, Secret Passage and Pearl Grotto stay as they were).
+
+### Princess style
+Press **Princess** in town, or **Princess style: the whole look** in the wardrobe, to put on everything at once: the new Princess gown, tiara, glass slippers, pearls, royal scepter and royal cape. Press again to get your own clothes back. The new things can also be picked one by one, plus a Princess veil under "Cape and veil".

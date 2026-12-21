@@ -349,6 +349,7 @@ body.in-world { padding: 0; overflow: hidden; height: 100%; overscroll-behavior:
 .rib-chap.trail { padding-top: 0; } .map-scroll { overflow-x: hidden; }
 .chap-map .map-bg { left: -200%; width: 500%; }
 .rib .rib-toast { z-index: 11; }
+.rib-princess { flex: none; align-self: center; margin: 6px auto; min-height: 40px; padding: 0 18px; border: 3px solid #ffd34e; border-radius: 999px; background: linear-gradient(#ff8fc4, #b86bf0); color: #fff; font: 700 15px var(--font-display); cursor: pointer; }
 .rib-pad { position: absolute; right: 10px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 5px; }
 .rib-pad button { border: 0; border-radius: 14px; background: rgba(255,95,162,.88); color: #fff; font-size: 19px; touch-action: none; cursor: pointer; }
 .rib-pad [data-rk="up"] { grid-column: 2; grid-row: 1; } .rib-pad [data-rk="left"] { grid-column: 1; grid-row: 2; } .rib-pad [data-rk="down"] { grid-column: 2; grid-row: 2; } .rib-pad [data-rk="right"] { grid-column: 3; grid-row: 2; }
@@ -12756,11 +12757,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { k: 'gender', tab: 'body', t: 'I am', names: ['Girl', 'Boy'] }, { k: 'skin', tab: 'body', t: 'Skin tone', cols: RIB_SKIN, free: LOOK.skin.length }, { k: 'eyes', tab: 'body', t: 'Eye color', cols: RIB_EYES, vip: [6, 7], newFrom: 8 },
     { k: 'body', tab: 'body', t: 'Legs or tail', names: ['Legs', 'Mermaid tail'], vals: ['normal', 'mermaid'] }, { k: 'tailColor', tab: 'body', t: 'Tail color', cols: RIB_COLS, mermaid: true, newFrom: 11 },
     { k: 'hairStyle', tab: 'hair', t: 'Hair style', names: ['Buns', 'Long', 'Ponytail', 'Bob', 'Pigtails', 'Short', 'Royal curls'], free: 6 }, { k: 'hairColor', tab: 'hair', t: 'Hair color', cols: RIB_HAIRS, newFrom: 7 },
-    { k: 'dress', tab: 'clothes', t: 'Dress', names: ['Top and bottom', 'Short dress', 'Long dress', 'Ball gown', 'Layer dress', 'Royal gown', 'Rainbow gown'], free: 5 }, { k: 'dressColor', tab: 'clothes', t: 'Dress color', cols: RIB_COLS, newFrom: 11 },
+    { k: 'dress', tab: 'clothes', t: 'Dress', names: ['Top and bottom', 'Short dress', 'Long dress', 'Ball gown', 'Layer dress', 'Royal gown', 'Rainbow gown', 'Princess gown'], vip: [5, 6] }, { k: 'dressColor', tab: 'clothes', t: 'Dress color', cols: RIB_COLS, newFrom: 11 },
     { k: 'top', tab: 'clothes', t: 'Top color', cols: RIB_TOPS, newFrom: 8 }, { k: 'bottom', tab: 'clothes', t: 'Bottom color', cols: RIB_BOTS, newFrom: 6 },
-    { k: 'shoes', tab: 'shoes', t: 'Shoes', names: ['Sneakers', 'Flats', 'Boots', 'Heels', 'Glass slippers', 'Gold boots', 'Sandals', 'Ballet shoes', 'Rain boots', 'Ice skates', 'Roller skates', 'Flippers', 'Sparkle sneakers', 'Rainbow boots'], vip: [4, 5], newFrom: 6 }, { k: 'shoesColor', tab: 'shoes', t: 'Shoe color', cols: RIB_COLS, newFrom: 11 },
-    { k: 'bag', tab: 'shoes', t: 'Bag', names: ['None', 'Handbag', 'Backpack', 'Basket', 'Jewel purse'], free: 4 }, { k: 'hold', tab: 'shoes', t: 'In my hand', names: ['Nothing', 'Parasol', 'Bouquet', 'Balloon'], free: 1 }, { k: 'bagColor', tab: 'shoes', t: 'Bag color', cols: RIB_COLS, newFrom: 11 },
-    { k: 'headband', tab: 'jewels', t: 'On my head', names: ['Ribbon bow', 'Headband', 'Flower crown', 'Nothing', 'Pearl band'], free: 4 }, { k: 'headbandColor', tab: 'jewels', t: 'Head color', cols: RIB_COLS, newFrom: 11 },
+    { k: 'shoes', tab: 'shoes', t: 'Shoes', names: ['Sneakers', 'Flats', 'Boots', 'Heels', 'Glass slippers', 'Gold boots', 'Sandals', 'Ballet shoes', 'Rain boots', 'Ice skates', 'Roller skates', 'Flippers', 'Sparkle sneakers', 'Rainbow boots'], vip: [5], newFrom: 6 }, { k: 'shoesColor', tab: 'shoes', t: 'Shoe color', cols: RIB_COLS, newFrom: 11 },
+    { k: 'bag', tab: 'shoes', t: 'Bag', names: ['None', 'Handbag', 'Backpack', 'Basket', 'Jewel purse'], free: 4 }, { k: 'hold', tab: 'shoes', t: 'In my hand', names: ['Nothing', 'Parasol', 'Bouquet', 'Balloon', 'Royal scepter'], vip: [1, 2, 3] }, { k: 'bagColor', tab: 'shoes', t: 'Bag color', cols: RIB_COLS, newFrom: 11 },
+    { k: 'headband', tab: 'jewels', t: 'On my head', names: ['Ribbon bow', 'Headband', 'Flower crown', 'Nothing', 'Pearl band', 'Princess tiara'], vip: [4] }, { k: 'headbandColor', tab: 'jewels', t: 'Head color', cols: RIB_COLS, newFrom: 11 },
+    { k: 'cape', tab: 'clothes', t: 'Cape and veil', names: ['None', 'Royal cape', 'Princess veil'] },
     { k: 'necklace', tab: 'jewels', t: 'Necklace', names: ['None', 'Beads', 'Heart', 'Pearls', 'Diamond'], free: 4 }, { k: 'earrings', tab: 'jewels', t: 'Earrings', names: ['None', 'Studs', 'Hoops', 'Stars', 'Diamonds'], free: 4 },
     { k: 'bracelet', tab: 'jewels', t: 'Bracelets', names: ['None', 'Bead bracelets', 'Gold bangles', 'Charm bracelets', 'Friendship bands', 'Diamond bracelets'], newFrom: 1 }, { k: 'braceletColor', tab: 'jewels', t: 'Bracelet color', cols: RIB_COLS, newFrom: 11 },
     { k: 'seasonal', tab: 'jewels', t: 'Season special', names: ['None', 'Snowflake crown', 'Santa hat', 'Blossom wreath', 'Sun hat', 'Leaf crown'], seasonal: true, newFrom: 1 },
@@ -12768,7 +12770,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     { k: 'makeup', tab: 'face', t: 'Makeup', names: ['None', 'Rosy cheeks', 'Lipstick', 'Sparkly', 'Rainbow'], free: 4 }, { k: 'braces', tab: 'face', t: 'Braces', names: ['None', 'Silver', 'Rainbow', 'Gold'], free: 3 }
   ];
   var RIB_MAXDRESS = 24;
-  function ribHero() { return { name: '', gender: 0, skin: 1, eyes: 0, body: 'normal', tailColor: 6, hairStyle: 0, hairColor: 1, dress: 0, dressColor: 0, top: 0, bottom: 0, shoes: 0, shoesColor: 9, bag: 0, bagColor: 4, headband: 0, headbandColor: 0, necklace: 0, earrings: 0, makeup: 1, braces: 0, crown: 0, wings: 0, wand: 0, aura: 0, hold: 0, bracelet: 0, braceletColor: 14, seasonal: 0 }; }
+  function ribHero() { return { name: '', cape: 0, gender: 0, skin: 1, eyes: 0, body: 'normal', tailColor: 6, hairStyle: 0, hairColor: 1, dress: 0, dressColor: 0, top: 0, bottom: 0, shoes: 0, shoesColor: 9, bag: 0, bagColor: 4, headband: 0, headbandColor: 0, necklace: 0, earrings: 0, makeup: 1, braces: 0, crown: 0, wings: 0, wand: 0, aura: 0, hold: 0, bracelet: 0, braceletColor: 14, seasonal: 0 }; }
   /* keep only choices that exist; anything odd goes back to the usual one */
   function ribCleanHero(h) {
     var d = ribHero();
@@ -14383,7 +14385,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['A ribbon bow or headband', 10, function (h) { return h.headband === 0 || h.headband === 1; }],
       ['No crown, wings or wand today', 10, function (h) { return !h.crown && !h.wings && !h.wand; }]] },
     { id: 'princessBall', n: 'Princess Ball', blurb: 'Dress like a princess at the royal ball.', checks: [
-      ['A ball gown or royal gown', 30, function (h) { return h.dress === 3 || h.dress === 5; }],
+      ['A ball gown or royal gown', 30, function (h) { return h.dress === 3 || h.dress === 5 || h.dress === 7; }],
       ['A crown or tiara', 20, function (h) { return h.crown > 0; }],
       ['Heels or glass slippers', 15, function (h) { return h.shoes === 3 || h.shoes === 4; }],
       ['A necklace', 15, function (h) { return h.necklace > 0; }],
@@ -14413,7 +14415,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['Rainbow braces', 10, function (h) { return h.braces === 2; }],
       ['Something on your head', 10, function (h) { return h.headband !== 3 || h.crown > 0; }]] },
     { id: 'teaParty', n: 'Tea Party', blurb: 'Dress neatly for a fancy tea party.', checks: [
-      ['A long dress or ball gown', 25, function (h) { return h.dress === 2 || h.dress === 3; }],
+      ['A long dress or ball gown', 25, function (h) { return h.dress === 2 || h.dress === 3 || h.dress === 7; }],
       ['A parasol', 20, function (h) { return h.hold === 1; }],
       ['A pearl necklace', 15, function (h) { return h.necklace === 3; }],
       ['A pearl band on your head', 15, function (h) { return h.headband === 4; }],
@@ -14432,7 +14434,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['Legs, not a tail', 15, function (h) { return h.body !== 'mermaid'; }]] },
     { id: 'birthdayParty', n: 'Birthday Party', blurb: 'Dress up for a big birthday party.', checks: [
       ['A balloon', 25, function (h) { return h.hold === 3; }],
-      ['A short dress or ball gown', 20, function (h) { return h.dress === 1 || h.dress === 3; }],
+      ['A short dress or ball gown', 20, function (h) { return h.dress === 1 || h.dress === 3 || h.dress === 7; }],
       ['A bow or headband', 15, function (h) { return h.headband === 0 || h.headband === 1; }],
       ['A necklace', 15, function (h) { return h.necklace > 0; }],
       ['Makeup', 15, function (h) { return h.makeup > 0; }]] },
@@ -14640,7 +14642,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   function ribDefault() {
     return { version: 1, placeColor: 'pink', song: 'both', stars: 0, bits: 0, hall: { coins: 0, bank: 0, secs: 0 }, inv: { flowers: 0, poisons: 0 }, coins: 0, vehicles: {}, hero: ribHero(),
       wardrobe: [], pets: [], petsSold: [], codes: { mermaid: false, flowerCharmed: false, ribbonsDressUp: false, skyDeck: false, royalCastle: false, concertStairs: false, petStairs: false, treasureMap: false, sparkle: false, starShower: false, goldenTicket: false }, secrets: { giftCrown: false, giftWand: false, giftWings: false, grotto: false, grottoGift: false, passageOpen: false, doorOpen: false, roomOpen: false, paintingMoved: false, teleportRooms: [] },
-      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, chap: 0, chapStars: {}, hunt: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
+      vip: { cardOwnerName: '', expiresAt: null }, deckDay: '', deckStarDay: '', deckWishDay: '', deckHopDay: '', found: [], newSeen: {}, learned: {}, chalDay: {}, chalAllDay: '', chalRest: {}, chap: 0, chapStars: {}, hunt: {}, princess: {}, dashDay: '', petDay: '', roomDay: '', passageDay: '', seaDay: '', grottoDay: '', ribbonDay: '', lobbyDay: '', myhouseDay: '', backstageDay: '', hallroomDay: '', windmillDay: '', concertDay: '', vipGiftDay: '', singDay: '', seatDay: '', scopeWDay: '', scopeEDay: '', giftCDay: '', gemDay: '', hurDay: '', moonDay: '', beamDay: '', season: 'auto', medals: { gold: 0, silver: 0, bronze: 0 }, contests: RIB_CONTESTS.reduce(function (o, q) { o[q.id] = 0; return o; }, {}), town: { x: 0, z: 150, face: Math.PI, cam: 0, area: 'town' } };
   }
   /* a missing or broken save simply starts a new game */
   function ribLoad() {
@@ -14681,7 +14683,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       '<div class="rib-ward" id="ribWard" hidden></div>' +
       '<div class="rib-chap" id="ribChap" hidden></div>' +
       '<div class="rib-lyric" id="ribLyric" aria-live="off"></div>' +
-      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribchapmenu">Chapters</button><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button><button data-act="ribdrive" id="ribDriveBtn" aria-pressed="false">Drive</button></div>' +
+      '<div class="rib-act" aria-label="Doll modes"><button data-act="ribchapmenu">Chapters</button><button data-act="ribmap">Map</button><button data-act="ribcodebook">Codes</button><button data-act="ribjump">Jump</button><button data-act="ribsit" id="ribSitBtn" aria-pressed="false">Sit</button><button data-act="ribmood" id="ribMoodBtn">Mood: Normal</button><button data-act="ribprincess" id="ribPrincessBtn" aria-pressed="false">Princess</button><button data-act="ribbig" id="ribBigBtn" aria-pressed="false">Big me</button><button data-act="ribfly" id="ribFlyBtn" aria-pressed="false">Fly</button><button data-act="ribskate" id="ribSkateBtn" aria-pressed="false">Skate</button><button data-act="ribdrive" id="ribDriveBtn" aria-pressed="false">Drive</button></div>' +
       '<div class="rib-pad" aria-label="Walk"><button data-rk="up" aria-label="Walk forward">&#9650;</button><button data-rk="left" aria-label="Walk left">&#9664;</button><button data-rk="down" aria-label="Walk back">&#9660;</button><button data-rk="right" aria-label="Walk right">&#9654;</button></div>' +
       '<p class="rib-hint">Tap the ground or use the arrows to walk. Drag to look around, up and down too.</p></section>';
   };
@@ -14727,6 +14729,13 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         if (h.dress === 1) cyl(g, 5.4, 11, 11, dc, 0, 18.5, 0);
         else if (h.dress === 2) cyl(g, 5.4, 13, 20, dc, 0, 14, 0);
         else if (h.dress === 3) { cyl(g, 5.4, 19, 21, dc, 0, 13.5, 0, 20); ring(g, 18.4, 0.7, '#ffffff', 0, 3.8, 0).rotation.x = Math.PI / 2; for (i = 0; i < 10; i++) ball(g, 0.8, '#fff3a8', Math.cos(i / 10 * 6.283) * 13.6, 10, Math.sin(i / 10 * 6.283) * 13.6); }
+        else if (h.dress === 7) {   /* the princess gown: three wide tiers with gold hems, pearls, a waist bow and puffed sleeves */
+          cyl(g, 5.4, 11, 7, dc, 0, 20.5, 0, 24); cyl(g, 10, 17, 8, '#ffffff', 0, 13.5, 0, 24); cyl(g, 15, 23, 8.5, dc, 0, 6.5, 0, 28);
+          [[11, 17.2], [17, 9.7], [23, 2.4]].forEach(function (q) { ring(g, q[0], 0.7, '#ffd34e', 0, q[1], 0).rotation.x = Math.PI / 2; });
+          for (i = 0; i < 16; i++) { var pa2 = i / 16 * 6.283; ball(g, 0.9, '#fffaf0', Math.cos(pa2) * 20.6, 6, Math.sin(pa2) * 20.6); }
+          ring(g, 5.6, 0.9, '#ffd34e', 0, 24, 0).rotation.x = Math.PI / 2; [-1, 1].forEach(function (q) { add(g, new TH.ConeGeometry(2.6, 5, 8), '#ffd34e', q * 2.8, 24, -5.6).rotation.z = q * Math.PI / 2; ball(g, 3.8, dc, q * 7, 33.6, 0); });
+          ball(g, 1.3, '#ff3d78', 0, 24, 5.8);
+        }
         else if (h.dress === 4) { cyl(g, 5.4, 9, 7, dc, 0, 20.5, 0); cyl(g, 8, 12, 6, '#ffffff', 0, 15.5, 0); cyl(g, 10.6, 15, 6, dc, 0, 11, 0); }
         else if (h.dress === 5) { cyl(g, 5.4, 21, 21, dc, 0, 13.5, 0, 24); [[20.4, 3.8], [15.4, 10], [10, 17]].forEach(function (q) { ring(g, q[0], 0.8, '#ffd34e', 0, q[1], 0).rotation.x = Math.PI / 2; }); for (i = 0; i < 12; i++) add(g, new TH.OctahedronGeometry(1.2), i % 2 ? '#ff3d78' : '#7fe8ff', Math.cos(i / 12 * 6.283) * 18.4, 7, Math.sin(i / 12 * 6.283) * 18.4); }
         else { ['#ff4d6d', '#ff9b3d', '#ffe14d', '#4fd06a', '#4fb3ec', '#8a4de0'].forEach(function (c, k) { cyl(g, 5.4 + k * 2.4, 7.8 + k * 2.4, 3.6, c, 0, 22.4 - k * 3.5, 0, 22); }); }
@@ -14808,6 +14817,10 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (h.headband === 0) { [-1, 1].forEach(function (q) { add(g, new TH.ConeGeometry(3.4, 6.4, 8), hc, q * 3.4, 55.4, -0.5).rotation.z = q * Math.PI / 2; }); ball(g, 1.8, '#ffd34e', 0, 55.4, -0.5); }
     else if (h.headband === 1) { ring(g, 10, 0.9, hc, 0, 45.4, 0.4, Math.PI).rotation.x = -0.12; }
     else if (h.headband === 2) { for (i = 0; i < 9; i++) { var a = (i - 4) * 0.33; ball(g, 1.9, i % 2 ? '#ffffff' : hc, Math.sin(a) * 9.6, 45 + Math.cos(a) * 9.8, 1.6); ball(g, 0.8, '#ffd34e', Math.sin(a) * 9.9, 45 + Math.cos(a) * 10.1, 3); } }
+    else if (h.headband === 5) {   /* the princess tiara */
+      ring(g, 8.6, 0.7, '#ffd34e', 0, 53.2, 0.2, Math.PI).rotation.x = -0.1;
+      [[-5.4, 2.6], [-2.8, 4.2], [0, 6], [2.8, 4.2], [5.4, 2.6]].forEach(function (q, k) { var ty = 53.2 + Math.cos(q[0] / 8.6 * 1.57) * 8.4; add(g, new TH.ConeGeometry(1.1, q[1], 6), '#ffd34e', q[0], ty + q[1] / 2 - 0.4, 0.2); ball(g, k === 2 ? 1.5 : 0.9, k === 2 ? '#ff3d78' : '#dff6ff', q[0], ty + q[1] - 0.2, 0.2); });
+    }
     else if (h.headband === 4) { for (i = 0; i < 13; i++) { var pa = (i - 6) * 0.24; ball(g, i === 6 ? 1.9 : 1.2, i === 6 ? '#ff9ec4' : '#fffaf0', Math.sin(pa) * 9.7, 45 + Math.cos(pa) * 9.9, 1.8); } }
     /* the season special: its colours follow the season */
     if (h.seasonal === 1) { ring(g, 9.9, 0.8, '#cfeaff', 0, 45.4, 0.4, Math.PI).rotation.x = -0.12; for (i = 0; i < 5; i++) { var sa5 = (i - 2) * 0.5; add(g, new TH.OctahedronGeometry(i === 2 ? 2.2 : 1.5), i % 2 ? '#ffffff' : '#9fd8ff', Math.sin(sa5) * 9.6, 45 + Math.cos(sa5) * 9.9 + 1.4, 1.2); } }
@@ -14829,9 +14842,14 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     });
     /* VIP things to hold, in the other hand */
     if (h.hold === 1) { cyl(arms[1], 0.55, 0.55, 30, '#fff8e6', 3.6, -2, 2, 8); add(arms[1], new TH.ConeGeometry(14, 7, 10), '#ff7eb6', 3.6, 14.5, 2); ball(arms[1], 1.2, '#ffd34e', 3.6, 18.4, 2); }
+    else if (h.hold === 4) { cyl(arms[1], 0.6, 0.6, 22, '#ffd34e', 3.6, -7, 3, 8); ball(arms[1], 2.8, '#ff5fa2', 3.6, 5.5, 3); ring(arms[1], 3.6, 0.45, '#ffd34e', 3.6, 5.5, 3); add(arms[1], new TH.OctahedronGeometry(1.6), '#fff3a8', 3.6, 10.5, 3); }
     else if (h.hold === 2) { cyl(arms[1], 2.6, 0.6, 8, '#7ccf6a', 3.4, -10, 3, 8); ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#ff3d78'].forEach(function (c, k) { ball(arms[1], 2.2, c, 3.4 + Math.cos(k * 1.26) * 2.6, -5.4 + (k % 2), 3 + Math.sin(k * 1.26) * 2.6); }); }
     else if (h.hold === 3) { cyl(arms[1], 0.2, 0.2, 34, '#ffffff', 5, 5.4, 0, 5).rotation.z = -0.12; ball(arms[1], 7.4, '#ff4d6d', 7, 28, 0).scale.y = 1.15; }
     /* the brand-new things unlocked by a secret code */
+    if (h.cape === 1) {   /* the royal cape hangs behind, with a white fur collar */
+      var cp = add(g, new TH.CylinderGeometry(6.8, 17, 31, 20, 1, true, Math.PI * 0.62, Math.PI * 0.76), '#b8233f', 0, 19, -1.6); cp.material = new TH.MeshLambertMaterial({ color: '#b8233f', side: TH.DoubleSide });
+      for (i = 0; i < 9; i++) { var fa3 = Math.PI * 0.62 + i / 8 * Math.PI * 0.76; ball(g, 1.9, '#ffffff', Math.sin(fa3) * 6.8, 34.6, -1.6 + Math.cos(fa3) * 6.8); }
+    } else if (h.cape === 2) { var vl = add(g, new TH.CylinderGeometry(8.6, 14, 34, 20, 1, true, Math.PI * 0.66, Math.PI * 0.68), '#ffffff', 0, 35, -2.4); vl.material = new TH.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.55, side: TH.DoubleSide, depthWrite: false }); }
     if (h.crown === 1) { add(g, new TH.CylinderGeometry(4.6, 4.2, 2.6, 10, 1, false), '#ffd34e', 0, 56.2, -0.6); for (i = 0; i < 5; i++) { var ca = i / 5 * 6.283; add(g, new TH.ConeGeometry(1.2, 4, 6), '#ffd34e', Math.cos(ca) * 3.8, 59, -0.6 + Math.sin(ca) * 3.8); } ball(g, 1, '#ff3d78', 0, 56.2, 3.9); }
     else if (h.crown === 3) { ['#ff4f6a', '#ff9b3d', '#ffe36b', '#7ccf6a', '#4fb3ec', '#b388ff'].forEach(function (rc, i) { var ca = i / 6 * 6.283, cn = add(g, new TH.ConeGeometry(1.5, 6 + (i % 2) * 2, 6), rc, Math.cos(ca) * 4.2, 59.5, -0.6 + Math.sin(ca) * 4.2); cn.material = new TH.MeshBasicMaterial({ color: rc }); }); add(g, new TH.CylinderGeometry(4.6, 4.2, 2, 12), '#ffffff', 0, 56.4, -0.6).material = new TH.MeshBasicMaterial({ color: '#fff3a8' }); var cs = add(g, new TH.OctahedronGeometry(2.2), '#ffe36b', 0, 63, -0.6); cs.material = new TH.MeshBasicMaterial({ color: '#ffe36b' }); }
     else if (h.crown === 2) { ring(g, 7.4, 0.55, '#dfe8ff', 0, 52, 1.6, Math.PI).rotation.x = 0.5; [-4, 0, 4].forEach(function (x, k) { add(g, new TH.OctahedronGeometry(k === 1 ? 2.4 : 1.6), '#9fe8ff', x, k === 1 ? 59.6 : 58, 4.6); }); }
@@ -14921,7 +14939,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     }
     host.hidden = false;
     host.innerHTML = '<div class="rib-tabs" role="tablist">' + RIB_TABS.map(function (t) { return '<button role="tab" aria-selected="' + (W.tab === t[0]) + '" class="' + (W.tab === t[0] ? 'on' : '') + '" data-act="ribtab" data-t="' + t[0] + '">' + t[1] + (t[0] === 'saved' && RIB.data.wardrobe.length ? ' (' + RIB.data.wardrobe.length + ')' : '') + '</button>'; }).join('') + '</div>' +
-      '<div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribthings">All things</button><button class="btn small" data-act="ribdone">Done</button></div>';
+      '<button class="rib-princess" data-act="ribprincess">' + (ribPrincessOn() ? 'Back to my own clothes' : 'Princess style: the whole look') + '</button><div class="rib-wbody">' + html + '</div><p class="rib-wmsg" aria-live="polite">' + esc(W.msg) + '</p><div class="rib-wfoot"><button class="btn small primary" data-act="ribkeep">Save this dress</button><button class="btn small" data-act="ribthings">All things</button><button class="btn small" data-act="ribdone">Done</button></div>';
     W.shownTab = W.tab; host.querySelector('.rib-wbody').scrollTop = top;
   };
   RIB.pick = function (k, i) {
@@ -14990,7 +15008,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     try { if (window.THREE) r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { r = null; }
     if (!r) { view.innerHTML = '<p class="rib-no">This device cannot show the 3D town. Use the buttons to visit each place.</p>'; RIB.paintPlace(); RIB.applyPaint(); RIB.bag(); return; }
     RIB.r = r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setClearColor(0x000000, 0); view.appendChild(r.domElement);
-    RIB.build(); RIB.applyLevel(false); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag(); if (RIB.data.chap < 6) RIB.chapMenu();
+    ribPrincessBtn(); RIB.build(); RIB.applyLevel(false); RIB.showSecrets(); RIB.applyPaint(); RIB.paintPlace(); RIB.dressPets(); RIB.bag(); if (RIB.data.chap < 6) RIB.chapMenu();
     var down = null, ptrs = {}, pinch0 = null;
     function ribZoomBy(f) { RIB.zoom = Math.max(0.4, Math.min(2.6, (RIB.zoom || 1) * f)); }
     function pinchDist() { var k = Object.keys(ptrs); return k.length === 2 ? Math.hypot(ptrs[k[0]].x - ptrs[k[1]].x, ptrs[k[0]].y - ptrs[k[1]].y) : 0; }
@@ -16474,6 +16492,18 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     t.cam = Math.PI - t.face; RIB.snap = true;   /* start behind the vehicle, so left and right match the screen */
     var bt = $('#ribDriveBtn'); if (bt) { bt.textContent = 'Get out'; bt.classList.add('on'); bt.setAttribute('aria-pressed', 'true'); }
     RIB.toast('Vroom! Up goes, down brakes, left and right steer. Tap Get out to stop.', 3200);
+  };
+  /* Princess mode: one tap for the whole look, another tap to get your own clothes back */
+  var RIB_PRINCESS = { dress: 7, dressColor: 0, hairStyle: 1, headband: 5, headbandColor: 0, shoes: 4, necklace: 3, earrings: 3, bracelet: 5, hold: 4, cape: 1, makeup: 3 };
+  function ribPrincessOn() { return !!(RIB.data && Object.keys(RIB.data.princess).length); }
+  function ribPrincessBtn() { var b = $('#ribPrincessBtn'); if (b) { var on = ribPrincessOn(); b.textContent = on ? 'My clothes' : 'Princess'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+  handlers.ribprincess = function () {
+    if (!RIB.on) return; var d = RIB.data, on = ribPrincessOn(), h;
+    if (on) { h = ribCleanHero(d.princess); d.princess = {}; }
+    else { d.princess = Object.assign({}, d.hero); h = ribCleanHero(Object.assign({}, d.hero, RIB_PRINCESS)); }
+    d.hero = h; RIB.dressDoll(); ribSave(); ribPrincessBtn(); if (RIB.ward) RIB.renderWard();
+    if (!on) { if (!REDUCE) RIB.twirl = 1; RIB.sparkle(40); try { auChime(); } catch (e) { /* sound is optional */ } }
+    RIB.toast(on ? 'Back in your own clothes.' : 'You are a princess!', 2000);
   };
   handlers.ribbig = function () { if (!RIB.on) return; RIB.sizeMul = 0; RIB.big = !RIB.big; var b = $('#ribBigBtn'); if (b) { b.textContent = RIB.big ? 'Normal me' : 'Big me'; b.classList.toggle('on', RIB.big); b.setAttribute('aria-pressed', String(RIB.big)); } };
   handlers.ribmood = function () {
