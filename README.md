@@ -557,3 +557,6 @@ Eight secrets, 5 stars each, plus 20 more for finding all of them. No codes to t
 
 ### The chapter map
 Chapters are now a journey map, like the level maps in other games. A road winds from home at the bottom up to the castle at the top. Each chapter is a round stop with its own picture; locked ones are grey with a padlock and the next one pulses with **You are here**. Tapping a stop opens its title card with **Play**. Finishing shows 1 to 3 stars (3 with no mistakes, 2 with one or two, 1 with more), and you can play again to get more. The top bar shows the chapter, the stars out of 18 and the secrets found.
+
+### Each chapter has its own full-screen place
+The chapters no longer float over the dress-up town. Each one fills the screen with where you are playing: a building plot, the challenge arena, the laundry room, the road at sunset, the kitchen and the castle hall. The map also covers the screen and has its own **Magical Pets** button. Pressing **Play** also asks the browser for full screen where it allows it (iPhone Safari does not).
