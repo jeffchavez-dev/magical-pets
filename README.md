@@ -567,3 +567,6 @@ The chapters no longer float over the dress-up town. Each one fills the screen w
 The whole town now stands inside castle walls: stone with battlements, round towers with pointed roofs, flags and lit windows, two great gates, red and purple banners, a keep behind the north wall, and banner towers in the courtyard. The walls move outwards when the town grows a level, and vehicles stop at them.
 
 Chapter 6 is now **Ribbon Town**: it shows the things we will use, then **Enter Ribbon Town** takes you into the castle town (the Wardrobe Shop there is where you dress up).
+
+### More castle inside
+The wide town ground is now a stone castle courtyard, the green hills around town are gone, and the rooms you walk into are castle halls with stone walls, torches, arched windows and banners (the Secret Sea, Secret Passage and Pearl Grotto stay as they were).

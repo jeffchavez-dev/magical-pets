@@ -13579,7 +13579,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       if (!REDUCE) SK.rays.rotation.z -= dt * 0.12;
       if (!REDUCE) { SK.stars.material.opacity = 0.75 + Math.sin(T * 1.7) * 0.25; SK.stars.rotation.y = T * 0.004; SK.aur.forEach(function (pm) { pm.position.y = pm.userData.base + Math.sin(T * 0.25 + pm.userData.k * 2) * 80; pm.material.opacity = 0.45 + Math.sin(T * 0.4 + pm.userData.k) * 0.15; }); SK.clouds.forEach(function (cg) { var u = cg.userData; u.ang += dt * u.s * 0.1; cg.position.set(Math.cos(u.ang) * u.r, u.y + Math.sin(T * 0.3 + u.ang) * 20, Math.sin(u.ang) * u.r); });
         SK.shoot.forEach(function (u) { if (u.t < 0) { u.wait -= dt; if (u.wait <= 0) { u.t = 0; var cf = tt.cam || 0, fxx = Math.sin(cf), fzz = -Math.cos(cf), side = Math.random() < 0.5 ? -1 : 1; u.cx = fxx * 2300 + fzz * -side * 1300 * 0 - fzz * side * 1500; u.cz = fzz * 2300 + fxx * side * 1500; u.vx = fzz * side * 3200; u.vz = -fxx * side * 3200; u.y0 = 1250 + Math.random() * 500; } } else { u.t += dt; for (var q3 = 0; q3 < u.s.length; q3++) { var tq = u.t - q3 * 0.035, sh = u.s[q3]; sh.visible = tq > 0; sh.position.set(u.cx + u.vx * tq, u.y0 - tq * 380, u.cz + u.vz * tq); sh.material.opacity = Math.max(0, (1 - u.t / 1.6) * (1 - q3 / 10)); } if (u.t > 1.6) { u.t = -1; u.s.forEach(function (sh) { sh.visible = false; }); u.wait = 2 + Math.random() * 5; } } }); } } }
-    var M = RIB.magic, t = RIB.data.town; if (!M) return; var on = t.area === 'town'; if (RIB.rainbowLand) { RIB.rainbowLand.visible = on; if (!REDUCE) RIB.rainbowLand.rotation.z += dt * 0.012; } M.glow.visible = on; M.pts.visible = on; if (!on) return;
+    var M = RIB.magic, t = RIB.data.town; if (!M) return; var on = t.area === 'town'; if (RIB.rainbowLand) RIB.rainbowLand.visible = false; M.glow.visible = false; M.pts.visible = on;   /* the castle courtyard floor is stone, not a rainbow */ if (!on) return;
     if (!REDUCE) { M.tex.offset.x += dt * 0.0016; M.tex.offset.y += dt * 0.0009; M.glow.material.opacity = 0.78 + Math.sin(RIB.t * 0.9) * 0.14; }
     var base = (RIB.gy || 0), a = M.pos, i;
     for (i = 0; i < M.off.length; i++) { var o = M.off[i], ang = o.a + (REDUCE ? 0 : RIB.t * 0.12 * o.s); a[i * 3] = t.x + Math.cos(ang) * o.r; a[i * 3 + 2] = t.z + Math.sin(ang) * o.r; a[i * 3 + 1] = base + o.y + (REDUCE ? 0 : Math.sin(RIB.t * o.s * 2 + i) * 9); }
@@ -13634,6 +13634,30 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var floor = mesh(new TH.CircleGeometry(A.r + 14, 48), A.floor, 0, 0, 0); floor.rotation.x = -Math.PI / 2;
       /* only the far side of the round wall is drawn, so it never hides you */
       var wall = new TH.Mesh(new TH.CylinderGeometry(A.r + 14, A.r + 14, A.wh || 110, 40, 1, true), new TH.MeshLambertMaterial({ color: A.wall, side: TH.BackSide })); wall.position.y = (A.wh || 110) / 2; g.add(wall);
+      if (['sea', 'passage', 'grotto'].indexOf(id) < 0) (function () {   /* every room is a castle hall; the watery places stay as they are */
+        var R = A.r + 14, H = A.wh || 110, c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'), r, k;
+        x.fillStyle = '#a79ec0'; x.fillRect(0, 0, 256, 256);
+        for (r = 0; r < 4; r++) for (k = -1; k < 3; k++) { x.fillStyle = ['#ffffff', '#efebf8', '#f8f5ff', '#e6e0f2'][(r * 3 + k + 5) % 4]; x.fillRect(k * 128 + (r % 2) * 64 + 4, r * 64 + 4, 120, 56); }
+        var t = new TH.CanvasTexture(c); t.wrapS = t.wrapT = TH.RepeatWrapping; t.repeat.set(Math.max(4, Math.round(2 * Math.PI * R / 220)), Math.max(1, Math.round(H / 200)));
+        wall.material = new TH.MeshBasicMaterial({ map: t, color: new TH.Color(A.wall).lerp(new TH.Color('#ffffff'), 0.5), side: TH.BackSide });
+        function flat(geo, col, px, py, pz, ry) { var m = new TH.Mesh(geo, new TH.MeshBasicMaterial({ color: col })); m.position.set(px, py, pz); m.rotation.y = ry || 0; g.add(m); return m; }
+        var n = Math.max(8, Math.round(2 * Math.PI * R / 300)), palace = ['wardrobe', 'vip', 'lobby', 'backstage'].indexOf(id) >= 0, top = Math.min(H, 330), y = top * 0.42;
+        for (k = 0; k < n; k++) {
+          var a = k / n * 6.283, face = a + Math.PI, at = function (d) { return [Math.sin(a) * (R - d), Math.cos(a) * (R - d)]; }, q = at(3), q2 = at(5), q3 = at(7);
+          if (!palace && k % 2 === 0) {   /* a tall arched window */
+            flat(new TH.PlaneGeometry(80, y), '#5a4a86', q[0], y * 0.9, q[1], face); flat(new TH.CircleGeometry(40, 20, 0, Math.PI), '#5a4a86', q[0], y * 1.4, q[1], face);
+            flat(new TH.PlaneGeometry(64, y - 8), '#aee0ff', q2[0], y * 0.9 + 4, q2[1], face); flat(new TH.CircleGeometry(32, 20, 0, Math.PI), '#aee0ff', q2[0], y * 1.4, q2[1], face);
+            flat(new TH.PlaneGeometry(5, y + 24), '#5a4a86', q3[0], y * 0.98, q3[1], face); flat(new TH.PlaneGeometry(64, 5), '#5a4a86', q3[0], y * 1.05, q3[1], face);
+          } else if (!palace) {   /* a banner with a gold star */
+            flat(new TH.PlaneGeometry(58, y), k % 4 === 1 ? '#c9304f' : '#6a3fb0', q[0], y * 1.05, q[1], face); flat(new TH.CircleGeometry(29, 3, -Math.PI / 2), k % 4 === 1 ? '#c9304f' : '#6a3fb0', q[0], y * 0.55 - 12, q[1], face);
+            flat(new TH.PlaneGeometry(72, 7), '#ffd34e', q2[0], y * 1.55, q2[1], face); flat(new TH.CircleGeometry(17, 5, Math.PI / 2), '#ffd34e', q2[0], y * 1.1, q2[1], face);
+          }
+          var b = a + Math.PI / n, tx = Math.sin(b) * (R - 10), tz = Math.cos(b) * (R - 10);   /* a torch between them */
+          flat(new TH.CylinderGeometry(2.5, 1.5, 22, 6), '#8a5a3a', tx, y * 0.8, tz); flat(new TH.IcosahedronGeometry(7, 1), '#ffb23e', tx, y * 0.8 + 17, tz);
+        }
+        /* battlements along the top of the lower walls */
+        if (H <= 600) { var teeth = Math.round(2 * Math.PI * R / 90); for (k = 0; k < teeth; k++) { var ta = k / teeth * 6.283; flat(new TH.BoxGeometry(46, 34, 16), '#d8cfee', Math.sin(ta) * R, H + 17, Math.cos(ta) * R, ta); } }
+      })();
       /* the royal palace look: marble and gold, a red carpet ring, columns, velvet curtains and chandeliers */
       if (['wardrobe', 'vip', 'lobby', 'backstage'].indexOf(id) >= 0) (function () {
         var R = A.r, H = Math.min(A.wh || 300, 1100) > 400 ? 330 : (A.wh || 300) * 0.8, gold = '#ffd34e', k;
@@ -15147,6 +15171,12 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       }
       [[RIB_R1, ring1], [RIB_R2, ring2], [RIB_R3, lv3]].forEach(function (rg) {
         var R = rg[0] + 50, G = rg[1], H = 300, n = 16, i, a, L = 2 * Math.PI * R;
+        /* the courtyard: big pale flagstones from wall to wall */
+        var fc = document.createElement('canvas'); fc.width = fc.height = 256; var f = fc.getContext('2d'), fr, fk;
+        f.fillStyle = '#a99dc4'; f.fillRect(0, 0, 256, 256);
+        for (fr = 0; fr < 2; fr++) for (fk = -1; fk < 2; fk++) { f.fillStyle = ['#ece4d4', '#e2d8e8', '#f2ead9', '#dbd3e4'][(fr * 2 + fk + 5) % 4]; f.fillRect(fk * 128 + (fr % 2) * 64 + 4, fr * 128 + 4, 120, 120); }
+        var ft = new TH.CanvasTexture(fc); ft.wrapS = ft.wrapT = TH.RepeatWrapping; ft.repeat.set(Math.round(R / 70), Math.round(R / 70)); ft.anisotropy = 4;
+        var fl = put(G, new TH.CircleGeometry(R, 96), new TH.MeshLambertMaterial({ map: ft }), 0, -0.05, 0); fl.rotation.x = -Math.PI / 2;
         put(G, new TH.CylinderGeometry(R, R, H, 120, 1, true), stone(Math.round(L / 260), 2), 0, H / 2, 0);
         var teeth = Math.round(L / 150), tooth = new TH.BoxGeometry(80, 60, 40);
         for (i = 0; i < teeth; i++) { a = i / teeth * 6.283; put(G, tooth, solidMat('#d8cfee'), Math.sin(a) * R, H + 30, Math.cos(a) * R, a); }
@@ -15184,9 +15214,6 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
         cyl(2.6, 3, 26, i % 2 ? '#ff7eb6' : '#ffffff', fx2, 13, fz2, G, 7); ball(4, i % 3 ? '#ffd34e' : '#b388ff', fx2, 28, fz2, G);
         if (i % 2 === 0) { var fb = (i + 1) / NP * 6.283, mx2 = Math.cos((fa2 + fb) / 2) * (R + 6), mz2 = Math.sin((fa2 + fb) / 2) * (R + 6), rl = box(2.2, 2.2, 2 * Math.PI * (R + 6) / NP * 1.02, '#ff9ec9', mx2, 20, mz2, G); rl.rotation.y = -(fa2 + fb) / 2; }
       }
-      for (i = 0; i < 34; i++) {
-        var ha = i / 34 * 6.283 + ri * 0.2, hr = R + 620 + (i * 41 % 120), hs = 240 + (i * 53 % 160), hm = ball(hs, ['#bdeca8', '#a8e0c8', '#d6f0b0', '#c9e8ff'][(i + ri) % 4], Math.cos(ha) * hr, 0, Math.sin(ha) * hr, G); hm.scale.y = 0.42;
-      }
     });
     for (i = 0; i < 900; i++) { var f2a = i * 2.399 + 0.5, f2r = 390 + (i * 97 % 2700), f2x = Math.cos(f2a) * f2r, f2z = Math.sin(f2a) * f2r; if (f2r > RIB_R3 - 20) continue; if (Math.abs(f2z) < 150 && f2x > 480 && f2x < 1650) continue; if (f2x > -1130 && f2x < -300 && f2z > 180 && f2z < 340) continue; var fgr = f2r < RIB_R1 - 20 ? sc : f2r < RIB_R2 - 20 ? lv2 : lv3; cyl(0.8, 0.8, 8, '#3f9d4a', f2x, 4, f2z, fgr, 5); ball(4.4, ['#ff5fa2', '#ffd34e', '#ffffff', '#b388ff', '#4fd8ff'][i % 5], f2x, 9.5, f2z, fgr); }
     /* landmarks out in the big town */
@@ -15219,11 +15246,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       ['255,126,182', '179,136,255', '127,232,255', '255,227,107', '155,227,127', '255,158,216'].forEach(function (rgb, k3) { for (k2 = 0; k2 < 3; k2++) { var bx = (k3 * 97 + k2 * 61) % 256, by = (k3 * 53 + k2 * 113) % 256, gr = cx.createRadialGradient(bx, by, 0, bx, by, 70 + k2 * 14); gr.addColorStop(0, 'rgba(' + rgb + ',.34)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256); } });
       for (k2 = 0; k2 < 26; k2++) { cx.fillStyle = 'rgba(255,255,255,' + (0.5 + (k2 % 3) * 0.15) + ')'; var sx2 = (k2 * 71) % 256, sy2 = (k2 * 137) % 256; cx.fillRect(sx2, sy2, 2, 2); cx.fillRect(sx2 - 2, sy2 + 0.5, 6, 1); cx.fillRect(sx2 + 0.5, sy2 - 2, 1, 6); }
       var tex = new TH.CanvasTexture(cv); tex.wrapS = tex.wrapT = TH.RepeatWrapping; tex.repeat.set(70, 70);
-      var glow = new TH.Mesh(new TH.CircleGeometry(6200, 48), new TH.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.08; glow.renderOrder = 1; sc.add(glow);
+      var glow = new TH.Mesh(new TH.CircleGeometry(6200, 48), new TH.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.08; glow.renderOrder = 1; sc.add(glow); glow.visible = false;   /* the castle's stone courtyard shows instead */
       /* a big rainbow: bands of colour spreading out from the middle of town, slowly turning */
       var rc = document.createElement('canvas'); rc.width = rc.height = 1024; var rx = rc.getContext('2d'), rr;
       for (rr = 512; rr > 0; rr--) { rx.fillStyle = 'hsl(' + ((512 - rr) / 512 * 5 * 360) % 360 + ',88%,66%)'; rx.beginPath(); rx.arc(512, 512, rr, 0, 6.2832); rx.fill(); }
-      var rtex = new TH.CanvasTexture(rc), rainbow = new TH.Mesh(new TH.CircleGeometry(6200, 64), new TH.MeshBasicMaterial({ map: rtex, transparent: true, opacity: 0.85, depthWrite: false })); rainbow.rotation.x = -Math.PI / 2; rainbow.position.y = 0.05; sc.add(rainbow); RIB.rainbowLand = rainbow;
+      var rtex = new TH.CanvasTexture(rc), rainbow = new TH.Mesh(new TH.CircleGeometry(6200, 64), new TH.MeshBasicMaterial({ map: rtex, transparent: true, opacity: 0.85, depthWrite: false })); rainbow.rotation.x = -Math.PI / 2; rainbow.position.y = 0.05; rainbow.visible = false; sc.add(rainbow); RIB.rainbowLand = rainbow;
       var fc = document.createElement('canvas'); fc.width = fc.height = 64; var fx3 = fc.getContext('2d'), fg2 = fx3.createRadialGradient(32, 32, 0, 32, 32, 32); fg2.addColorStop(0, 'rgba(255,255,255,1)'); fg2.addColorStop(0.25, 'rgba(255,255,255,.7)'); fg2.addColorStop(1, 'rgba(255,255,255,0)'); fx3.fillStyle = fg2; fx3.fillRect(0, 0, 64, 64);
       var NF = 180, pos = new Float32Array(NF * 3), col = new Float32Array(NF * 3), off = [], pal = [[1, .55, .8], [.7, .55, 1], [.5, .95, 1], [1, .9, .45], [.65, 1, .6]];
       for (k2 = 0; k2 < NF; k2++) { off.push({ a: k2 * 2.399, r: 30 + (k2 * 47 % 420), y: 6 + (k2 * 29 % 90), s: 0.4 + (k2 % 7) * 0.12 }); var pc = pal[k2 % 5]; col[k2 * 3] = pc[0]; col[k2 * 3 + 1] = pc[1]; col[k2 * 3 + 2] = pc[2]; }
