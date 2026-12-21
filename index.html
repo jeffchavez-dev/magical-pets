@@ -14958,7 +14958,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
   RIB.start = function () {
     RIB.stop(); RIB.data = ribLoad(); RIB.on = true; RIB.castle = null; RIB.hunt = null; RIB.seenThings = false; RIB.gy = null; RIB.hiT = null; RIB.fogBase = null; RIB.bnY = 0; RIB.bnV = 0; RIB.airY = 0; RIB.safe = null; RIB.zoom = 1; RIB.zs = null; RIB.sing = null; RIB.chal = null; RIB.hallRoomStar = null; RIB.singPick = null; RIB.singVoice = true; if (RIB.castleGemsRoll) RIB.castleGemsRoll(); RIB.zip = null; RIB.slide = null; RIB.doorOpen = false; RIB.spa = null; RIB.vipMsg = ''; RIB.vipTick = 0; if (!ribVip()) ribStripVip(RIB.data.hero); RIB.travelling = false; RIB.codeMsg = ''; RIB.keys = {}; RIB.target = null; RIB.shown = null; RIB.quiet = null; RIB.snap = true; RIB.t = 0; RIB.saveT = 0;
     var view = $('#ribView'); if (!view) return;
-    RIB.kd = function (ev) { if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.spa) { RIB.endSpa(false); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
+    RIB.kd = function (ev) { if (ev.type === 'keydown' && /^(ArrowLeft|ArrowRight|a|d)$/i.test(ev.key) && $('#ribChap .chap-road')) { ev.preventDefault(); chapSteer(/left|^a$/i.test(ev.key) ? -1 : 1); return; } if (ev.target && ev.target.tagName === 'INPUT') { if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribCode') { ev.preventDefault(); RIB.tryCode(); } if (ev.type === 'keydown' && ev.key === 'Enter' && ev.target.id === 'ribVipName') { ev.preventDefault(); RIB.issueCard(); } return; } var m = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' }[ev.key.toLowerCase()]; if (ev.key === 'Escape' && RIB.ward) { RIB.closeWard(); return; } if (ev.key === 'Escape' && RIB.shop) { RIB.closeShop(); return; } if (ev.key === 'Escape' && RIB.spa) { RIB.endSpa(false); return; } if (ev.key === 'Escape' && RIB.contest) { RIB.closeContest(); return; } if (!m || !RIB.on || RIB.ward || RIB.shop || RIB.spa || RIB.contest || RIB.travelling || $('#par')) return; RIB.keys[m] = ev.type === 'keydown'; if (ev.type === 'keydown') RIB.target = null; ev.preventDefault(); };
     RIB.pu = function () { RIB.keys = {}; };
     document.addEventListener('keydown', RIB.kd); document.addEventListener('keyup', RIB.kd); document.addEventListener('pointerup', RIB.pu); document.addEventListener('pointercancel', RIB.pu); window.addEventListener('blur', RIB.pu);
     $('.rib-pad').addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-rk]'); if (b) { RIB.keys[b.dataset.rk] = true; RIB.target = null; ev.preventDefault(); } });
@@ -15252,11 +15252,11 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       var DV = RIB.drive, SP = DV.s; RIB.target = null;
       DV.v += (ky > 0 ? SP.acc : ky < 0 ? -SP.acc * 1.5 : 0) * dt; if (!ky) DV.v *= Math.pow(0.35, dt); if (Math.abs(DV.v) < 3 && !ky) DV.v = 0;
       DV.v = Math.max(-SP.max * 0.4, Math.min(SP.max, DV.v));
-      t.face -= kx * SP.turn * Math.min(1, Math.abs(DV.v) / 60) * (DV.v < 0 ? -1 : 1) * dt;
+      t.face -= kx * SP.turn * Math.max(0.6, Math.min(1, Math.abs(DV.v) / 60)) * dt;   /* left is always left: going, reversing or stopped */
       var dnx = t.x + Math.sin(t.face) * DV.v * dt, dnz = t.z + Math.cos(t.face) * DV.v * dt, dg0 = ribGround(t.area, t.x, t.z), dg1 = ribGround(t.area, dnx, dnz);
       if (dg1 - dg0 > 9 || dg1 - dg0 < -70 || Math.hypot(dnx, dnz) > 5700) DV.v = -DV.v * 0.25; else { t.x = dnx; t.z = dnz; }
       moved = Math.abs(DV.v) > 8; kx = 0; ky = 0;
-      if (Math.abs(DV.v) > 15 && !REDUCE) { var dwc = Math.PI - t.face, ddc = Math.atan2(Math.sin(dwc - t.cam), Math.cos(dwc - t.cam)); t.cam += ddc * Math.min(1, dt * 2.5); }
+      if (Math.abs(DV.v) > 15 || kx) { var dwc = Math.PI - t.face, ddc = Math.atan2(Math.sin(dwc - t.cam), Math.cos(dwc - t.cam)); t.cam += ddc * Math.min(1, dt * 2.5); }
     }
     if (kx || ky) { var L = Math.hypot(kx, ky); mx = (fx * ky + Math.cos(t.cam) * kx) / L; mz = (fz * ky + Math.sin(t.cam) * kx) / L; }
     else if (RIB.target) { var dx = RIB.target.x - t.x, dz = RIB.target.z - t.z, d = Math.hypot(dx, dz); if (d < 4) RIB.target = null; else { mx = dx / d; mz = dz / d; } }
@@ -15855,7 +15855,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
       } else {
         var T = RIB_TRACK, lat = mx * Math.cos(t.cam) + mz * Math.sin(t.cam); ch.boost -= dt;
         var spd = 105 * (ch.boost > 0 ? 1.4 : 1);
-        ch.r = ribClamp(ch.r + ribClamp(lat, -1, 1) * 70 * dt, T.lanes[0] - 10, T.lanes[3] + 10); ch.th += spd / ch.r * dt;
+        ch.r = ribClamp(ch.r - ribClamp(lat, -1, 1) * 70 * dt, T.lanes[0] - 10, T.lanes[3] + 10); ch.th += spd / ch.r * dt;
         var pp = ribTrackPt(ch.th, ch.r); t.x = pp.x; t.z = pp.z; t.face = ribTrackFace(ch.th); t.cam = ch.th + Math.PI; moved = true;
         ch.pads.forEach(function (pd) { pd.cool -= dt; if (pd.cool <= 0 && Math.hypot(t.x - pd.x, t.z - pd.z) < 12) { pd.cool = 0.8; ch.boost = 1.1; RIB.sparkle(10); } pd.m.scale.setScalar(1 + (REDUCE ? 0 : 0.15 * Math.sin(RIB.t * 6 + pd.x))); });
         ch.rivals.forEach(function (r) {
@@ -16392,6 +16392,7 @@ body:has(#rotatehint) .dpad { bottom: calc(82px + env(safe-area-inset-bottom, 0p
     if (RIB.skating) handlers.ribskate(); if (RIB.sit) handlers.ribsit();
     RIB.card(null); RIB.target = null; RIB.keys = {}; RIB.hop = -1;
     var g = ribMakeVehicle(sp.id); RIB.scene.add(g); RIB.driveG = g; RIB.drive = { s: sp, v: 0, wh: g.userData.wh }; RIB.drive_n = sp.n.toLowerCase();
+    t.cam = Math.PI - t.face; RIB.snap = true;   /* start behind the vehicle, so left and right match the screen */
     var bt = $('#ribDriveBtn'); if (bt) { bt.textContent = 'Get out'; bt.classList.add('on'); bt.setAttribute('aria-pressed', 'true'); }
     RIB.toast('Vroom! Up goes, down brakes, left and right steer. Tap Get out to stop.', 3200);
   };

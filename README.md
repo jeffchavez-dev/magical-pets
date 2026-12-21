@@ -560,3 +560,5 @@ Chapters are now a journey map, like the level maps in other games. A road winds
 
 ### Each chapter has its own full-screen place
 The chapters no longer float over the dress-up town. Each one fills the screen with where you are playing: a building plot, the challenge arena, the laundry room, the road at sunset, the kitchen and the castle hall. The map also covers the screen and has its own **Magical Pets** button. Pressing **Play** also asks the browser for full screen where it allows it (iPhone Safari does not).
+
+**Left is left, right is right.** In the Ribbon Town **Race**, the arrows were swapped on screen; they now match. When driving a vehicle in town, left and right also work the same way while reversing and while stopped, and the camera starts behind the vehicle. In the Drive chapter the keyboard arrows (and A and D) now steer too.
